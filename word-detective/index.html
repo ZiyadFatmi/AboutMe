@@ -53,8 +53,8 @@ main{max-width:1080px;margin:auto;padding:0 16px}
 @media(min-width:860px){.hero{padding:0 0 8px}.hin{display:grid;grid-template-columns:1fr 1.2fr;align-items:center;max-width:1080px;margin:auto}.hin svg{order:2}.htx{justify-items:start}.htx h1{font-size:2.75rem}}
 .les{list-style:none;padding:0;margin:24px 0;display:grid;gap:14px}
 @media(min-width:860px){.les{grid-template-columns:repeat(3,1fr)}}
-.les button{width:100%;height:100%;display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;text-align:start;padding:12px;background:#fff;border:2px solid var(--line);border-bottom-width:6px;border-radius:22px}
-.les button.now{border-color:var(--pine)}.les button:hover{border-color:var(--turq)}
+.les li>button:first-child{width:100%;height:100%;display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;text-align:start;padding:12px;background:#fff;border:2px solid var(--line);border-bottom-width:6px;border-radius:22px}
+.les li>button.now{border-color:var(--pine)}.les li>button:first-child:hover{border-color:var(--turq)}
 .les svg{width:72px;border-radius:16px;display:block}
 .les strong{display:block;font-weight:600;font-size:1.0625rem;line-height:1.3}
 .pill{display:inline-block;margin-top:6px;font-size:.875rem;font-weight:500;padding:4px 10px;border-radius:8px;background:var(--saff-p)}
@@ -62,7 +62,7 @@ main{max-width:1080px;margin:auto;padding:0 16px}
 .draft{padding-bottom:32px}
 .more{display:grid;gap:12px;margin-bottom:20px}@media(min-width:860px){.more{grid-template-columns:1fr 1fr}}
 .box{background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px}.box p{margin:4px 0 14px}a.btn{display:grid;place-items:center;text-decoration:none;text-align:center}
-.back{margin:8px 0 0 -8px}.th{padding:4px 0 0}.th h1{font-size:1.75rem}
+.lv{margin-top:24px}.lv h2{font-size:1.375rem}.lv+.les,.lv+.words{margin-top:12px}.les strong [lang=ar]{font-weight:600}.sen.a{direction:rtl}.sen.a>span{font-size:1.625rem;line-height:1.7}.full{font-size:1.75rem;line-height:1.9;margin-bottom:8px}.show mark.rd{background:none;color:#C00000;border-color:#C00000;border-bottom-width:3px;padding:0 2px}.skip{min-height:44px;padding:6px 16px;margin-top:8px;border:2px solid var(--pine);border-radius:14px;background:#fff;color:var(--pine-d);font-weight:600;font-size:.9375rem}.skip:hover{background:var(--mist)}.les li{display:flex;flex-direction:column}.les li>button:first-child{height:auto;flex:1}.les .skip{align-self:flex-end}.skr{display:flex;justify-content:flex-end;margin:-10px 0 10px}.skr .skip{margin:0}.back{margin:8px 0 0 -8px}.th{padding:4px 0 0}.th h1{font-size:1.75rem}
 .rule{background:#fff;border:2px solid var(--line);border-radius:22px;padding:14px 18px;margin:16px 0}.rule ul{margin:6px 0 0;padding-inline-start:20px}.rule li{margin:4px 0}.rule summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--pine-d);font-weight:500;text-decoration:underline;text-underline-offset:3px}
 .words{list-style:none;padding:0;margin:16px 0 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
 .words .opt{width:100%;font-size:1.375rem;text-align:center;padding-inline:4px}.words small{display:block;font-size:.8125rem;line-height:1.3;color:var(--slate);direction:ltr}
@@ -198,7 +198,7 @@ const TY=['اِسْم|Ism','فِعْل|Fi’l','حَرْف|Harf'],TN=['اِسْ�
 const TW=['Look again. It names or describes a person, place, thing or idea, so it is اِسْم.','Look again. It is the action in the sentence, so it is فِعْل.','Look again. It makes no sense until another word follows it, so it is حَرْف.'],
  SW=['It is the doer of the فِعْل. The doer is رَفْع.','It is a detail: it answers what, where, when or how about the فِعْل. A detail is نَصْب.','Turn it round and it comes after “of”, like “the lunch of his”. After “of” is جَرّ.'];
 const tag=(id,s,why)=>({id,t:'tag',w:s.split(' ').map(x=>{const[a,b]=x.split(':');return{w:a.replace('_',' '),k:b==='h'?2:b==='f'?1:0,s:+b}}),why});
-const SOFT=' In Arabic itself, a word right after a حَرْف like فِي is جَرّ. You meet that later.';
+const SOFT=' In Arabic itself, a word right after a حَرْف like فِي is جَرّ. You meet that in Level 2.';
 const tagL=[
  tag('s1','The:h kids:0 played:f in:h the:h room:1 with:h a:h bat:1','“kids” is the doer, so it is رَفْع. “room” and “bat” are details, so they are نَصْب. Where? In the room. With what? A bat.'+SOFT),
  tag('s2','They:0 broke:f the:h lamp:1','“They” is the doer, so it is رَفْع. “lamp” is a detail, so it is نَصْب. What did they break? The lamp.'),
@@ -309,6 +309,121 @@ const TP=[
 {n:'Mixed practice',d:'The three lessons you played first',src:'New sentences',r:['Every clue together, in full sentences.','Use “Too easy?” at the top to jump to harder questions.'],
  L:L.map((l,i)=>les('mix'+i,l.n,l.d,'8 questions',l.items,{mix:1}))}];
 
+// ---- Level 2: the same topics, analysed in Arabic sentences ----
+const ta=(id,ar,en,toks,why)=>({id,t:'tag',ar,en,w:toks.split(' ').map(x=>{const[a,b]=x.split(':');return{w:a,k:b==='h'?2:b==='f'?1:0,s:+b}}),why});
+const ar10=[
+ ta('t1','لَعِبَ الْأَطْفَالُ فِي الْغُرْفَةِ بِمِضْرَبٍ.','The kids played in the room with a bat.','لَعِبَ:f الْأَطْفَالُ:0 فِي:h الْغُرْفَةِ:2 بِـ:h ـمِضْرَبٍ:2','الْأَطْفَالُ is the doer, so it is رَفْع. الْغُرْفَةِ comes after فِي and مِضْرَبٍ comes after بِـ, so both are جَرّ.'),
+ ta('t2','كَسَرُوا الْمِصْبَاحَ.','They broke the lamp.','كَسَرُ:f ـوا:0 الْمِصْبَاحَ:1','The ـوا on the end means “they”. It is the doer, so it is رَفْع. الْمِصْبَاحَ is what they broke, so it is نَصْب.'),
+ ta('t3','صَرَخَتْ أُمُّهُمْ عَلَيْهِمْ.','Their mother yelled at them.','صَرَخَتْ:f أُمُّـ:0 ـهُمْ:2 عَلَيْـ:h ـهِمْ:2','أُمُّ is the doer, so it is رَفْع. The first ـهُمْ comes after “of” (the mother of theirs), and the last one comes after عَلَى, so both are جَرّ.'),
+ ta('t4','فَتَحَ الْأَطْفَالُ كُشْكَ عَصِيرِ لَيْمُونٍ فِي الصَّيْفِ.','The kids opened a lemonade stand in the summer.','فَتَحَ:f الْأَطْفَالُ:0 كُشْكَ:1 عَصِيرِ:2 لَيْمُونٍ:2 فِي:h الصَّيْفِ:2','الْأَطْفَالُ is the doer, so it is رَفْع. كُشْكَ is what they opened, so it is نَصْب. It is a stand of juice of lemon, so those two are جَرّ. الصَّيْفِ comes after فِي, so it is جَرّ.'),
+ ta('t5','اِشْتَرَى الْكِبَارُ كُلَّ عَصِيرِ اللَّيْمُونِ.','The grown-ups bought all the lemonade.','اِشْتَرَى:f الْكِبَارُ:0 كُلَّ:1 عَصِيرِ:2 اللَّيْمُونِ:2','الْكِبَارُ is the doer, so it is رَفْع. كُلَّ is what they bought, so it is نَصْب. It is all of the juice of lemon, so those two are جَرّ.'),
+ ta('t6','سَرَقَ الْمُرَاهِقُونَ مَالَهُمْ.','The teenagers stole their money.','سَرَقَ:f الْمُرَاهِقُونَ:0 مَالَـ:1 ـهُمْ:2','الْمُرَاهِقُونَ is the doer, so it is رَفْع. مَالَ is what they stole, so it is نَصْب. ـهُمْ comes after “of” (the money of theirs), so it is جَرّ.'),
+ ta('t7','رَنَّ مُنَبِّهُهُ عَالِيًا.','His alarm clock rang loudly.','رَنَّ:f مُنَبِّهُـ:0 ـهُ:2 عَالِيًا:1','مُنَبِّهُ is the doer, so it is رَفْع. ـهُ comes after “of” (the alarm clock of his), so it is جَرّ. عَالِيًا says how it rang, so it is نَصْب.'),
+ ta('t8','ضَغَطَ عَلَى زِرِّ الْغَفْوَةِ مِرَارًا.','He hit the snooze button repeatedly.','ضَغَطَ:f عَلَى:h زِرِّ:2 الْغَفْوَةِ:2 مِرَارًا:1','“He” is hidden inside ضَغَطَ, so there is no separate word for the doer. زِرِّ comes after عَلَى, and الْغَفْوَةِ comes after “of”, so both are جَرّ. مِرَارًا says how, so it is نَصْب.'),
+ ta('t9','عَلِقَ فِي الزِّحَامِ.','He got stuck in traffic.','عَلِقَ:f فِي:h الزِّحَامِ:2','“He” is hidden inside عَلِقَ. الزِّحَامِ comes after فِي, so it is جَرّ.'),
+ ta('t10','كَسَرَ يَحْيَى مَزْهَرِيَّةَ أُمِّ إِبْرَاهِيمَ.','Yahya broke Ibrahim’s mother’s vase.','كَسَرَ:f يَحْيَى:0 مَزْهَرِيَّةَ:1 أُمِّ:2 إِبْرَاهِيمَ:2','يَحْيَى is the doer, so it is رَفْع, but it is non flexible so nothing shows. مَزْهَرِيَّةَ is what he broke, so it is نَصْب. It is the vase of the mother of Ibrahim, so those two are جَرّ. إِبْرَاهِيمَ is partly flexible, so its جَرّ looks like نَصْب.')];
+const INS='Read the sentence, then analyse the gold word.';
+const K=(id,ar,full,...steps)=>({id,t:'case',ar,en:'',full,l2:1,ins:INS,steps});
+const st=(a,why)=>({tag:'Status',q:'What status is it in (raf’a, nasb or jarr)?',o:J,a,hint:'رَفْع is the doer. نَصْب is a detail of the فِعْل. جَرّ comes after “of”, or after a حَرْف such as فِي.',why});
+const D=w=>`It is the doer: ${w}. So it is رَفْع.`,O=w=>`It is a detail: ${w}. So it is نَصْب.`,A=w=>`It comes right after ${w}, so it is جَرّ.`;
+const nn=(a,e)=>wn(a,[`Nothing is added, so it is singular.`,`The ending ${e} shows dual.`,`The ending ${e} shows plural.`][a]);
+const ge=(a,why)=>({...wg(a,why||(a?'It has the ة or ات of the Muslimah chart.':HE))});
+const cM=[
+ K('ca1','جَاءَ [مُعَلِّمٌ] جَدِيدٌ.','A new teacher came.',st(0,D('the teacher came')),nn(0),ge(0)),
+ K('ca2','سَأَلْتُ [مُعَلِّمًا].','I asked a teacher.',st(1,O('who did I ask')),nn(0),ge(0)),
+ K('ca3','جَلَسْتُ مَعَ [مُتَعَلِّمٍ].','I sat with a learner.',st(2,A('مَعَ (with)')),nn(0),ge(0)),
+ K('ca4','وَصَلَ [مُعَلِّمَانِ] الْيَوْمَ.','Two teachers arrived today.',st(0,D('they arrived')),nn(1,'aani'),ge(0)),
+ K('ca5','سَاعَدَ الْوَلَدُ [مُتَعَلِّمَيْنِ].','The boy helped two learners.',st(1,O('who did the boy help')+' The sentence tells you, because ayni can also be جَرّ.'),nn(1,'ayni'),ge(0)),
+ K('ca6','كَتَبْتُ إِلَى [مُعَلِّمَيْنِ].','I wrote to two teachers.',st(2,A('إِلَى (to)')+' The sentence tells you, because ayni can also be نَصْب.'),nn(1,'ayni'),ge(0)),
+ K('ca7','حَضَرَ [مُسْلِمُونَ] مِنْ كُلِّ بَلَدٍ.','Muslims came from every country.',st(0,D('they came')),nn(2,'oona'),ge(0)),
+ K('ca8','شَكَرَ الْمُدِيرُ [مُعَلِّمِينَ] كَثِيرِينَ.','The manager thanked many teachers.',st(1,O('who did the manager thank')),nn(2,'eena'),ge(0)),
+ K('ca9','تَكَلَّمْتُ مَعَ [مُتَعَلِّمِينَ].','I spoke with learners.',st(2,A('مَعَ (with)')),nn(2,'eena'),ge(0))];
+const cF=[
+ K('cb1','جَاءَتْ [مُعَلِّمَةٌ] جَدِيدَةٌ.','A new teacher (female) came.',st(0,D('the teacher came')),nn(0),ge(1)),
+ K('cb2','سَأَلَتِ الْبِنْتُ [مُعَلِّمَةً].','The girl asked a teacher (female).',st(1,O('who did the girl ask')),nn(0),ge(1)),
+ K('cb3','جَلَسْتُ مَعَ [مُتَعَلِّمَةٍ].','I sat with a learner (female).',st(2,A('مَعَ (with)')),nn(0),ge(1)),
+ K('cb4','وَصَلَتْ [مُعَلِّمَتَانِ] الْيَوْمَ.','Two teachers (female) arrived today.',st(0,D('they arrived')),nn(1,'taani'),ge(1,'The extra ت before the dual ending makes it feminine.')),
+ K('cb5','سَاعَدَ الْمُدِيرُ [مُتَعَلِّمَتَيْنِ].','The manager helped two learners (female).',st(1,O('who did the manager help')),nn(1,'tayni'),ge(1,'The extra ت before the dual ending makes it feminine.')),
+ K('cb6','كَتَبْتُ إِلَى [مُعَلِّمَتَيْنِ].','I wrote to two teachers (female).',st(2,A('إِلَى (to)')),nn(1,'tayni'),ge(1,'The extra ت before the dual ending makes it feminine.')),
+ K('cb7','حَضَرَتْ [مُسْلِمَاتٌ] مِنْ كُلِّ بَلَدٍ.','Muslim women came from every country.',st(0,D('they came')),nn(2,'aatun'),ge(1)),
+ K('cb8','شَكَرَ الْمُدِيرُ [مُعَلِّمَاتٍ] كَثِيرَاتٍ.','The manager thanked many teachers (female).',st(1,O('who did the manager thank')+' This plural takes aatin, never “an”.'),nn(2,'aatin'),ge(1)),
+ K('cb9','تَكَلَّمْتُ مَعَ [مُتَعَلِّمَاتٍ].','I spoke with learners (female).',st(2,A('مَعَ (with)')),nn(2,'aatin'),ge(1))];
+// light and heavy
+const OW='The next word is its owner, so it lost its “n” sound. It is light.';
+const lw=(id,nm,items)=>({id,nm,t:'doors',red:1,q:'Are the red words light (L) or heavy (H)?',o:['Light (L)','Heavy (H)','Neither'],ask:'Find the red word’s ending.',hint:'Heavy ends in an “n” sound. Light has lost it, often because the next word owns it. A word starting with ال is neither.',items});
+const mk=(s,en,...a)=>{const w=s.split(' ');return a.map(([i,k,y])=>[w.map((x,n)=>n===i?`[${x.replace('.','')}]${x.endsWith('.')?'.':''}`:x).join(' '),k,en,y])};
+const l2L=[
+ lw('lw1','كِتَابُ الْوَلَدِ جَدِيدٌ.',mk('كِتَابُ الْوَلَدِ جَدِيدٌ.','The boy’s book is new.',[0,0,OW],[1,2,AL],[2,1,HV])),
+ lw('lw2','هَذَا بَيْتُ مُعَلِّمٍ.',mk('هَذَا بَيْتُ مُعَلِّمٍ.','This is a teacher’s house.',[1,0,OW],[2,1,HV])),
+ lw('lw3','مُهَنْدِسُو الشَّرِكَةِ مَشْغُولُونَ.',mk('مُهَنْدِسُو الشَّرِكَةِ مَشْغُولُونَ.','The company’s engineers are busy.',[0,0,'oona has become oo, because the next word is its owner. It is light.'],[1,2,AL],[2,1,HC])),
+ lw('lw4','كَتَبَ الْوَلَدُ رِسَالَةً.',mk('كَتَبَ الْوَلَدُ رِسَالَةً.','The boy wrote a letter.',[1,2,AL],[2,1,HV]))];
+const l2H=[
+ lw('lw5','بَابَا الْمَدْرَسَةِ مَفْتُوحَانِ.',mk('بَابَا الْمَدْرَسَةِ مَفْتُوحَانِ.','The school’s two doors are open.',[0,0,'aani has become aa, because the next word is its owner. It is light.'],[1,2,AL],[2,1,'It keeps its “aani” ending, with the “n”, so it is heavy.'])),
+ lw('lw6','سَيَّارَاتُ الْمُدِيرِ سَرِيعَةٌ.',mk('سَيَّارَاتُ الْمُدِيرِ سَرِيعَةٌ.','The manager’s cars are fast.',[0,0,OW],[1,2,AL],[2,1,HV])),
+ lw('lw7','قَرَأَ الطَّالِبُ كِتَابَيْنِ.',mk('قَرَأَ الطَّالِبُ كِتَابَيْنِ.','The student read two books.',[1,2,AL],[2,1,'It keeps its “ayni” ending, with the “n”, so it is heavy.'])),
+ lw('lw8','شَكَرَ الْمُدِيرُ مُعَلِّمِي الْمَدْرَسَةِ.',mk('شَكَرَ الْمُدِيرُ مُعَلِّمِي الْمَدْرَسَةِ.','The manager thanked the school’s teachers.',[1,2,AL],[2,0,'eena has become ee, because the next word is its owner. It is light.'],[3,2,AL]))];
+// flexibility
+const F2=[
+ K('fa1','سَافَرَ [إِبْرَاهِيمُ] إِلَى لَنْدَنَ.','Ibrahim travelled to London.',st(0,D('Ibrahim travelled')),fx(1,'Partly flexible (non-Arab name).')),
+ K('fa2','سَافَرَ الْمُدِيرُ إِلَى [مَكَّةَ].','The manager travelled to Makkah.',st(2,A('إِلَى (to)')+' It shows a fathah because it can never take a kasrah.'),fx(1,'Partly flexible (name of place).')),
+ K('fa3','زَارَ [مُوسَى] جَدَّهُ.','Musa visited his grandfather.',st(0,D('Musa visited')+' The ending does not show it.'),fx(2,'Non flexible: it ends in ى.')),
+ K('fa4','كَتَبَ [مُحَمَّدٌ] رِسَالَةً.','Muhammad wrote a letter.',st(0,D('Muhammad wrote')),fx(0,'Fully flexible (Arab name) – heavy (can tell by ending tanween).')),
+ K('fa5','جَلَسْتُ مَعَ [نُوحٍ].','I sat with Nuh.',st(2,A('مَعَ (with)')),fx(0,'Fully flexible: a 3 letter name with a sukoon in the middle.'))];
+const F3=[
+ K('fa6','سَأَلَتِ الْمُعَلِّمَةُ [يَحْيَى].','The teacher asked Yahya.',st(1,O('who did the teacher ask')+' The ending does not show it.'),fx(2,'Non flexible: it ends in ى.')),
+ K('fa7','رَأَيْتُ [إِسْمَاعِيلَ] فِي الْمَكْتَبَةِ.','I saw Ismail in the library.',st(1,O('who did I see')),fx(1,'Partly flexible (non-Arab name).')),
+ K('fa8','سَلَّمَ الْوَلَدُ عَلَى [صَالِحٍ].','The boy greeted Salih.',st(2,A('عَلَى')),fx(0,'Fully flexible (Arab name) – heavy (can tell by ending tanween).')),
+ K('fa9','وَصَلَ [آدَمُ] أَمْسِ.','Adam arrived yesterday.',st(0,D('Adam arrived')),fx(1,'Partly flexible (non-Arab name).')),
+ K('fa10','ذَهَبْنَا مَعَ [هَارُونَ] إِلَى السُّوقِ.','We went with Harun to the market.',st(2,A('مَعَ (with)')+' It shows a fathah because it can never take a kasrah.'),fx(1,'Partly flexible (non-Arab name).'))];
+// number
+const N2=[
+ K('na1','دَخَلَ [الطُّلَّابُ] الْفَصْلَ.','The students entered the classroom.',st(0,D('the students entered')),wn(2,'One student is طَالِبٌ. الطُّلَّابُ is the students.'),wg(2,EI),wk(3,'The inside changed, and students are people.')),
+ K('na2','قَرَأْتُ [كُتُبًا] كَثِيرَةً.','I read many books.',st(1,O('what did I read')),wn(2,'One book is كِتَابٌ. كُتُبٌ is books.'),wg(1,TH+' Look at كَثِيرَةً, which is feminine to match.'),wk(4,'The inside changed, and books are things.')),
+ K('na3','وَصَلَ [الْمُسَافِرُونَ] إِلَى الْفُنْدُقِ.','The travellers arrived at the hotel.',st(0,D('the travellers arrived')),wn(2,'oona is a plural ending.'),wg(0,'The masculine plural is for men, or a mixed group.'),wk(0,'oona is the masculine plural ending.')),
+ K('na4','بَحَثَتِ الْمُدِيرَةُ عَنِ [الْمُوَظَّفَاتِ].','The manager looked for the women employees.',st(2,A('عَنْ')),wn(2,'aat is a plural ending.'),wg(1,'They are women, so this is real feminine.'),wk(1,'aat was added, and they are women.')),
+ K('na5','اِشْتَرَى الْأَبُ [سَاعَتَيْنِ].','The father bought two watches.',st(1,O('what did the father buy')),wn(1,'ayni is the dual ending: exactly two.'),wg(1,'One watch is سَاعَةٌ, which ends in ة.'))];
+const N3=[
+ K('na6','نَظَرَ الْأَطْفَالُ إِلَى [الطَّائِرَاتِ].','The children looked at the planes.',st(2,A('إِلَى')),wn(2,'aat is a plural ending.'),wg(1,TH),wk(2,'aat was added, and planes are things.')),
+ K('na7','سَاعَدَ [الْقَوْمُ] جَارَهُمْ.','The people helped their neighbour.',st(0,D('the people helped')),wn(2,'It looks singular but counts as plural. Look at ـهُمْ (their).'),wg(0,'It is treated as “they”, a group of people, so masculine.'),wk(5,'It is اِسْم جَمْع: one word that means a whole group.')),
+ K('na8','أَغْلَقَ الْحَارِسُ [الْأَبْوَابَ].','The guard closed the doors.',st(1,O('what did the guard close')),wn(2,'One door is بَابٌ. أَبْوَابٌ is doors.'),wg(1,TH),wk(4,'The inside changed, and doors are things.')),
+ K('na9','جَلَسَ الْوَلَدُ عَلَى [كُرْسِيٍّ].','The boy sat on a chair.',st(2,A('عَلَى (on)')),wn(0,'It is one chair.'),wg(0,HE)),
+ K('na10','شَكَرَ الْمُعَلِّمُ [اللَّاعِبِينَ].','The teacher thanked the players.',st(1,O('who did the teacher thank')),wn(2,'eena is a plural ending.'),wg(0,'The masculine plural is for men, or a mixed group.'),wk(0,'eena is the masculine plural ending.'))];
+// gender
+const gk=(a,why)=>({tag:'Which kind',q:'Which kind of feminine is it?',o:['Real Feminine','Ends in ة, اء or ى','Broken Plurals','Proper names of places','Body parts in pairs','Random others (BASS)'],a,hint:'Is she female in real life? Then check the ending, then the meaning. If there is no clue at all, it is BASS: because the Arabs said so.',why});
+const g2=(a,why)=>({tag:'Gender',q:'Gender',o:G,a,hint:'Look at the other words. A فِعْل ending in ت, or a describing word ending in ة, shows feminine.',why});
+const G2=[
+ K('ga1','طَلَعَتِ [الشَّمْسُ].','The sun came up.',g2(1,'The فِعْل has a ت on the end, طَلَعَتِ, so the sun is feminine.'),gk(5,'No clue in the word itself: the Arabs said so.')),
+ K('ga2','[الْبَابُ] مَفْتُوحٌ.','The door is open.',g2(0,'مَفْتُوحٌ has no ة, so the door is masculine.')),
+ K('ga3','[الْغُرْفَةُ] وَاسِعَةٌ.','The room is spacious.',g2(1,'وَاسِعَةٌ ends in ة to match a feminine word.'),gk(1,'It ends in ة.')),
+ K('ga4','نَامَتِ [الْأُمُّ].','The mother slept.',g2(1,'The فِعْل has a ت on the end: نَامَتِ.'),gk(0,'A mother is actually female.')),
+ K('ga5','[الْعَيْنُ] مَفْتُوحَةٌ.','The eye is open.',g2(1,'مَفْتُوحَةٌ ends in ة to match a feminine word.'),gk(4,'Eyes come in a pair.'))];
+const G3=[
+ K('ga6','اِشْتَعَلَتِ [النَّارُ].','The fire flared up.',g2(1,'The فِعْل has a ت on the end: اِشْتَعَلَتِ.'),gk(5,'No clue in the word itself: the Arabs said so.')),
+ K('ga7','[الْأَقْلَامُ] جَدِيدَةٌ.','The pens are new.',g2(1,'جَدِيدَةٌ ends in ة, because the pens are treated as “she”.'),gk(2,'One pen is قَلَمٌ. أَقْلَامٌ is its broken plural.')),
+ K('ga8','[الْقَلَمُ] جَدِيدٌ.','The pen is new.',g2(0,'جَدِيدٌ has no ة. One pen is masculine.')),
+ K('ga9','[بَارِيسُ] جَمِيلَةٌ.','Paris is beautiful.',g2(1,'جَمِيلَةٌ ends in ة to match a feminine word.'),gk(3,'Names of places are feminine.')),
+ K('ga10','هَذِهِ [صَحْرَاءُ] كَبِيرَةٌ.','This is a big desert.',g2(1,'هَذِهِ (this) and كَبِيرَةٌ are both feminine, to match it.'),gk(1,'It ends in اء.'))];
+// everything together
+const wt=(a,why)=>({tag:'Light or heavy',q:'Is it light (L) or heavy (H)?',o:['Light (L)','Heavy (H)','Neither'],a,hint:'Heavy ends in an “n” sound. Light has lost it. A word starting with ال is neither.',why});
+const X1=[
+ ta('xa1','ذَهَبَ الطَّالِبُ إِلَى الْمَكْتَبَةِ.','The student went to the library.','ذَهَبَ:f الطَّالِبُ:0 إِلَى:h الْمَكْتَبَةِ:2','الطَّالِبُ is the doer, so it is رَفْع. الْمَكْتَبَةِ comes after إِلَى, so it is جَرّ.'),
+ ta('xa2','أَكَلَتِ الْبِنْتُ تُفَّاحَةً فِي الْحَدِيقَةِ.','The girl ate an apple in the garden.','أَكَلَتِ:f الْبِنْتُ:0 تُفَّاحَةً:1 فِي:h الْحَدِيقَةِ:2','الْبِنْتُ is the doer, so it is رَفْع. تُفَّاحَةً is what she ate, so it is نَصْب. الْحَدِيقَةِ comes after فِي, so it is جَرّ.'),
+ ta('xa3','شَرَحَ مُعَلِّمُ الْمَدْرَسَةِ الدَّرْسَ.','The school’s teacher explained the lesson.','شَرَحَ:f مُعَلِّمُ:0 الْمَدْرَسَةِ:2 الدَّرْسَ:1','مُعَلِّمُ is the doer, so it is رَفْع. الْمَدْرَسَةِ comes after “of” (the teacher of the school), so it is جَرّ. الدَّرْسَ is what he explained, so it is نَصْب.'),
+ ta('xa4','وَضَعَتِ الْأُمُّ كِتَابَ الْوَلَدِ عَلَى الطَّاوِلَةِ.','The mother put the boy’s book on the table.','وَضَعَتِ:f الْأُمُّ:0 كِتَابَ:1 الْوَلَدِ:2 عَلَى:h الطَّاوِلَةِ:2','الْأُمُّ is the doer, so it is رَفْع. كِتَابَ is what she put, so it is نَصْب. الْوَلَدِ comes after “of”, and الطَّاوِلَةِ comes after عَلَى, so both are جَرّ.')];
+const X2=[
+ K('xb1','كَتَبَ [الْمُعَلِّمُونَ] رِسَالَةً.','The teachers wrote a letter.',st(0,D('the teachers wrote')),wn(2,'oona is a plural ending.'),wg(0,'The masculine plural is for men, or a mixed group.'),wk(0,'oona is the masculine plural ending.'),wt(2,AL),fx(0,'It takes every ending in the Muslim chart, so it is fully flexible.')),
+ K('xb2','قَرَأَتِ الْبِنْتُ [قِصَّتَيْنِ].','The girl read two stories.',st(1,O('what did the girl read')),wn(1,'ayni is the dual ending: exactly two.'),wg(1,'One story is قِصَّةٌ, which ends in ة.'),wt(1,'It keeps its “ayni” ending, with the “n”, so it is heavy.'),fx(0,'Because of ending combination it is heavy, therefore, fully flexible.')),
+ K('xb3','سَافَرَ الْأَبُ إِلَى [لَنْدَنَ].','The father travelled to London.',st(2,A('إِلَى (to)')+' It shows a fathah because it can never take a kasrah.'),wn(0,'It is one place.'),wg(1,'Names of places are feminine.'),wt(0,'Partly flexible words are always light. The last ن is part of the name.'),fx(1,'Partly flexible (name of place).')),
+ K('xb4','فَتَحَ الْحَارِسُ [أَبْوَابَ] الْمَدْرَسَةِ.','The guard opened the school’s doors.',st(1,O('what did the guard open')),wn(2,'One door is بَابٌ. أَبْوَابٌ is doors.'),wg(1,TH),wk(4,'The inside changed, and doors are things.'),wt(0,OW),fx(0,'It can take every ending, so it is fully flexible.'))];
+const l2=(id,n,d,c,items)=>({...les(id,n,d,c,items),lv:2});
+[[l2('L2ty1','Sentences 1 to 3 in Arabic','لَعِبَ الْأَطْفَالُ فِي الْغُرْفَةِ','3 sentences',ar10.slice(0,3)),l2('L2ty2','Sentences 4 to 6 in Arabic','The lemonade stand','3 sentences',ar10.slice(3,6)),l2('L2ty3','Sentences 7 to 10 in Arabic','Watch for the hidden “he”','4 sentences',ar10.slice(6))],
+ [l2('L2ch1','Muslim chart in sentences','Status, number and gender','9 sentences',cM),l2('L2ch2','Muslimah chart in sentences','Status, number and gender','9 sentences',cF)],
+ [l2('L2li1','Sentences 1 to 4','Light, heavy or neither','4 sentences',l2L),l2('L2li2','Sentences 5 to 8','Light, heavy or neither','4 sentences',l2H)],
+ [l2('L2fl1','Sentences 1 to 5','Status and flexibility','5 sentences',F2),l2('L2fl2','Sentences 6 to 10','When the ending hides the status','5 sentences',F3)],
+ [l2('L2nu1','Sentences 1 to 5','Status, number, gender and plural','5 sentences',N2),l2('L2nu2','Sentences 6 to 10','Status, number, gender and plural','5 sentences',N3)],
+ [l2('L2ge1','Sentences 1 to 5','Find the clue in the sentence','5 sentences',G2),l2('L2ge2','Sentences 6 to 10','Find the clue in the sentence','5 sentences',G3)],
+ [l2('L2mx1','Analyse the whole sentence','Every word, one by one','4 sentences',X1),l2('L2mx2','Analyse every property','Status, number, gender, type and more','4 sentences',X2)]].forEach((x,i)=>TP[i].L.push(...x));
+
 let S={v:'home',done:{},snd:true},R=null,AC;
 const APP=!!document.querySelector('link[rel=manifest]');
 try{const n=localStorage.wordDetective2,x=JSON.parse(n||localStorage.wordDetective1||'{}');S.snd=x.snd!==false;S.done=n?x.done||{}:Object.fromEntries(Object.entries(x.done||{}).map(([k,v])=>['mix'+k,v]))}catch{}
@@ -328,20 +443,24 @@ const scene=(on,cls='')=>`<svg class="${cls}" viewBox="0 0 400 230" role="img" a
 const thumb=on=>`<svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" fill="#06292E"/>${lamp(36,24,on,1.1,30)}</svg>`;
 
 const fin=t=>t.L.filter(l=>S.done[l.id]).length,lit=()=>TP.map(t=>fin(t)>0);
-const card=(at,on,n,d,p,now)=>`<li><button ${at} class="${now?'now':''}">${thumb(on)}<span><strong>${rich(n)}</strong><span class="s m">${rich(d)}</span><br><span class="pill ${on?'d':''}">${p}</span></span></button></li>`;
+const card=(at,on,n,d,p,now,x)=>`<li><button ${at} class="${now?'now':''}">${thumb(on)}<span><strong>${rich(n)}</strong><span class="s m">${rich(d)}</span><br><span class="pill ${on?'d':''}">${p}</span></span></button>${x||''}</li>`;
 function home(){let k=TP.findIndex(t=>fin(t)<Math.min(t.L.length,t.grid?1:99));const all=k<0;if(all)k=0;const l=Math.max(0,TP[k].L.findIndex(x=>!S.done[x.id]));
 app.innerHTML=`<div class="hero"><div class="hin">${scene(lit())}<div class="htx"><h1 tabindex="-1">Word detective</h1><p>Every Arabic word carries clues. Finish a lesson in each topic to light its lantern.</p><button class="btn g" data-play="${k}.${l}">${all?'Play again':'Start'}: ${TP[k].n}</button></div></div></div>
-<ul class="les">${TP.map((t,i)=>card(`data-topic="${i}"`,fin(t)>0,t.n,t.d,`${fin(t)} of ${t.L.length} ${t.grid?'words':'lessons'}`,i===k)).join('')}</ul>${more()}
+<ul class="les">${TP.map((t,i)=>card(`data-topic="${i}"`,fin(t)>0,t.n,t.d,`${fin(t)} of ${t.L.length} ${t.grid?'done':'lessons'}`,i===k,skip(i,1))).join('')}</ul>${more()}
 <p class="s m draft">Draft lessons, not yet checked by a teacher. Topics 1 to 6 follow class sheets by Abdus Salam Subhan (Arabic Grammar Studies) and related handouts.</p>`}
 const more=()=>APP?extra():'';
 const ctab=(st,f,l,on=-2,n=9)=>{const F=forms(st,f,l);return `<div class="ct">${N.map(x=>`<div class="hd3">${lab(x)}</div>`).join('')}${SO.map((x,r)=>`<div class="rw">${lab(x)}</div>${[0,1,2].map(c=>{const i=c*3+r;return `<div class="cl ${i<n?'y':i===on?'on':''}" lang="ar">${i<n?F[i]:''}</div>`}).join('')}`).join('')}</div>`};
-function topic(){const t=TP[S.t],nx=t.L.findIndex(l=>!S.done[l.id]);
-app.innerHTML=`<button class="txt back" data-up>All topics</button><div class="th"><h1 tabindex="-1">${t.n}</h1><p class="s m">From: ${t.src}</p></div><div class="rule"><h2>The idea</h2><ul>${t.r.map(x=>`<li>${rich(x)}</li>`).join('')}</ul>${t.ch?`<details><summary>See the ${t.ch[0][2]?'light ':''}charts</summary><h2>Muslim Chart (Masculine)</h2>${ctab(...t.ch[0].concat(t.ch[0][2]?[]:[0]))}<h2>Muslimah Chart (Feminine)</h2>${ctab(...t.ch[1].concat(t.ch[1][2]?[]:[0]))}</details>`:''}</div>
-${t.grid?`<h2>Pick a word</h2><p class="m">Each word has a masculine and a feminine chart.</p><ul class="words">${t.L.map((l,i)=>`<li><button class="opt ${S.done[l.id]?'dn':''}" lang="ar" data-play="${S.t}.${i}">${l.n}<small lang="en">${S.done[l.id]?'Done':i?'Start':'Start here'}</small></button></li>`).join('')}</ul>`
-:`<ul class="les">${t.L.map((l,i)=>card(`data-play="${S.t}.${i}"`,!!S.done[l.id],l.n,l.d,S.done[l.id]?`Done, ${S.done[l.id][0]} of ${S.done[l.id][1]} first time`:l.c,i===nx)).join('')}</ul>`}`}
+const L2=t=>TP[t].L.findIndex(l=>l.lv===2);
+const skip=(t,lv)=>lv===2?(t+1<TP.length?`<button class="skip" data-play="${t+1}.0">Skip to next topic</button>`:''):`<button class="skip" data-play="${t}.${L2(t)}">Skip to Level 2</button>`;
+const lvl=v=>{const t=TP[S.t],ix=t.L.map((l,i)=>i).filter(i=>(t.L[i].lv||1)===v),nx=t.L.findIndex(l=>!S.done[l.id]);
+return `<div class="lv"><h2>Level ${v}</h2><p class="m">${v===2?'Analyse full Arabic sentences.':t.grid?'Pick a word. Each word has a masculine and a feminine chart.':'Start here.'}</p></div>`+(t.grid&&v===1?`<ul class="words">${ix.map(i=>{const l=t.L[i];return `<li><button class="opt ${S.done[l.id]?'dn':''}" lang="ar" data-play="${S.t}.${i}">${l.n}<small lang="en">${S.done[l.id]?'Done':i?'Start':'Start here'}</small></button></li>`}).join('')}</ul>`
+:`<ul class="les">${ix.map(i=>{const l=t.L[i];return card(`data-play="${S.t}.${i}"`,!!S.done[l.id],l.n,l.d,S.done[l.id]?`Done, ${S.done[l.id][0]} of ${S.done[l.id][1]} first time`:l.c,i===nx)}).join('')}</ul>`)};
+function topic(){const t=TP[S.t];
+app.innerHTML=`<button class="txt back" data-up>All topics</button><div class="th"><h1 tabindex="-1">${t.n}</h1><p class="s m">From: ${t.src}</p>${skip(S.t,1)}</div><div class="rule"><h2>The idea</h2><ul>${t.r.map(x=>`<li>${rich(x)}</li>`).join('')}</ul>${t.ch?`<details><summary>See the ${t.ch[0][2]?'light ':''}charts</summary><h2>Muslim Chart (Masculine)</h2>${ctab(...t.ch[0].concat(t.ch[0][2]?[]:[0]))}<h2>Muslimah Chart (Feminine)</h2>${ctab(...t.ch[1].concat(t.ch[1][2]?[]:[0]))}</details>`:''}</div>
+${lvl(1)}${lvl(2)}`}
 const nav=(v,t)=>{const was=S.v;S.v=v;if(t!=null)S.t=t;if(APP){const st={v,t:S.t};if(was==='play'||was==='res')history.replaceState(st,'');else history.pushState(st,'')}};
 const back=()=>{if(APP&&history.state&&history.state.v)return history.back();S.v=S.v==='topic'?'home':'topic';draw(1)};
-function start(k){const[t,i]=k.split('.').map(Number),l=TP[t].L[i];if(S.v==='home')nav('topic',t);nav('play',t);R={t,l:i,id:l.id,mix:l.mix,items:l.items,q:l.items.map(x=>({x})),i:0,first:{},right:0,easy:false,again:false};load()}
+function start(k){const[t,i]=k.split('.').map(Number),l=TP[t].L[i];if(S.v==='home')nav('topic',t);nav('play',t);R={t,l:i,lv:l.lv||1,id:l.id,mix:l.mix,items:l.items,q:l.items.map(x=>({x})),i:0,first:{},right:0,easy:false,again:false};load()}
 function load(){const c=R.q[R.i].x;R.k=0;R.sel=null;R.res=null;R.slip=false;R.hint=false;R.pick=[];R.got=[];R.half=null;R.word=null;R.wrong=null;R.ti=0;R.bad=[];R.miss=[];
 R.ord=c.t==='build'?mix(c.tiles.map((_,i)=>i)):c.t==='match'?[mix(c.p.map((_,i)=>i)),mix(c.p.map((_,i)=>i))]:c.t==='chart'?mix([...new Set(forms(c.st,c.f,c.l))]):c.o&&!c.keep&&c.t!=='doors'?mix(c.o.map((_,i)=>i)):null;draw(1)}
 const cur=()=>R.q[R.i].x;
@@ -351,13 +470,13 @@ function draw(focus){if(S.v==='home'){$('#head').hidden=false;home()}else if(S.v
 $('#snd').textContent=S.snd?'Sound on':'Sound off';$('#snd').setAttribute('aria-pressed',S.snd);
 if(focus){scrollTo(0,0);const h=app.querySelector('h1');h&&h.focus({preventScroll:true})}}
 
-function play(){const c=cur(),s=step(),r=R.res;let b='',q=c.t==='case'?s.q:c.t==='tag'?tq():c.q,hint=c.t==='case'?s.hint:c.t==='tag'?th():c.hint;
+function play(){const c=cur(),s=step(),r=R.res;let b='',q=c.t==='case'?s.q:c.t==='tag'?tq():c.q,hint=(c.t==='case'?s.hint:c.t==='tag'?th():c.hint)+(c.l2||(c.t==='tag'&&c.ar)?' Meaning: '+(c.full||c.en):'');
 const opts=(cls='')=>`<div class="opts ${cls}">${(R.ord&&c.t!=='case'?R.ord:s.o.map((_,i)=>i)).map(i=>`<button class="opt ${r?(i===s.a?'good':i===R.sel?'bad':'gone'):''}"${la(s.o[i])} data-o="${i}" aria-pressed="${R.sel===i}" ${r?'disabled':''}>${lab(s.o[i])}</button>`).join('')}</div>`;
 if(c.t==='pick'||c.t==='gap')b=`<div class="show">${c.ar?`<p class="ar" lang="ar">${r&&c.t==='gap'?c.ar.replace('…',`<mark>${c.o[c.a]}</mark>`):sent(c.ar)}</p>`:''}${c.en?`<p class="m">${c.en}</p>`:''}</div>`+opts();
 if(c.t==='case')b=`<div class="show"><p class="ar ${c.word?'word':''}" lang="ar">${sent(c.ar)}</p><p class="m">${R.k===c.steps.length-1&&r?c.full:c.en}</p>${c.note?`<p class="s m">${rich(c.note)}</p>`:''}<div class="file" aria-label="Clues found">${c.steps.map((t,i)=>{const y=i<R.k||(i===R.k&&r);return `<span class="${y?'y':''}">${y?rich(txt(t.o[t.a])).replace(/^Coming after.*/,'After a small word').replace(/^The inside.*/,'Changed inside').replace(/^Having.*/,'Done to them').replace(/^The inside changed.*/,'Changed inside').replace(/^None\. .*/,'Cannot exist'):t.tag+'?'}</span>`}).join('')}</div></div>`+opts();
 if(c.t==='doors'&&c.v){const i=c.items[R.k][0],tk=V[c.v].split(' ');b=`<div class="show"><p class="qr" lang="ar">${tk.map((w,n)=>n===i?`<mark>${w}</mark>`:w).join(' ')}</p><p class="s m">Quran ${c.v}. Quran text: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a></p>${c.items.length>1?`<p class="s m">${R.k+1} of ${c.items.length}</p>`:''}</div>`+opts('doors')}
-else if(c.t==='doors'){const [w,,en]=c.items[R.k];b=`<div class="show"><p class="ar ${w.includes(' ')?'':'word'}" lang="ar">${sent(w)}</p><p class="m">${r||c.show||c.o.length===2?en:'What does the ending tell you?'}</p><p class="s m">${R.k+1} of ${c.items.length}</p></div>`+opts('doors')}
-if(c.t==='tag'){const T2=tlist(),x=T2[R.ti];b=`<div class="show"><div class="sen">${c.w.map((w,i)=>{const a=T2.findIndex(z=>z.i===i&&!z.s)<R.ti,z=T2.findIndex(z=>z.i===i&&z.s),d=z>=0&&z<R.ti;return `<span class="${x&&x.i===i&&!r?'on':a?'k'+w.k:''}">${w.w}<small>${(z=>z&&`<span lang="ar">${z}</span>`)(r||d?(w.k?TN[w.k]:'اِسْم '+SN[w.s]):a?TN[w.k]:'')}</small></span>`}).join('')}</div></div>`+(r?'':`<p class="tip" role="status">${R.bad.length?rich((x.s?SW:TW)[tans()]):''}</p><div class="opts">${(x.s?SO:TY).map((o,i)=>`<button class="opt ${R.bad.includes(i)?'bad':''}" data-tg="${i}" ${R.bad.includes(i)?'disabled':''}>${lab(o)}</button>`).join('')}</div>`)}
+else if(c.t==='doors'){const [w,,en]=c.items[R.k];b=`<div class="show"><p class="ar ${w.includes(' ')?'':'word'}" lang="ar">${c.red?sent(w).replace('<mark>','<mark class="rd">'):sent(w)}</p><p class="m">${r||c.show||c.o.length===2?en:c.ask||'What does the ending tell you?'}</p><p class="s m">${R.k+1} of ${c.items.length}</p></div>`+opts('doors')}
+if(c.t==='tag'){const T2=tlist(),x=T2[R.ti];b=`<div class="show">${c.ar?`<p class="full" lang="ar">${c.ar}</p>`:''}<div class="sen ${c.ar?'a':''}">${c.w.map((w,i)=>{const a=T2.findIndex(z=>z.i===i&&!z.s)<R.ti,z=T2.findIndex(z=>z.i===i&&z.s),d=z>=0&&z<R.ti;return `<span class="${x&&x.i===i&&!r?'on':a?'k'+w.k:''}"${c.ar?' lang="ar"':''}>${w.w}<small>${(z=>z&&`<span lang="ar">${z}</span>`)(r||d?(w.k?TN[w.k]:'اِسْم '+SN[w.s]):a?TN[w.k]:'')}</small></span>`}).join('')}</div>${r&&c.en?`<p class="m" style="margin-top:8px">${c.en}</p>`:''}</div>`+(r?'':`<p class="tip" role="status">${R.bad.length?rich(cur().ar&&x.s&&tans()===2?'Look again. It comes after a حَرْف, or after “of”, so it is جَرّ.':(x.s?SW:TW)[tans()]):''}</p><div class="opts">${(x.s?SO:TY).map((o,i)=>`<button class="opt ${R.bad.includes(i)?'bad':''}" data-tg="${i}" ${R.bad.includes(i)?'disabled':''}>${lab(o)}</button>`).join('')}</div>`)}
 if(c.t==='chart'){const F=forms(c.st,c.f,c.l);b=`<h2 style="margin-bottom:8px">${c.sub}</h2>`+ctab(c.st,c.f,c.l,r?-2:R.ti,r?9:R.ti)+(r?'':`<p class="tip" role="status">${R.bad.length?'Not that one. '+c.hint:''}</p><div class="opts forms">${R.ord.map(o=>`<button class="opt ${R.bad.includes(o)?'bad':''}" lang="ar" data-cf="${o}" ${R.bad.includes(o)?'disabled':''}>${o}</button>`).join('')}</div>`)}
 if(c.t==='build')b=`<p class="m" style="margin-bottom:8px">${c.en}</p><div class="slot" aria-label="Your sentence">${R.pick.map((i,n)=>`<button class="opt ${r?(r.ok?'good':'bad'):''}" lang="ar" data-un="${n}" ${r?'disabled':''}>${c.tiles[i]}</button>`).join('')}</div><div class="tiles">${R.ord.filter(i=>!R.pick.includes(i)).map(i=>`<button class="opt" lang="ar" data-tile="${i}" ${r?'disabled':''}>${c.tiles[i]}</button>`).join('')}</div>`;
 if(c.t==='match'){const cell=(sd,i)=>{const d=R.got.includes(i),t=c.p[i][sd],w=R.wrong&&R.wrong[sd]===i;return `<button class="opt ${d?'good':w?'bad':''}"${la(t)} data-m="${sd}${i}" aria-pressed="${!!(R.half&&R.half[0]===sd&&R.half[1]===i)}" ${d?'disabled':''}>${t}</button>`};
@@ -368,14 +487,14 @@ let f;
 if(r){const t=r.g&&T[r.g];f=`<div class="foot ${r.ok?'g':'b'}" role="status"><h2>${r.ok?r.h||'Correct':'Not quite'}</h2>${r.ans?`<p>${rich('Answer: '+r.ans)}</p>`:''}<p>${rich(r.why)}</p>${r.full?`<p class="m">${r.full}</p>`:''}${t?`<p class="s gram">Its grammar name: <strong>${t[0]}</strong>${t[1]?` <span lang="ar">${t[1]}</span>`:''}</p>`:''}<button class="btn w" data-next>Continue</button></div>`}
 else f=auto?'<div class="foot"></div>':`<div class="foot"><button class="btn w" data-check ${ready?'':'disabled'}>Check</button></div>`;
 app.innerHTML=`<div class="ex"><div class="top"><button class="txt" data-stop>Stop</button><div class="track" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="${R.q.length}" aria-valuenow="${R.i}"><i style="width:${Math.max(3,R.i/R.q.length*100)}%"></i></div>${!R.mix||R.easy||R.again||R.i>6?'':'<button class="txt" data-easy>Too easy?</button>'}</div>
-${R.q[R.i].re?'<p class="s"><span class="pill" style="margin:0 0 8px">One you missed. Try it again</span></p>':''}${c.ins?`<p class="s m ins">${c.ins}</p>`:''}<div class="qh"><h1 tabindex="-1">${rich(q)}</h1>${r?'':`<button class="q" data-hint aria-expanded="${R.hint}" aria-label="Help with this question">?</button>`}</div>${R.hint&&!r?`<p class="hint" role="status">${rich(hint)}</p>`:''}${b}${f}</div>`;
+<div class="skr">${skip(R.t,R.lv)}</div>${R.q[R.i].re?'<p class="s"><span class="pill" style="margin:0 0 8px">One you missed. Try it again</span></p>':''}${c.ins?`<p class="s m ins">${c.ins}</p>`:''}<div class="qh"><h1 tabindex="-1">${rich(q)}</h1>${r?'':`<button class="q" data-hint aria-expanded="${R.hint}" aria-label="Help with this question">?</button>`}</div>${R.hint&&!r?`<p class="hint" role="status">${rich(hint)}</p>`:''}${b}${f}</div>`;
 if(r)$('[data-next]').focus({preventScroll:true})}
 
 // each word's type, then the job of each naming word
 const tlist=()=>{const w=cur().w;return w.map((_,i)=>({i,s:0})).concat(w.map((z,i)=>({i,s:1})).filter(z=>w[z.i].k===0))};
 const tans=()=>{const z=tlist()[R.ti],w=cur().w[z.i];return z.s?w.s:w.k};
 const tq=()=>{const z=tlist()[R.ti];return !z?'Sentence solved':z.s?'If it is an Ism, what status is it in (raf’a, nasb or jarr)?':'Find out whether the word is an Ism (اِسْم), Fi’l (فِعْل) or Harf (حَرْف).'};
-const th=()=>{const z=tlist()[R.ti];return z&&z.s?'رَفْع is the doer. نَصْب is a detail: what, where, when or how. جَرّ comes after “of”, so turn “his lunch” into “the lunch of his”.':'اِسْم names or describes a person, place, thing or idea. فِعْل is an action. حَرْف makes no sense until another word follows it.'};
+const th=()=>{const z=tlist()[R.ti];return z&&z.s?'رَفْع is the doer. نَصْب is a detail: what, where, when or how. جَرّ comes after “of”, so turn “his lunch” into “the lunch of his”.'+(cur().ar?' It also comes after a حَرْف such as فِي.':''):'اِسْم names or describes a person, place, thing or idea. فِعْل is an action. حَرْف makes no sense until another word follows it.'};
 function answer(ok,o){if(!ok)R.slip=true;R.res={ok,...o};snd(ok?'ok':'no');draw()}
 function check(){const c=cur(),s=step();
 if(c.t==='build'){const v=R.pick.map(i=>c.tiles[i]).join(' '),ok=c.a.includes(v);return answer(ok,{ans:ok?'':c.a[0],why:c.why,g:c.g})}
@@ -391,13 +510,13 @@ R.i++;
 if(R.i>=R.q.length){const g=Object.values(R.first).filter(Boolean).length,t=Object.keys(R.first).length,o=S.done[R.id];R.right=g;R.fresh=!fin(TP[R.t]);if(!o||g/t>=o[0]/o[1])S.done[R.id]=[g,t];save();nav('res');snd('win');return draw(1)}
 if(R.q[R.i].re)R.again=true;load()}
 function result(){const tp=TP[R.t],m=[...new Map(R.items.concat(R.mix?HARD:[]).map(x=>[x.id,x])).values()].filter(x=>R.first[x.id]===false),n=R.l+1<tp.L.length?R.l+1:null,t=Object.keys(R.first).length;
-const name=x=>x.t==='tag'?x.w.map(w=>w.w).join(' ')+'.':x.t==='chart'?`The ${x.f?'feminine':'masculine'} chart for ${x.st}`:x.v?'Quran '+x.v:x.word?`${x.ar}, ${x.en}`:x.t==='case'?x.full:x.full||x.en||(x.t==='doors'?x.items.map(z=>z[0]).filter(z=>!z.includes(' ')).join('، ')||'Sorting words by job':x.t==='match'?'Matching: '+x.p.map(z=>z[0]).filter(z=>!z.includes(' ')).join('، '):x.q);
+const name=x=>x.nm?x.nm:x.t==='tag'&&x.ar?x.ar+' '+x.en:x.t==='tag'?x.w.map(w=>w.w).join(' ')+'.':x.t==='chart'?`The ${x.f?'feminine':'masculine'} chart for ${x.st}`:x.v?'Quran '+x.v:x.word?`${x.ar}, ${x.en}`:x.t==='case'?x.full:x.full||x.en||(x.t==='doors'?x.items.map(z=>z[0]).filter(z=>!z.includes(' ')).join('، ')||'Sorting words by job':x.t==='match'?'Matching: '+x.p.map(z=>z[0]).filter(z=>!z.includes(' ')).join('، '):x.q);
 app.innerHTML=`<div class="res"><div class="hero ${R.fresh?'new':''}">${scene(lit())}</div><h1 tabindex="-1">${R.fresh?'Lantern lit':'Lesson finished'}</h1><p>You got ${R.right} of ${t} right first time.${m.length?' You then fixed the rest.':''}</p>${m.length?`<div class="rev"><h2>Worth another look</h2><ul>${m.map(x=>`<li>${rich(name(x))}</li>`).join('')}</ul></div>`:''}${n!=null?`<button class="btn g w" data-play="${R.t}.${n}">Next: ${rich(tp.L[n].n)}</button>`:''}<button class="btn w" data-stop>Back to ${tp.n}</button></div>`}
 const MSG='Word detective feedback\n\n1. Any Arabic mistakes?\n\n2. Too easy, right or too hard?\n\n3. What would you change?\n';
 let ask=null;const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const extra=()=>`<div class="more">${installed()?'':`<div class="box"><h2>Put it on your phone</h2>${ask?'<p class="m">It opens like an app and works without internet.</p><button class="btn w" data-install>Install app</button>':`<p class="m">${/iPhone|iPad/.test(navigator.userAgent)?'In Safari, tap Share, then Add to Home Screen.':'Open your browser menu, then choose Install app or Add to Home screen. In Samsung Internet it may say Add page to, then Home screen.'}</p>`}</div>`}<div class="box"><h2>What do you think?</h2><p class="m">Is any Arabic wrong? Too easy or too hard? Send your thoughts on WhatsApp.</p><a class="btn g" target="_blank" rel="noopener" href="https://wa.me/447789638250?text=${encodeURIComponent(MSG)}">Give feedback on WhatsApp</a></div></div>`;
 if(APP){addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(S.v==='home')draw()});addEventListener('appinstalled',()=>{ask=null;if(S.v==='home')draw()});
-addEventListener('popstate',e=>{const s=e.state||{v:'home'};S.v=s.v==='topic'?'topic':'home';if(s.t!=null)S.t=s.t;draw(1)});if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+addEventListener('popstate',e=>{const s=e.state||{v:'home'},in_=S.v==='play'||S.v==='res';S.v=s.v==='topic'?'topic':'home';if(in_&&S.v==='topic')history.replaceState({v:'topic',t:S.t},'');else if(s.t!=null)S.t=s.t;draw(1)});if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,has=k=>k in d;
 if(has('snd')){S.snd=!S.snd;save();snd('tap');return draw()}
