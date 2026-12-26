@@ -62,7 +62,7 @@ main{max-width:1080px;margin:auto;padding:0 16px}
 .draft{padding-bottom:32px}
 .more{display:grid;gap:12px;margin-bottom:20px}@media(min-width:860px){.more{grid-template-columns:1fr 1fr}}
 .box{background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px}.box p{margin:4px 0 14px}a.btn{display:grid;place-items:center;text-decoration:none;text-align:center}
-.lv{margin-top:24px}.lv h2{font-size:1.375rem}.lv+.les,.lv+.words{margin-top:12px}.les strong [lang=ar]{font-weight:600}.sen.a{direction:rtl}.sen.a>span{font-size:1.625rem;line-height:1.7}.full{font-size:1.75rem;line-height:1.9;margin-bottom:8px}.show mark.rd{background:none;color:#C00000;border-color:#C00000;border-bottom-width:3px;padding:0 2px}.skip{min-height:44px;padding:6px 16px;margin-top:8px;border:2px solid var(--pine);border-radius:14px;background:#fff;color:var(--pine-d);font-weight:600;font-size:.9375rem}.skip:hover{background:var(--mist)}.les li{display:flex;flex-direction:column}.les li>button:first-child{height:auto;flex:1}.les .skip{align-self:flex-end}.skr{display:flex;justify-content:flex-end;margin:-10px 0 10px}.skr .skip{margin:0}.back{margin:8px 0 0 -8px}.th{padding:4px 0 0}.th h1{font-size:1.75rem}
+.lv{margin-top:24px}.lv h2{font-size:1.375rem}.lv+.les,.lv+.words{margin-top:12px}.les strong [lang=ar]{font-weight:600}.sen.a{direction:rtl}.sen.a>span{font-size:1.625rem;line-height:1.7}.full{font-size:1.75rem;line-height:1.9;margin-bottom:8px}.show mark.rd{background:none;color:#C00000;border-color:#C00000;border-bottom-width:3px;padding:0 2px}.tog{display:inline-flex;padding:4px;border-radius:16px;background:var(--mist);border:2px solid var(--line)}.tog button{min-height:44px;padding:4px 18px;border:0;border-radius:12px;background:none;color:var(--pine-d);font-weight:600;font-size:.9375rem}.tog button[aria-pressed=true]{background:var(--pine);color:#fff}.lvb{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}.lvb h2{font-size:1.375rem}.lvb+.les{margin-top:14px}.lv .tog{margin-bottom:8px}.les li{display:flex;flex-direction:column}.les li>button:first-child{height:auto;flex:1}.skr{display:flex;justify-content:center;margin:-8px 0 12px}.back{margin:8px 0 0 -8px}.th{padding:4px 0 0}.th h1{font-size:1.75rem}
 .rule{background:#fff;border:2px solid var(--line);border-radius:22px;padding:14px 18px;margin:16px 0}.rule ul{margin:6px 0 0;padding-inline-start:20px}.rule li{margin:4px 0}.rule summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--pine-d);font-weight:500;text-decoration:underline;text-underline-offset:3px}
 .words{list-style:none;padding:0;margin:16px 0 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
 .words .opt{width:100%;font-size:1.375rem;text-align:center;padding-inline:4px}.words small{display:block;font-size:.8125rem;line-height:1.3;color:var(--slate);direction:ltr}
@@ -424,10 +424,10 @@ const l2=(id,n,d,c,items)=>({...les(id,n,d,c,items),lv:2});
  [l2('L2ge1','Sentences 1 to 5','Find the clue in the sentence','5 sentences',G2),l2('L2ge2','Sentences 6 to 10','Find the clue in the sentence','5 sentences',G3)],
  [l2('L2mx1','Analyse the whole sentence','Every word, one by one','4 sentences',X1),l2('L2mx2','Analyse every property','Status, number, gender, type and more','4 sentences',X2)]].forEach((x,i)=>TP[i].L.push(...x));
 
-let S={v:'home',done:{},snd:true},R=null,AC;
+let S={v:'home',done:{},snd:true,lv:1},R=null,AC;
 const APP=!!document.querySelector('link[rel=manifest]');
-try{const n=localStorage.wordDetective2,x=JSON.parse(n||localStorage.wordDetective1||'{}');S.snd=x.snd!==false;S.done=n?x.done||{}:Object.fromEntries(Object.entries(x.done||{}).map(([k,v])=>['mix'+k,v]))}catch{}
-const save=()=>{try{localStorage.wordDetective2=JSON.stringify({done:S.done,snd:S.snd})}catch{}};
+try{const n=localStorage.wordDetective2,x=JSON.parse(n||localStorage.wordDetective1||'{}');S.snd=x.snd!==false;S.lv=x.lv===2?2:1;S.done=n?x.done||{}:Object.fromEntries(Object.entries(x.done||{}).map(([k,v])=>['mix'+k,v]))}catch{}
+const save=()=>{try{localStorage.wordDetective2=JSON.stringify({done:S.done,snd:S.snd,lv:S.lv})}catch{}};
 const tone=(f,at=0,d=.12,v=.05)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+at;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)};
 const snd=k=>{if(!S.snd||(S.v==='play'&&R&&cur()&&cur().v))return;try{AC=AC||new AudioContext;if(AC.state==='suspended')AC.resume();({tap:()=>tone(520,0,.06),ok:()=>{tone(660);tone(880,.1,.2)},no:()=>tone(220,0,.22),win:()=>[523,659,784].forEach((f,i)=>tone(f,i*.1,.3))})[k]()}catch{}};
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -444,23 +444,26 @@ const thumb=on=>`<svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" he
 
 const fin=t=>t.L.filter(l=>S.done[l.id]).length,lit=()=>TP.map(t=>fin(t)>0);
 const card=(at,on,n,d,p,now,x)=>`<li><button ${at} class="${now?'now':''}">${thumb(on)}<span><strong>${rich(n)}</strong><span class="s m">${rich(d)}</span><br><span class="pill ${on?'d':''}">${p}</span></span></button>${x||''}</li>`;
-function home(){let k=TP.findIndex(t=>fin(t)<Math.min(t.L.length,t.grid?1:99));const all=k<0;if(all)k=0;const l=Math.max(0,TP[k].L.findIndex(x=>!S.done[x.id]));
+function home(){const v=S.lv;let k=TP.findIndex(t=>finL(t,v)<Math.min(inL(t,v).length,t.grid&&v===1?1:99));const all=k<0;if(all)k=0;const l=inL(TP[k],v).find(i=>!S.done[TP[k].L[i].id])??inL(TP[k],v)[0];
 app.innerHTML=`<div class="hero"><div class="hin">${scene(lit())}<div class="htx"><h1 tabindex="-1">Word detective</h1><p>Every Arabic word carries clues. Finish a lesson in each topic to light its lantern.</p><button class="btn g" data-play="${k}.${l}">${all?'Play again':'Start'}: ${TP[k].n}</button></div></div></div>
-<ul class="les">${TP.map((t,i)=>card(`data-topic="${i}"`,fin(t)>0,t.n,t.d,`${fin(t)} of ${t.L.length} ${t.grid?'done':'lessons'}`,i===k,skip(i,1))).join('')}</ul>${more()}
+<div class="lvb"><h2>Topics</h2>${tog()}</div><ul class="les">${TP.map((t,i)=>card(`data-topic="${i}"`,fin(t)>0,t.n,t.d,`Level ${v}: ${finL(t,v)} of ${inL(t,v).length} ${t.grid&&v===1?'words':'lessons'}`,i===k)).join('')}</ul>${more()}
 <p class="s m draft">Draft lessons, not yet checked by a teacher. Topics 1 to 6 follow class sheets by Abdus Salam Subhan (Arabic Grammar Studies) and related handouts.</p>`}
 const more=()=>APP?extra():'';
 const ctab=(st,f,l,on=-2,n=9)=>{const F=forms(st,f,l);return `<div class="ct">${N.map(x=>`<div class="hd3">${lab(x)}</div>`).join('')}${SO.map((x,r)=>`<div class="rw">${lab(x)}</div>${[0,1,2].map(c=>{const i=c*3+r;return `<div class="cl ${i<n?'y':i===on?'on':''}" lang="ar">${i<n?F[i]:''}</div>`}).join('')}`).join('')}</div>`};
-const L2=t=>TP[t].L.findIndex(l=>l.lv===2);
-const skip=(t,lv)=>lv===2?(t+1<TP.length?`<button class="skip" data-play="${t+1}.0">Skip to next topic</button>`:''):`<button class="skip" data-play="${t}.${L2(t)}">Skip to Level 2</button>`;
-const lvl=v=>{const t=TP[S.t],ix=t.L.map((l,i)=>i).filter(i=>(t.L[i].lv||1)===v),nx=t.L.findIndex(l=>!S.done[l.id]);
-return `<div class="lv"><h2>Level ${v}</h2><p class="m">${v===2?'Analyse full Arabic sentences.':t.grid?'Pick a word. Each word has a masculine and a feminine chart.':'Start here.'}</p></div>`+(t.grid&&v===1?`<ul class="words">${ix.map(i=>{const l=t.L[i];return `<li><button class="opt ${S.done[l.id]?'dn':''}" lang="ar" data-play="${S.t}.${i}">${l.n}<small lang="en">${S.done[l.id]?'Done':i?'Start':'Start here'}</small></button></li>`}).join('')}</ul>`
+const inL=(t,v)=>t.L.map((l,i)=>i).filter(i=>(t.L[i].lv||1)===v),finL=(t,v)=>inL(t,v).filter(i=>S.done[t.L[i].id]).length;
+const tog=()=>`<div class="tog" role="group" aria-label="Level">${[1,2].map(v=>`<button data-lv="${v}" aria-pressed="${S.lv===v}">Level ${v}</button>`).join('')}</div>`;
+let ST={};
+function setLv(v){if(v===S.lv)return;const was=S.lv;S.lv=v;save();if(S.v!=='play')return draw();
+const t=R.t,pos=inL(TP[t],was).indexOf(R.l),L=inL(TP[t],v);ST[t+'.'+was]=R;const k=ST[t+'.'+v];if(k){R=k;return draw(1)}start(t+'.'+(L[pos]??L[0]))}
+const lvl=v=>{const t=TP[S.t],ix=t.L.map((l,i)=>i).filter(i=>(t.L[i].lv||1)===v),nx=ix.find(i=>!S.done[t.L[i].id]);
+return `<div class="lv">${tog()}<p class="m">${v===2?'Analyse full Arabic sentences.':t.grid?'Pick a word. Each word has a masculine and a feminine chart.':'Start here.'}</p></div>`+(t.grid&&v===1?`<ul class="words">${ix.map(i=>{const l=t.L[i];return `<li><button class="opt ${S.done[l.id]?'dn':''}" lang="ar" data-play="${S.t}.${i}">${l.n}<small lang="en">${S.done[l.id]?'Done':i?'Start':'Start here'}</small></button></li>`}).join('')}</ul>`
 :`<ul class="les">${ix.map(i=>{const l=t.L[i];return card(`data-play="${S.t}.${i}"`,!!S.done[l.id],l.n,l.d,S.done[l.id]?`Done, ${S.done[l.id][0]} of ${S.done[l.id][1]} first time`:l.c,i===nx)}).join('')}</ul>`)};
 function topic(){const t=TP[S.t];
-app.innerHTML=`<button class="txt back" data-up>All topics</button><div class="th"><h1 tabindex="-1">${t.n}</h1><p class="s m">From: ${t.src}</p>${skip(S.t,1)}</div><div class="rule"><h2>The idea</h2><ul>${t.r.map(x=>`<li>${rich(x)}</li>`).join('')}</ul>${t.ch?`<details><summary>See the ${t.ch[0][2]?'light ':''}charts</summary><h2>Muslim Chart (Masculine)</h2>${ctab(...t.ch[0].concat(t.ch[0][2]?[]:[0]))}<h2>Muslimah Chart (Feminine)</h2>${ctab(...t.ch[1].concat(t.ch[1][2]?[]:[0]))}</details>`:''}</div>
-${lvl(1)}${lvl(2)}`}
+app.innerHTML=`<button class="txt back" data-up>All topics</button><div class="th"><h1 tabindex="-1">${t.n}</h1><p class="s m">From: ${t.src}</p></div><div class="rule"><h2>The idea</h2><ul>${t.r.map(x=>`<li>${rich(x)}</li>`).join('')}</ul>${t.ch?`<details><summary>See the ${t.ch[0][2]?'light ':''}charts</summary><h2>Muslim Chart (Masculine)</h2>${ctab(...t.ch[0].concat(t.ch[0][2]?[]:[0]))}<h2>Muslimah Chart (Feminine)</h2>${ctab(...t.ch[1].concat(t.ch[1][2]?[]:[0]))}</details>`:''}</div>
+${lvl(S.lv)}`}
 const nav=(v,t)=>{const was=S.v;S.v=v;if(t!=null)S.t=t;if(APP){const st={v,t:S.t};if(was==='play'||was==='res')history.replaceState(st,'');else history.pushState(st,'')}};
 const back=()=>{if(APP&&history.state&&history.state.v)return history.back();S.v=S.v==='topic'?'home':'topic';draw(1)};
-function start(k){const[t,i]=k.split('.').map(Number),l=TP[t].L[i];if(S.v==='home')nav('topic',t);nav('play',t);R={t,l:i,lv:l.lv||1,id:l.id,mix:l.mix,items:l.items,q:l.items.map(x=>({x})),i:0,first:{},right:0,easy:false,again:false};load()}
+function start(k){const[t,i]=k.split('.').map(Number),l=TP[t].L[i];if(S.v==='home')nav('topic',t);if(S.v!=='play')ST={};S.lv=l.lv||1;save();nav('play',t);R={t,l:i,lv:l.lv||1,id:l.id,mix:l.mix,items:l.items,q:l.items.map(x=>({x})),i:0,first:{},right:0,easy:false,again:false};load()}
 function load(){const c=R.q[R.i].x;R.k=0;R.sel=null;R.res=null;R.slip=false;R.hint=false;R.pick=[];R.got=[];R.half=null;R.word=null;R.wrong=null;R.ti=0;R.bad=[];R.miss=[];
 R.ord=c.t==='build'?mix(c.tiles.map((_,i)=>i)):c.t==='match'?[mix(c.p.map((_,i)=>i)),mix(c.p.map((_,i)=>i))]:c.t==='chart'?mix([...new Set(forms(c.st,c.f,c.l))]):c.o&&!c.keep&&c.t!=='doors'?mix(c.o.map((_,i)=>i)):null;draw(1)}
 const cur=()=>R.q[R.i].x;
@@ -487,7 +490,7 @@ let f;
 if(r){const t=r.g&&T[r.g];f=`<div class="foot ${r.ok?'g':'b'}" role="status"><h2>${r.ok?r.h||'Correct':'Not quite'}</h2>${r.ans?`<p>${rich('Answer: '+r.ans)}</p>`:''}<p>${rich(r.why)}</p>${r.full?`<p class="m">${r.full}</p>`:''}${t?`<p class="s gram">Its grammar name: <strong>${t[0]}</strong>${t[1]?` <span lang="ar">${t[1]}</span>`:''}</p>`:''}<button class="btn w" data-next>Continue</button></div>`}
 else f=auto?'<div class="foot"></div>':`<div class="foot"><button class="btn w" data-check ${ready?'':'disabled'}>Check</button></div>`;
 app.innerHTML=`<div class="ex"><div class="top"><button class="txt" data-stop>Stop</button><div class="track" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="${R.q.length}" aria-valuenow="${R.i}"><i style="width:${Math.max(3,R.i/R.q.length*100)}%"></i></div>${!R.mix||R.easy||R.again||R.i>6?'':'<button class="txt" data-easy>Too easy?</button>'}</div>
-<div class="skr">${skip(R.t,R.lv)}</div>${R.q[R.i].re?'<p class="s"><span class="pill" style="margin:0 0 8px">One you missed. Try it again</span></p>':''}${c.ins?`<p class="s m ins">${c.ins}</p>`:''}<div class="qh"><h1 tabindex="-1">${rich(q)}</h1>${r?'':`<button class="q" data-hint aria-expanded="${R.hint}" aria-label="Help with this question">?</button>`}</div>${R.hint&&!r?`<p class="hint" role="status">${rich(hint)}</p>`:''}${b}${f}</div>`;
+<div class="skr">${tog()}</div>${R.q[R.i].re?'<p class="s"><span class="pill" style="margin:0 0 8px">One you missed. Try it again</span></p>':''}${c.ins?`<p class="s m ins">${c.ins}</p>`:''}<div class="qh"><h1 tabindex="-1">${rich(q)}</h1>${r?'':`<button class="q" data-hint aria-expanded="${R.hint}" aria-label="Help with this question">?</button>`}</div>${R.hint&&!r?`<p class="hint" role="status">${rich(hint)}</p>`:''}${b}${f}</div>`;
 if(r)$('[data-next]').focus({preventScroll:true})}
 
 // each word's type, then the job of each naming word
@@ -523,6 +526,7 @@ if(has('snd')){S.snd=!S.snd;save();snd('tap');return draw()}
 const key=e.detail===0&&(has('tg')||has('cf'));if(key)setTimeout(()=>{const n=app.querySelector('.opts .opt:not(:disabled)');n&&n.focus()});
 if(!has('check')&&!has('m')&&!has('tg')&&!has('cf')&&!(has('o')&&cur().t==='doors'))snd('tap');
 if(has('play'))start(d.play);
+else if(has('lv'))setLv(+d.lv);
 else if(has('topic')){nav('topic',+d.topic);draw(1)}
 else if(has('install')){const a=ask;ask=null;a.prompt();a.userChoice.finally(()=>S.v==='home'&&draw())}
 else if(has('tg')||has('cf')){const c=cur(),ok=has('tg')?+d.tg===tans():d.cf===forms(c.st,c.f,c.l)[R.ti];
