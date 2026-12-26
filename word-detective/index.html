@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Word detective: Arabic for beginners</title>
-<meta name="description" content="Three short Arabic lessons. Prototype for feedback.">
+<meta name="description" content="Beginner Arabic in seven topics. Prototype for feedback.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#06292E">
 <meta property="og:title" content="Word detective: Arabic for beginners">
-<meta property="og:description" content="Three short Arabic lessons. Prototype for feedback.">
+<meta property="og:description" content="Beginner Arabic in seven topics. Prototype for feedback.">
 <meta property="og:image" content="https://ziyadfatmi.github.io/AboutMe/word-detective/icons/share.png">
 <meta property="og:url" content="https://ziyadfatmi.github.io/AboutMe/word-detective/">
 <link rel="manifest" href="manifest.webmanifest">
@@ -17,6 +17,7 @@
 <style>
 @font-face{font-family:"Readex Pro";font-weight:160 700;font-display:swap;src:url(fonts/readex-pro-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
 @font-face{font-family:"Readex Pro";font-weight:160 700;font-display:swap;src:url(fonts/readex-pro-arabic-wght-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Amiri Quran";font-display:swap;src:url(fonts/amiri-quran-arabic-400-normal.woff2) format("woff2")}
 :root{color-scheme:light;--night:#06292E;--night2:#0B3F45;--pine:#0B6E6A;--pine-d:#07504E;--turq:#46C7B6;--mist:#DDF1ED;--bg:#F2F8F7;--ink:#0D2B2E;--slate:#46646A;--line:#C9DDDA;--saff:#FFC247;--saff-d:#C98612;--saff-p:#FFF0CC;--tom:#C23A25;--tom-d:#8F2817;--tom-p:#FCE6E1}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
@@ -60,8 +61,22 @@ main{max-width:1080px;margin:auto;padding:0 16px}
 .pill.d{background:var(--mist);color:var(--pine-d)}
 .draft{padding-bottom:32px}
 .more{display:grid;gap:12px;margin-bottom:20px}@media(min-width:860px){.more{grid-template-columns:1fr 1fr}}
-.box{background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px}.box p{margin:4px 0 14px}
-a.btn{display:grid;place-items:center;text-decoration:none;text-align:center}
+.box{background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px}.box p{margin:4px 0 14px}a.btn{display:grid;place-items:center;text-decoration:none;text-align:center}
+.back{margin:8px 0 0 -8px}.th{padding:4px 0 0}.th h1{font-size:1.75rem}
+.rule{background:#fff;border:2px solid var(--line);border-radius:22px;padding:14px 18px;margin:16px 0}.rule ul{margin:6px 0 0;padding-inline-start:20px}.rule li{margin:4px 0}.rule summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--pine-d);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.words{list-style:none;padding:0;margin:16px 0 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.words .opt{width:100%;font-size:1.375rem;text-align:center;padding-inline:4px}.words small{display:block;font-size:.8125rem;line-height:1.3;color:var(--slate);direction:ltr}
+.words .dn{background:var(--saff-p);border-color:var(--saff-d)}
+.ct{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin-bottom:14px}.ct .hd3{font-weight:600;font-size:.875rem}
+.ct .rw{grid-column:1/-1;text-align:start;font-size:.875rem;color:var(--slate);margin-top:2px}
+.ct .cl{min-height:44px;border:2px dashed var(--line);border-radius:12px;background:#fff;font-size:1.125rem;line-height:1.9;font-weight:500;overflow-wrap:normal}
+.ct .cl.y{border:2px solid var(--pine);background:var(--mist)}.ct .cl.on{border:3px solid var(--saff-d);background:var(--saff-p)}
+.forms{grid-template-columns:repeat(2,1fr)}.forms .opt[lang=ar]{font-size:1.5rem;min-height:52px;padding-inline:4px}
+.sen{display:flex;flex-wrap:wrap;gap:8px 6px;justify-content:center}.sen span{font-size:1.25rem;padding:4px 8px;border-radius:10px;border:2px solid transparent;display:grid;justify-items:center;line-height:1.35}
+.sen .on{background:var(--saff-p);border-color:var(--saff)}.sen small{font-size:.8125rem;min-height:1.35em;color:var(--slate)}
+.sen .k0{background:var(--mist)}.sen .k1{background:var(--saff)}.sen .k1 small{color:var(--ink)}.sen .k2{background:var(--bg)}
+.tip{min-height:1.6em;margin-bottom:12px;color:var(--tom-d)}
+.show .qr{font:400 1.875rem/2.3 "Amiri Quran",serif;padding-bottom:14px}.show .qr mark{padding:0 4px}.show a{color:var(--pine-d)}
 /* round */
 .ex{max-width:560px;margin:auto;display:flex;flex-direction:column;min-height:100dvh;padding-top:calc(8px + env(safe-area-inset-top))}
 .top{display:flex;align-items:center;gap:8px;margin-bottom:16px}
@@ -178,17 +193,129 @@ const HARD=[
 {id:'h3',t:'fix',q:'One word is wrong. Tap it, then fix it.',en:'The new pens are on the table.',words:['الْأَقْلَامُ','الْجَدِيدُ','عَلَى','الطَّاوِلَةِ'],bad:1,o:['الْجَدِيدَةُ','الْجَدِيدَةَ','الْجَدِيدُونَ'],a:0,hint:'Pens are many things. The describing word must copy both “she” and the last vowel.',why:'Pens are treated as “she”, so “new” takes ة. It also copies the u ending: الْجَدِيدَةُ.',g:'raf'},
 {id:'h4',t:'pick',q:'What happened?',ar:'شَكَرَ الرَّئِيسَ اللَّاعِبُونَ.',o:['The players thanked the president.','The president thanked the players.','The president thanked two players.'],a:0,hint:'Ignore the order. Find the word with a doer’s ending.',why:'اللَّاعِبُونَ has the doer’s ending, oona. الرَّئِيسَ ends in a, so he was thanked, even though he comes first.',g:'raf',full:'The players thanked the president.'}];
 
-const MSG='Word detective feedback\n\n1. Any Arabic mistakes?\n\n2. Too easy, right or too hard?\n\n3. What would you change?\n';
-let ask=null;const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(S.v==='home')draw()});
-addEventListener('appinstalled',()=>{ask=null;if(S.v==='home')draw()});
-addEventListener('popstate',()=>{if(S.v!=='home'){S.v='home';draw(1)}});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+// ---- Topics built from the class sheets ----
+Object.assign(T,{nj:['Nasb or jarr','النَّصْبُ أَوِ الْجَرُّ'],hfp:['Human feminine plural','جَمْعُ الْمُؤَنَّثِ السَّالِمُ'],nfp:['Non-human feminine plural','جَمْعُ الْمُؤَنَّثِ السَّالِمُ'],hbp:['Human broken plural','جَمْعُ التَّكْسِيرِ'],nbp:['Non-human broken plural','جَمْعُ التَّكْسِيرِ'],ff:['Fully flexible'],pf:['Partly flexible','الْمَمْنُوعُ مِنَ الصَّرْفِ'],nf:['Non-flexible']});
+/* Tanzil Quran Text (Uthmani, Version 1.1). Copyright (C) 2007-2026 Tanzil Project. License: Creative Commons Attribution 3.0.
+Permission is granted to copy and distribute verbatim copies of this text, but CHANGING IT IS NOT ALLOWED. Source: https://tanzil.net */
+const V={"2:256": "لَآ إِكْرَاهَ فِى ٱلدِّينِ ۖ قَد تَّبَيَّنَ ٱلرُّشْدُ مِنَ ٱلْغَىِّ ۚ فَمَن يَكْفُرْ بِٱلطَّـٰغُوتِ وَيُؤْمِنۢ بِٱللَّهِ فَقَدِ ٱسْتَمْسَكَ بِٱلْعُرْوَةِ ٱلْوُثْقَىٰ لَا ٱنفِصَامَ لَهَا ۗ وَٱللَّهُ سَمِيعٌ عَلِيمٌ", "83:19": "وَمَآ أَدْرَىٰكَ مَا عِلِّيُّونَ", "83:20": "كِتَـٰبٌ مَّرْقُومٌ", "83:21": "يَشْهَدُهُ ٱلْمُقَرَّبُونَ", "83:22": "إِنَّ ٱلْأَبْرَارَ لَفِى نَعِيمٍ", "83:23": "عَلَى ٱلْأَرَآئِكِ يَنظُرُونَ", "83:24": "تَعْرِفُ فِى وُجُوهِهِمْ نَضْرَةَ ٱلنَّعِيمِ", "83:25": "يُسْقَوْنَ مِن رَّحِيقٍ مَّخْتُومٍ", "83:26": "خِتَـٰمُهُۥ مِسْكٌ ۚ وَفِى ذَٰلِكَ فَلْيَتَنَافَسِ ٱلْمُتَنَـٰفِسُونَ", "83:27": "وَمِزَاجُهُۥ مِن تَسْنِيمٍ", "83:28": "عَيْنًا يَشْرَبُ بِهَا ٱلْمُقَرَّبُونَ", "83:29": "إِنَّ ٱلَّذِينَ أَجْرَمُوا۟ كَانُوا۟ مِنَ ٱلَّذِينَ ءَامَنُوا۟ يَضْحَكُونَ"};
+const TY=['Names or describes','Action','Small helper word'],TN=['Ism','Fi‘l','Harf'],SN=['Raf‘','Nasb','Jarr'],SO=['Doing it','Detail','After “of”'];
+const TW=['It names or describes a person, place, thing or idea.','It is the action in the sentence.','It makes no sense until another word follows it.'],
+ SW=['Ask who or what does the action.','It answers what, where, when or how about the action.','Turn it round and it follows “of”, like “the lunch of his”.'];
+const tag=(id,s,why)=>({id,t:'tag',w:s.split(' ').map(x=>{const[a,b]=x.split(':');return{w:a.replace('_',' '),k:b==='h'?2:b==='f'?1:0,s:+b}}),why});
+const SOFT=' In Arabic itself, a word right after a helper like “in” takes a different ending. You meet that later.';
+const tagL=[
+ tag('s1','The:h kids:0 played:f in:h the:h room:1 with:h a:h bat:1','The kids do the playing. Where? In the room. With what? A bat.'+SOFT),
+ tag('s2','They:0 broke:f the:h lamp:1','They do the breaking. What did they break? The lamp.'),
+ tag('s3','Their:2 mother:0 yelled:f at:h them:1','The mother does the yelling, and “their mother” means “the mother of theirs”. Who did she yell at? Them.'),
+ tag('s4','The:h kids:0 opened:f a:h lemonade:1 stand:1 in:h the:h summer:1','The kids do the opening. What? A lemonade stand. When? In the summer.'),
+ tag('s5','The:h grown-ups:0 bought:f all:1 the:h lemonade:1','The grown-ups do the buying. What did they buy? All the lemonade.'),
+ tag('s6','The:h teenagers:0 stole:f their:2 money:1','The teenagers do the stealing. What? Money. “Their money” means “the money of theirs”.'),
+ tag('s7','His:2 alarm:0 clock:0 rang:f loudly:1','The alarm clock does the ringing. How? Loudly. “His alarm clock” means “the alarm clock of his”.'),
+ tag('s8','He:0 hit:f the:h “snooze”:1 button:1 repeatedly:1','He does the hitting. What? The snooze button. How? Repeatedly.'),
+ tag('s9','He:0 got_stuck:f in:h traffic:1','He is the one who got stuck. Where? In traffic.'),
+ tag('s10','Yahya:0 broke:f Ibrahim’s:2 mother’s:2 vase:1','Yahya does the breaking. What? The vase. It is the vase of the mother of Ibrahim, so two words follow “of”.')];
+// charts
+const forms=(st,f,l)=>(f?(l?['َةُ','َةَ','َةِ','َتَا','َتَيْ','َتَيْ','َاتُ','َاتِ','َاتِ']:['َةٌ','َةً','َةٍ','َتَانِ','َتَيْنِ','َتَيْنِ','َاتٌ','َاتٍ','َاتٍ']):(l?['ُ','َ','ِ','َا','َيْ','َيْ','ُو','ِي','ِي']:['ٌ','ًا','ٍ','َانِ','َيْنِ','َيْنِ','ُونَ','ِينَ','ِينَ'])).map(e=>st+e);
+const CW=['مُسْلِم','مُتَعَلِّم','مُقْتَرِب','مُتَسَائِل','مُجَاهِد','مُعَلِّم','مُخْبِر','مَنْصُور','نَاصِر','ضَارِب','فَاتِح','مُسْتَغْفِر','مُنْكَسِر','مَحْسُوب','مُخْبَر','حَاسِب','مَضْرُوب','مَفْتُوح','مُعَلَّم','مُتَسَائَل','مَسْمُوع','مُسْتَغْفَر','مُجَاهَد','كَرِيم','سَامِع','مُتَعَلَّم','مُقْتَرَب'];
+const chart=(st,f,l)=>({id:`${st}${f}${l||0}`,t:'chart',st,f,l,q:`Fill the ${f?'“she”':'“he”'} chart${l?', light endings':''}.`,hint:l?'Take the full chart and drop the last “n” sound.':f?'One: tun, tan, tin. Two: taani, tayni. Many: aatun, aatin.':'One: un, an, in. Two: aani, ayni. Many: oona, eena.',why:'For two and for many, the detail row and the “of” row look the same. Only the sentence tells them apart.',g:'nj'});
+// one word, several clues
+const S4=['Doing it','A detail','After “of”','A detail, or after “of”'];
+const wst=(a,why)=>({tag:'Its job',q:'What job does this ending show?',o:S4,a,hint:'“u” sounds do it, “a” sounds are a detail, “i” sounds come after “of”. Some endings cover two jobs.',why,t:{0:'raf',2:'jarr',3:'nj'}[a]});
+const wn=(a,why)=>({tag:'How many',q:'How many?',o:N,a,hint:'Check the ending, then the meaning.',why,t:['one','two'][a]});
+const KO=['“oona” or “eena” was added','“aat” was added, for women','“aat” was added, for things','The inside changed, for people or angels','The inside changed, for things','It is a group word'],KT=['mp','hfp','nfp','hbp','nbp','ij'];
+const wk=(a,why)=>({tag:'Which many',q:'What kind of “many” is it?',o:KO,a,hint:'Is there a “many” ending? If not, did the inside change, or does one word mean a whole group?',why,t:KT[a]});
+const wg=(a,why)=>({tag:'He or she',q:'Does Arabic call it “he” or “she”?',o:['He','She','Either way'],a,hint:'Many things are “she”. Many people whose word changed inside can go either way.',why,t:a===0?'mas':a===1?'fem':null});
+const W=(id,ar,en,...steps)=>({id,t:'case',word:1,ar,en,full:en,steps});
+const NJ='This ending is used for both jobs. Only a sentence could tell you which.',HE='Nothing marks it as “she”, so it stays “he”.',TH='A group of things is treated as one “she”.',EI='You can treat this group as “she”, or as “they”.';
+const n1=[
+ W('n1','كَافِرِينَ','male disbelievers',wst(3,'eena covers a detail and “after of”. '+NJ),wn(2,'eena means three or more.'),wk(0,'eena is a plural ending for people.'),wg(0,'This plural is for men, or a mixed group.')),
+ W('n2','صَالِحُونَ','righteous men',wst(0,'oona is the doer’s ending.'),wn(2,'oona means three or more.'),wk(0,'oona is a plural ending for people.'),wg(0,'This plural is for men, or a mixed group.')),
+ W('n3','مُسْلِمَاتٍ','female Muslims',wst(3,'aatin covers both jobs. '+NJ),wn(2,'aat means three or more.'),wk(1,'aat was added, and they are women.'),wg(1,'They are women, so this is a real “she”.')),
+ W('n4','بُيُوتٍ','houses',wst(2,'It ends in “in”, the ending after “of”.'),wn(2,'One house is بَيْتٌ. بُيُوتٌ is houses.'),wk(4,'No ending was added. The inside changed, and houses are things.'),wg(1,TH)),
+ W('n5','رَسُولٌ','messenger',wst(0,'It ends in “un”, the doer’s ending.'),wn(0,'One messenger. Nothing was added.'),wg(0,HE)),
+ W('n6','الْمَلِكَيْنِ','the two kings',wst(3,'ayni covers both jobs. '+NJ),wn(1,'ayni means exactly two.'),wg(0,HE)),
+ W('n7','رُسُلٌ','messengers',wst(0,'It ends in “un”, the doer’s ending.'),wn(2,'It looks like one, but رَسُولٌ is one and رُسُلٌ is many.'),wk(3,'No ending was added. The inside changed, and messengers are people.'),wg(2,EI)),
+ W('n8','قُلُوبٍ','hearts',wst(2,'It ends in “in”, the ending after “of”.'),wn(2,'One heart is قَلْبٌ. قُلُوبٌ is hearts.'),wk(4,'The inside changed, and hearts are things.'),wg(1,TH)),
+ W('n9','آيَاتٌ','signs',wst(0,'aatun is the doer’s ending.'),wn(2,'aat means three or more.'),wk(2,'aat was added, and signs are things.'),wg(1,TH)),
+ W('n10','قَانِتَاتٍ','obedient women',wst(3,'aatin covers both jobs. '+NJ),wn(2,'aat means three or more.'),wk(1,'aat was added, and they are women.'),wg(1,'They are women, so this is a real “she”.'))];
+const n2=[
+ W('m1','عُمْيٌ','blind people',wst(0,'It ends in “un”, the doer’s ending.'),wn(2,'One blind man is أَعْمَى. عُمْيٌ is many.'),wk(3,'The inside changed, and they are people.'),wg(2,EI)),
+ W('m2','الْقَوْمِ','the nation',wst(2,'It ends in “i”, the ending after “of”.'),wn(2,'It looks like one word, but Arabic treats a nation as “they”.'),wk(5,'One word that means a whole group.'),wg(0,'Here it is “they”, a group of people, so not “she”.')),
+ W('m3','أَسْمَاءٌ','names',wst(0,'It ends in “un”, the doer’s ending.'),wn(2,'One name is اِسْمٌ. أَسْمَاءٌ is names.'),wk(4,'The inside changed, and names are things.'),wg(1,TH)),
+ W('m4','عَذَابٌ','punishment',wst(0,'It ends in “un”, the doer’s ending.'),wn(0,'It is one thing.'),wg(0,HE)),
+ W('m5','مَصَابِيحُ','lamps',wst(0,'It ends in “u”, the doer’s ending.'),wn(2,'One lamp is مِصْبَاحٌ. مَصَابِيحُ is lamps.'),wk(4,'The inside changed, and lamps are things.'),wg(1,TH)),
+ W('m6','صَادِقَيْنِ','two truthful ones',wst(3,'ayni covers both jobs. '+NJ),wn(1,'ayni means exactly two.'),wg(0,HE)),
+ W('m7','مَلَائِكَةِ','angels',wst(2,'It ends in “i”, the ending after “of”.'),wn(2,'One angel is مَلَكٌ. مَلَائِكَةٌ is angels.'),wk(3,'The inside changed. Angels are counted with people here.'),wg(2,EI)),
+ W('m8','كَلِمَاتٍ','words',wst(3,'aatin covers both jobs. '+NJ),wn(2,'aat means three or more.'),wk(2,'aat was added, and words are things.'),wg(1,TH)),
+ W('m9','قَرْنٍ','a generation',wst(2,'It ends in “in”, the ending after “of”.'),wn(2,'It looks like one, but Arabic treats a generation as “they”.'),wk(5,'One word that means a whole group.'),wg(0,'Here it is “they”, a group of people, so not “she”.')),
+ W('m10','مُسْلِمِينَ','Muslims',wst(3,'eena covers both jobs. '+NJ),wn(2,'eena means three or more.'),wk(0,'eena is a plural ending for people.'),wg(0,'This plural is for men, or a mixed group.'))];
+// flexibility
+const FO=['Changes fully','Changes a little','Never changes'],FT=['ff','pf','nf'];
+const fs=(a,why)=>({tag:'Its job',q:'What job could this ending show?',o:['Doing it','A detail, or after “of”','Any of the three','None. This form cannot exist'],a,hint:'If a word never changes, you cannot tell its job. If it only changes a little, it never takes an “i”.',why,t:['raf','nj',null,null][a]});
+const fx=(a,why)=>({tag:'Flexibility',q:'How much can this word change its ending?',o:FO,a,hint:'Most words change fully. Place names and names from other languages change a little. Words ending in a long “aa” never change.',why,t:FT[a]});
+const flexL=[
+ W('f1','كِتَابٌ','a book',fs(0,'“un” is the doer’s ending.'),fx(0,'It has a full “un” ending, so it can change fully.')),
+ W('f2','عِيسَى','Isa, a name',fs(2,'It looks the same in every job.'),fx(2,'It ends in a long “aa”, so nothing can change.')),
+ W('f3','إِسْمَاعِيلَ','Ismail, a name',fs(1,'Its “a” ending covers a detail and “after of”.'),fx(1,'It is a name from outside Arabic, so it never takes “n” or “i”.')),
+ W('f4','مُؤْمِنِينَ','believers',fs(1,'eena covers a detail and “after of”.'),fx(0,'It has a full “eena” ending, like the Muslim chart.')),
+ W('f5','آدَمُ','Adam, a name',fs(0,'It ends in “u”, the doer’s ending.'),fx(1,'It is a name from outside Arabic. It has “u” but never “un”.')),
+ W('f6','صَادِقَانِ','two truthful ones',fs(0,'aani is the doer’s ending for two.'),fx(0,'It has a full “aani” ending, like the Muslim chart.')),
+ W('f7','رَبٌّ','a lord',fs(0,'“un” is the doer’s ending.'),fx(0,'It has a full “un” ending, so it can change fully.')),
+ W('f8','زَكَرِيَّا','Zakariyya, a name',fs(2,'It looks the same in every job.'),fx(2,'It ends in a long “aa”, so nothing can change.')),
+ W('f9','إِبْرَاهِيمِ','Ibrahim, a name. Careful!',fs(3,'Trick question. This name only changes a little, so on its own it never takes “i”.'),fx(1,'It is a name from outside Arabic, so it takes “u” or “a” only.')),
+ W('f10','هَارُونَ','Harun, a name',fs(1,'Its “a” ending covers a detail and “after of”.'),fx(1,'It is a name from outside Arabic. The ن is part of the name, not an ending.'))];
+const PL='A place name, so it never takes “n” or “i”.',FN='A name from outside Arabic, so it never takes “n” or “i”.',AN='An Arab name, so it changes fully.',LA='It ends in a long “aa”, so nothing can change.',T3='Only three letters, with a still middle letter. That makes it change fully.';
+const fd=(id,items)=>({id,t:'doors',q:'How much can this word change?',o:FO,show:1,hint:'Place and foreign names change a little. Short three-letter names change fully. A long “aa” at the end never changes.',items});
+const flexN=[
+ fd('fd1',[['بَاكِسْتَان',1,'Pakistan, a place',PL],['صَالِح',0,'Salih, an Arab name',AN],['مُوسَى',2,'Musa, a name',LA],['إِبْرَاهِيم',1,'Ibrahim, a name',FN],['مَكَّة',1,'Makkah, a place',PL]]),
+ fd('fd2',[['نُوح',0,'Nuh, a name',T3],['جَهَنَّم',1,'Hellfire, a place',PL],['مَدِينَة',0,'a city, any city','An ordinary word, not a place name, so it changes fully.'],['يَثْرِب',1,'Yathrib, a place',PL],['لُوط',0,'Lut, a name',T3]]),
+ fd('fd3',[['دُنْيَا',2,'world',LA],['مُحَمَّد',0,'Muhammad, an Arab name',AN],['يَحْيَى',2,'Yahya, a name',LA],['هُود',0,'Hud, an Arab name',AN],['هَذَا',2,'this',LA],['شُعَيْب',0,'Shu‘ayb, an Arab name',AN]])];
+// light and heavy, on Quran text cut from the Tanzil file by position
+const AL='It starts with “al” (the), so it is neither.',HV='It ends in an “n” sound, so it is heavy.',HC='It keeps its “oona” ending, with the “n”, so it is heavy.',LT='It has no “n” sound at the end, so it is light.',LP='Another word is attached to it, so its “n” sound is gone. It is light.';
+const qd=(k,items)=>({id:'q'+k+items[0][0],t:'doors',v:k,q:'Is the gold word light or heavy?',o:['Light','Heavy','Neither'],hint:'Heavy ends in an “n” sound. Light has lost it. A word starting with “al” is neither.',items:items.map(([i,a,w])=>[i,a,'',w])});
+const lh1=[qd('83:19',[[3,1,HC]]),qd('83:20',[[0,1,HV],[1,1,HV]]),qd('83:21',[[1,2,AL]]),qd('83:22',[[1,2,AL],[3,1,HV]]),qd('83:23',[[1,2,AL]])];
+const lh2=[qd('83:24',[[2,0,LP],[3,0,LT],[4,2,AL]]),qd('83:25',[[2,1,HV],[3,1,HV]]),qd('83:26',[[0,0,LP],[1,1,HV],[6,2,AL]]),qd('83:27',[[0,0,LP],[2,1,HV]]),qd('83:28',[[0,1,HV],[4,2,AL]]),qd('83:29',[[1,2,'It starts with “al”, so by the class rule it is neither. Its last “n” is part of the word.']])];
+const lh3=[qd('2:256',[[1,0,LT],[3,2,AL],[7,2,AL],[9,2,AL],[13,2,'After the attached “bi”, the word starts with “al”, so it is neither.']]),qd('2:256',[[18,2,'After the attached “bi”, the word starts with “al”, so it is neither.'],[19,2,AL],[21,0,'Its first letter is not “al”. It has no “n” sound at the end, so it is light.'],[25,1,HV],[26,1,HV]])];
+// gender
+const mt=(id,q,p)=>({id,t:'match',q,hint:'Start with the one you are sure of.',p,why:'All of these are “she” in the class notes, even without ة at the end.',g:'bass'});
+const story=[
+ mt('g1','Story words. Match the meaning.',[['حَرْب','war'],['سَمَاء','sky'],['شَمْس','sun'],['نَفْس','person']]),
+ mt('g2','More story words.',[['نَار','fire'],['دَلْو','bucket'],['سَبِيل','path'],['أَرْض','land']]),
+ mt('g3','Keep going.',[['رِيح','wind'],['بِئْر','well'],['دَار','house'],['كَأْس','cup']]),
+ mt('g4','Last three.',[['خَمْر','wine'],['جَهَنَّم','hellfire'],['عَصَا','staff']])];
+const body=[
+ mt('g5','Body parts in pairs. Match the meaning.',[['شَفَة','lip'],['قَدَم','foot'],['سَاق','shin'],['كَعْب','ankle']]),
+ mt('g6','More body parts.',[['أُذُن','ear'],['رِجْل','leg'],['خَدّ','cheek'],['عَقِب','heel']]),
+ mt('g7','Last four.',[['يَد','hand'],['عَيْن','eye'],['مِرْفَق','elbow'],['مَنْكِب','shoulder']])];
+const RF='She is female in real life.',EN='Look at the end of the word: ة, اء or a long “aa”.',PR='A body part that comes in a pair.',BA='No clue at all. The Arabs simply call it “she”.';
+const gd=(id,items)=>({id,t:'doors',q:'Why is this word “she”?',o:['Really female','Its ending','Comes in a pair','Just because'],show:1,hint:'Check in order: is it female in real life? Does it end in ة, اء or ى? Is it one of two on the body? If not, it is “just because”.',items});
+const why=[
+ gd('g8',[['أُخْت',0,'sister',RF],['رَحْمَة',1,'mercy',EN],['عَيْن',2,'eye',PR],['نَار',3,'fire',BA],['حَمْرَاء',1,'red',EN]]),
+ gd('g9',[['أُمّ',0,'mother',RF],['أَرْض',3,'land',BA],['يَد',2,'hand',PR],['صَلَاة',1,'prayer',EN],['الْكُبْرَى',1,'the greatest',EN]]),
+ gd('g10',[['بَقَرَة',0,'cow',RF+' It also ends in ة.'],['سَوْدَاء',1,'black',EN],['بِئْر',3,'well',BA],['أُذُن',2,'ear',PR],['الْعُلْيَا',1,'the highest',EN]])];
+const les=(id,n,d,c,items,o)=>({id,n,d,c,items,...o});
+const TP=[
+{n:'Types of words',d:'Name, action or helper, and each word’s job',src:'3 Categories of Words, exercise 1',r:['Every word is one of three types: it names or describes something, it is an action, or it is a small helper word.','A naming word also has a job. It does the action, gives a detail about it, or comes after “of”.','Tip: find the action first, then ask who is doing it.'],
+ L:[les('ty1','Sentences 1 to 3','Kids, a lamp and a mother','3 sentences',tagL.slice(0,3)),les('ty2','Sentences 4 to 6','Lemonade and money','3 sentences',tagL.slice(3,6)),les('ty3','Sentences 7 to 10','Clocks, traffic and a vase','4 sentences',tagL.slice(6))]},
+{n:'Muslim and Muslimah charts',d:'Every ending, with 27 words to practise',src:'Notes for lesson 2, word practice chart',grid:1,ch:[['مُسْلِم',0],['مُسْلِم',1]],r:['One pattern gives nine endings for “he” words and nine for “she” words.','For one, listen to the last sound: un, an, in. For two and many, look at the last two letters.','This is pattern practice. Some of these words use a different “many” in real life.'],
+ L:CW.map((w,i)=>les('ch'+i,w,'','2 charts',[chart(w,0),chart(w,1)]))},
+{n:'Light and heavy',d:'Listen for the “n” at the end',src:'Heavy vs Light notes, exercise 2',ch:[['مُسْلِم',0,1],['مُسْلِم',1,1]],r:['Words are normally heavy: they end in an “n” sound.','Take that “n” sound away and the word is light. There is always a reason.','Only an ending “n” can go. In نُعْمَان the ن belongs to the name.','A word starting with ال (the) is neither.'],
+ L:[les('li1','The light charts','Fill both charts without the “n”','2 charts',[chart('مُسْلِم',0,1),chart('مُسْلِم',1,1)]),les('li2','Surah 83, ayah 19 to 23','Light, heavy or neither','7 words',lh1),les('li3','Surah 83, ayah 24 to 29','Light, heavy or neither','13 words',lh2),les('li4','Surah 2, ayah 256','Light, heavy or neither','10 words',lh3)]},
+{n:'Flexibility',d:'Which words change their ending?',src:'Notes on Flexibility, exercise 1',r:['Most words change fully. They can take every ending in the chart.','Place names and names from other languages change a little: only “u” or “a”, never “n” or “i”.','Short three-letter names with a still middle letter, like نُوح, change fully.','Words ending in a long “aa” never change.'],
+ L:[les('fl1','Sort the examples','Fully, a little or never','16 words',flexN),les('fl2','Exercise 1, words 1 to 5','Its job and its flexibility','5 words',flexL.slice(0,5)),les('fl3','Exercise 1, words 6 to 10','Watch for the trick question','5 words',flexL.slice(5))]},
+{n:'Number',d:'One, two, and six kinds of many',src:'Notes on numbers, exercises 1 and 2',r:['A word is one, two, or many.','Some words add an ending for many. Others change on the inside, like “mouse” and “mice”.','Many things are treated as one “she”.','A few words, like قَوْم (nation), look like one but count as many.'],
+ L:[les('nu1','Exercise 1, words 1 to 5','Job, number, kind and gender','5 words',n1.slice(0,5)),les('nu2','Exercise 1, words 6 to 10','Kings, messengers and hearts','5 words',n1.slice(5)),les('nu3','Exercise 2, words 1 to 5','Names, lamps and a nation','5 words',n2.slice(0,5)),les('nu4','Exercise 2, words 6 to 10','Angels, words and generations','5 words',n2.slice(5))]},
+{n:'Gender',d:'Why some words are “she”',src:'Notes on Gender',r:['Arabic has no “it”. Everything is “he” or “she”.','Start with “he”, then look for a clue that says “she”.','Clues: she is really female, the word ends in ة, اء or ى, it is one of a pair on the body, or it is a place name.','A few words are “she” just because the Arabs said so.'],
+ L:[les('ge1','Words from the story','15 words to know by heart','15 words',story),les('ge2','Body parts in pairs','12 words to know by heart','12 words',body),les('ge3','Why is it “she”?','Find the clue','15 words',why)]},
+{n:'Mixed practice',d:'The three lessons you played first',src:'New sentences',r:['Every clue together, in full sentences.','Use “Too easy?” at the top to jump to harder questions.'],
+ L:L.map((l,i)=>les('mix'+i,l.n,l.d,'8 questions',l.items,{mix:1}))}];
+
 let S={v:'home',done:{},snd:true},R=null,AC;
-try{const x=JSON.parse(localStorage.wordDetective1||'{}');S.done=x.done||{};S.snd=x.snd!==false}catch{}
-const save=()=>{try{localStorage.wordDetective1=JSON.stringify({done:S.done,snd:S.snd})}catch{}};
+const APP=!!document.querySelector('link[rel=manifest]');
+try{const n=localStorage.wordDetective2,x=JSON.parse(n||localStorage.wordDetective1||'{}');S.snd=x.snd!==false;S.done=n?x.done||{}:Object.fromEntries(Object.entries(x.done||{}).map(([k,v])=>['mix'+k,v]))}catch{}
+const save=()=>{try{localStorage.wordDetective2=JSON.stringify({done:S.done,snd:S.snd})}catch{}};
 const tone=(f,at=0,d=.12,v=.05)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+at;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)};
-const snd=k=>{if(!S.snd)return;try{AC=AC||new AudioContext;if(AC.state==='suspended')AC.resume();({tap:()=>tone(520,0,.06),ok:()=>{tone(660);tone(880,.1,.2)},no:()=>tone(220,0,.22),win:()=>[523,659,784].forEach((f,i)=>tone(f,i*.1,.3))})[k]()}catch{}};
+const snd=k=>{if(!S.snd||(S.v==='play'&&R&&cur()&&cur().v))return;try{AC=AC||new AudioContext;if(AC.state==='suspended')AC.resume();({tap:()=>tone(520,0,.06),ok:()=>{tone(660);tone(880,.1,.2)},no:()=>tone(220,0,.22),win:()=>[523,659,784].forEach((f,i)=>tone(f,i*.1,.3))})[k]()}catch{}};
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const AR=/[\u0600-\u06FF]/,isAr=s=>AR.test(s);
 const rich=s=>s.replace(/[\u0600-\u06FF]+(?: [\u0600-\u06FF]+)*/g,m=>`<span lang="ar">${m}</span>`);
@@ -197,65 +324,92 @@ const la=s=>isAr(s)?' lang="ar"':'';
 
 const lamp=(x,y,on,k=1,l=26)=>`<g transform="translate(${x} ${y}) scale(${k})">${on?'<circle class="lit" r="36" cy="16" fill="#FFC247" opacity=".22"/>':''}<path d="M0 ${-l}V0" stroke="#7FA9A6" stroke-width="2"/><path d="M-9 4L0-5 9 4z" fill="#C98612"/><path d="M-10 4H10L13 24Q0 34-13 24z" fill="#1D5A60"/>${on?'<path class="lit" d="M-10 4H10L13 24Q0 34-13 24z" fill="#FFC247"/>':''}<path d="M-4 5v23M4 5v23M-12 16h24" stroke="#06292E" stroke-width="1.6" opacity=".55"/><path d="M-6 29h12v4H-6z" fill="#C98612"/></g>`;
 const arch=(x,w,h,f)=>`<path d="M${x} 230V${230-h+w/2}Q${x} ${230-h+w*.12} ${x+w/2} ${230-h}Q${x+w} ${230-h+w*.12} ${x+w} ${230-h+w/2}V230z" fill="${f}"/>`;
-const scene=(on,cls='')=>`<svg class="${cls}" viewBox="0 0 400 230" role="img" aria-label="A street at night with ${on.filter(Boolean).length} of 3 lanterns lit, and a magnifying glass over a word"><rect width="400" height="230" fill="#06292E"/><g fill="#7FA9A6">${[[30,24],[96,14],[160,34],[238,16],[306,30],[372,18]].map(([x,y])=>`<path d="M${x} ${y-4}l1.4 2.6L${x+4} ${y}l-2.6 1.4L${x} ${y+4}l-1.4-2.6L${x-4} ${y}l2.6-1.4z"/>`).join('')}</g><path d="M0 104h84V84h58v20h116V78h64v26h78v126H0z" fill="#0B3F45"/><path d="M84 84q29-34 58 0zM258 78q32-38 64 0z" fill="#0F5358"/>${[[20,60],[92,42],[268,44],[340,60]].map(([x,w],i)=>arch(x,w*.8,82,'#06292E')+arch(x+5,w*.8-10,74,on[Math.min(i,2)]?'#C98612':'#0F5358')).join('')}<path d="M0 40Q200 92 400 40" fill="none" stroke="#7FA9A6" stroke-width="2"/>${[[70,68],[200,78],[330,68]].map(([x,y],i)=>lamp(x,y,on[i],1.05,14)).join('')}<rect x="112" y="146" width="150" height="66" rx="12" fill="#F2F8F7"/><text x="187" y="192" text-anchor="middle" direction="rtl" font-family="Readex Pro,sans-serif" font-size="34" font-weight="500" fill="#0D2B2E">كِتَابَانِ</text><path d="M122 200l-32 20" stroke="#C98612" stroke-width="12" stroke-linecap="round"/><circle cx="150" cy="180" r="36" fill="#46C7B6" fill-opacity=".18" stroke="#FFC247" stroke-width="7"/></svg>`;
-const thumb=i=>`<svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" fill="#06292E"/>${lamp(36,24,S.done[i]!=null,1.1,30)}</svg>`;
+const scene=(on,cls='')=>`<svg class="${cls}" viewBox="0 0 400 230" role="img" aria-label="A street at night with ${on.filter(Boolean).length} of 7 lanterns lit, and a magnifying glass over a word"><rect width="400" height="230" fill="#06292E"/><g fill="#7FA9A6">${[[30,24],[96,14],[160,34],[238,16],[306,30],[372,18]].map(([x,y])=>`<path d="M${x} ${y-4}l1.4 2.6L${x+4} ${y}l-2.6 1.4L${x} ${y+4}l-1.4-2.6L${x-4} ${y}l2.6-1.4z"/>`).join('')}</g><path d="M0 104h84V84h58v20h116V78h64v26h78v126H0z" fill="#0B3F45"/><path d="M84 84q29-34 58 0zM258 78q32-38 64 0z" fill="#0F5358"/>${[[20,60],[92,42],[268,44],[340,60]].map(([x,w],i)=>arch(x,w*.8,82,'#06292E')+arch(x+5,w*.8-10,74,on[i*2]?'#C98612':'#0F5358')).join('')}<path d="M0 40Q200 92 400 40" fill="none" stroke="#7FA9A6" stroke-width="2"/>${[[32,62],[88,72],[144,79],[200,81],[256,79],[312,72],[368,62]].map(([x,y],i)=>lamp(x,y,on[i],.78,12)).join('')}<rect x="112" y="146" width="150" height="66" rx="12" fill="#F2F8F7"/><text x="187" y="192" text-anchor="middle" direction="rtl" font-family="Readex Pro,sans-serif" font-size="34" font-weight="500" fill="#0D2B2E">كِتَابَانِ</text><path d="M122 200l-32 20" stroke="#C98612" stroke-width="12" stroke-linecap="round"/><circle cx="150" cy="180" r="36" fill="#46C7B6" fill-opacity=".18" stroke="#FFC247" stroke-width="7"/></svg>`;
+const thumb=on=>`<svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" fill="#06292E"/>${lamp(36,24,on,1.1,30)}</svg>`;
 
-function home(){const next=L.findIndex((_,i)=>S.done[i]==null),k=next<0?0:next;
-app.innerHTML=`<div class="hero"><div class="hin">${scene(L.map((_,i)=>S.done[i]!=null))}<div class="htx"><h1 tabindex="-1">Word detective</h1><p>Every Arabic word carries clues. Learn to read how many, he or she, and its job in the sentence.</p><button class="btn g" data-play="${k}">${next<0?'Play again':'Start'}: ${L[k].n}</button></div></div></div>
-<ul class="les">${L.map((l,i)=>`<li><button data-play="${i}" class="${i===k?'now':''}">${thumb(i)}<span><strong>${l.n}</strong><span class="s m">${l.d}</span><br><span class="pill ${S.done[i]!=null?'d':''}">${S.done[i]!=null?`Lit, ${S.done[i][0]} of ${S.done[i][1]} first time`:'8 questions'}</span></span></button></li>`).join('')}</ul>
-<div class="more">${installed()?'':`<div class="box"><h2>Put it on your phone</h2>${ask?'<p class="m">It opens like an app and works without internet.</p><button class="btn w" data-install>Install app</button>':`<p class="m">${/iPhone|iPad/.test(navigator.userAgent)?'In Safari, tap Share, then Add to Home Screen.':'Open your browser menu, then choose Install app or Add to Home screen. In Samsung Internet it may say Add page to, then Home screen.'}</p>`}</div>`}<div class="box"><h2>What do you think?</h2><p class="m">Is any Arabic wrong? Too easy or too hard? Send your thoughts on WhatsApp.</p><a class="btn g" target="_blank" rel="noopener" href="https://wa.me/447789638250?text=${encodeURIComponent(MSG)}">Give feedback on WhatsApp</a></div></div>
-<p class="s m draft">Draft lessons, not yet checked by a teacher. All three are open here so you can try them.</p>`}
-
-function start(i){R={l:i,q:L[i].items.map(x=>({x})),i:0,first:{},right:0,easy:false,again:false};S.v='play';if(!history.state)history.pushState({play:1},'');load()}
-function load(){const c=R.q[R.i].x;R.k=0;R.sel=null;R.res=null;R.slip=false;R.hint=false;R.pick=[];R.got=[];R.half=null;R.word=null;R.wrong=null;
-R.ord=c.t==='build'?mix(c.tiles.map((_,i)=>i)):c.t==='match'?[mix([0,1,2,3]),mix([0,1,2,3])]:c.o&&!c.keep&&c.t!=='doors'?mix(c.o.map((_,i)=>i)):null;draw(1)}
+const fin=t=>t.L.filter(l=>S.done[l.id]).length,lit=()=>TP.map(t=>fin(t)>0);
+const card=(at,on,n,d,p,now)=>`<li><button ${at} class="${now?'now':''}">${thumb(on)}<span><strong>${n}</strong><span class="s m">${d}</span><br><span class="pill ${on?'d':''}">${p}</span></span></button></li>`;
+function home(){let k=TP.findIndex(t=>fin(t)<Math.min(t.L.length,t.grid?1:99));const all=k<0;if(all)k=0;const l=Math.max(0,TP[k].L.findIndex(x=>!S.done[x.id]));
+app.innerHTML=`<div class="hero"><div class="hin">${scene(lit())}<div class="htx"><h1 tabindex="-1">Word detective</h1><p>Every Arabic word carries clues. Finish a lesson in each topic to light its lantern.</p><button class="btn g" data-play="${k}.${l}">${all?'Play again':'Start'}: ${TP[k].n}</button></div></div></div>
+<ul class="les">${TP.map((t,i)=>card(`data-topic="${i}"`,fin(t)>0,t.n,t.d,`${fin(t)} of ${t.L.length} ${t.grid?'words':'lessons'}`,i===k)).join('')}</ul>${more()}
+<p class="s m draft">Draft lessons, not yet checked by a teacher. Topics 1 to 6 follow class sheets by Abdus Salam Subhan (Arabic Grammar Studies) and related handouts.</p>`}
+const more=()=>APP?extra():'';
+const ctab=(st,f,l,on=-2,n=9)=>{const F=forms(st,f,l);return `<div class="ct">${N.map(x=>`<div class="hd3">${x}</div>`).join('')}${SO.map((x,r)=>`<div class="rw">${x}</div>${[0,1,2].map(c=>{const i=c*3+r;return `<div class="cl ${i<n?'y':i===on?'on':''}" lang="ar">${i<n?F[i]:''}</div>`}).join('')}`).join('')}</div>`};
+function topic(){const t=TP[S.t],nx=t.L.findIndex(l=>!S.done[l.id]);
+app.innerHTML=`<button class="txt back" data-up>All topics</button><div class="th"><h1 tabindex="-1">${t.n}</h1><p class="s m">From: ${t.src}</p></div><div class="rule"><h2>The idea</h2><ul>${t.r.map(x=>`<li>${rich(x)}</li>`).join('')}</ul>${t.ch?`<details><summary>See the ${t.ch[0][2]?'light ':''}charts</summary><h2>“He” words</h2>${ctab(...t.ch[0].concat(t.ch[0][2]?[]:[0]))}<h2>“She” words</h2>${ctab(...t.ch[1].concat(t.ch[1][2]?[]:[0]))}</details>`:''}</div>
+${t.grid?`<h2>Pick a word</h2><p class="m">Each word has a “he” chart and a “she” chart.</p><ul class="words">${t.L.map((l,i)=>`<li><button class="opt ${S.done[l.id]?'dn':''}" lang="ar" data-play="${S.t}.${i}">${l.n}<small lang="en">${S.done[l.id]?'Done':i?'Start':'Start here'}</small></button></li>`).join('')}</ul>`
+:`<ul class="les">${t.L.map((l,i)=>card(`data-play="${S.t}.${i}"`,!!S.done[l.id],l.n,l.d,S.done[l.id]?`Done, ${S.done[l.id][0]} of ${S.done[l.id][1]} first time`:l.c,i===nx)).join('')}</ul>`}`}
+const nav=(v,t)=>{const was=S.v;S.v=v;if(t!=null)S.t=t;if(APP){const st={v,t:S.t};if(was==='play'||was==='res')history.replaceState(st,'');else history.pushState(st,'')}};
+const back=()=>{if(APP&&history.state&&history.state.v)return history.back();S.v=S.v==='topic'?'home':'topic';draw(1)};
+function start(k){const[t,i]=k.split('.').map(Number),l=TP[t].L[i];if(S.v==='home')nav('topic',t);nav('play',t);R={t,l:i,id:l.id,mix:l.mix,items:l.items,q:l.items.map(x=>({x})),i:0,first:{},right:0,easy:false,again:false};load()}
+function load(){const c=R.q[R.i].x;R.k=0;R.sel=null;R.res=null;R.slip=false;R.hint=false;R.pick=[];R.got=[];R.half=null;R.word=null;R.wrong=null;R.ti=0;R.bad=[];R.miss=[];
+R.ord=c.t==='build'?mix(c.tiles.map((_,i)=>i)):c.t==='match'?[mix(c.p.map((_,i)=>i)),mix(c.p.map((_,i)=>i))]:c.t==='chart'?mix([...new Set(forms(c.st,c.f,c.l))]):c.o&&!c.keep&&c.t!=='doors'?mix(c.o.map((_,i)=>i)):null;draw(1)}
 const cur=()=>R.q[R.i].x;
 const step=()=>{const c=cur();return c.t==='case'?c.steps[R.k]:c.t==='doors'?{o:c.o,a:c.items[R.k][1]}:c};
 
-function draw(focus){if(S.v==='home'){$('#head').hidden=false;home()}else if(S.v==='play'){$('#head').hidden=true;play()}else{$('#head').hidden=false;result()}
+function draw(focus){if(S.v==='home'){$('#head').hidden=false;home()}else if(S.v==='topic'){$('#head').hidden=false;topic()}else if(S.v==='play'){$('#head').hidden=true;play()}else{$('#head').hidden=false;result()}
 $('#snd').textContent=S.snd?'Sound on':'Sound off';$('#snd').setAttribute('aria-pressed',S.snd);
 if(focus){scrollTo(0,0);const h=app.querySelector('h1');h&&h.focus({preventScroll:true})}}
 
-function play(){const c=cur(),s=step(),r=R.res;let b='',q=c.t==='case'?s.q:c.q,hint=c.t==='case'?s.hint:c.hint;
+function play(){const c=cur(),s=step(),r=R.res;let b='',q=c.t==='case'?s.q:c.t==='tag'?tq():c.q,hint=c.t==='case'?s.hint:c.t==='tag'?th():c.hint;
 const opts=(cls='')=>`<div class="opts ${cls}">${(R.ord&&c.t!=='case'?R.ord:s.o.map((_,i)=>i)).map(i=>`<button class="opt ${r?(i===s.a?'good':i===R.sel?'bad':'gone'):''}"${la(s.o[i])} data-o="${i}" aria-pressed="${R.sel===i}" ${r?'disabled':''}>${s.o[i]}</button>`).join('')}</div>`;
 if(c.t==='pick'||c.t==='gap')b=`<div class="show">${c.ar?`<p class="ar" lang="ar">${r&&c.t==='gap'?c.ar.replace('…',`<mark>${c.o[c.a]}</mark>`):sent(c.ar)}</p>`:''}${c.en?`<p class="m">${c.en}</p>`:''}</div>`+opts();
-if(c.t==='case')b=`<div class="show"><p class="ar" lang="ar">${sent(c.ar)}</p><p class="m">${R.k===c.steps.length-1&&r?c.full:c.en}</p>${c.note?`<p class="s m">${rich(c.note)}</p>`:''}<div class="file" aria-label="Clues found">${c.steps.map((t,i)=>{const y=i<R.k||(i===R.k&&r);return `<span class="${y?'y':''}">${y?t.o[t.a].replace(/^Coming after.*/,'After a small word').replace(/^The inside.*/,'Changed inside').replace(/^Having.*/,'Done to them'):t.tag+'?'}</span>`}).join('')}</div></div>`+opts();
-if(c.t==='doors'){const [w,,en]=c.items[R.k];b=`<div class="show"><p class="ar ${w.includes(' ')?'':'word'}" lang="ar">${sent(w)}</p><p class="m">${r||c.o.length===2?en:'What does the ending tell you?'}</p><p class="s m">${R.k+1} of ${c.items.length}</p></div>`+opts('doors')}
+if(c.t==='case')b=`<div class="show"><p class="ar ${c.word?'word':''}" lang="ar">${sent(c.ar)}</p><p class="m">${R.k===c.steps.length-1&&r?c.full:c.en}</p>${c.note?`<p class="s m">${rich(c.note)}</p>`:''}<div class="file" aria-label="Clues found">${c.steps.map((t,i)=>{const y=i<R.k||(i===R.k&&r);return `<span class="${y?'y':''}">${y?t.o[t.a].replace(/^Coming after.*/,'After a small word').replace(/^The inside.*/,'Changed inside').replace(/^Having.*/,'Done to them').replace(/^The inside changed.*/,'Changed inside').replace(/^None\. .*/,'Cannot exist'):t.tag+'?'}</span>`}).join('')}</div></div>`+opts();
+if(c.t==='doors'&&c.v){const i=c.items[R.k][0],tk=V[c.v].split(' ');b=`<div class="show"><p class="qr" lang="ar">${tk.map((w,n)=>n===i?`<mark>${w}</mark>`:w).join(' ')}</p><p class="s m">Quran ${c.v}. Quran text: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a></p>${c.items.length>1?`<p class="s m">${R.k+1} of ${c.items.length}</p>`:''}</div>`+opts('doors')}
+else if(c.t==='doors'){const [w,,en]=c.items[R.k];b=`<div class="show"><p class="ar ${w.includes(' ')?'':'word'}" lang="ar">${sent(w)}</p><p class="m">${r||c.show||c.o.length===2?en:'What does the ending tell you?'}</p><p class="s m">${R.k+1} of ${c.items.length}</p></div>`+opts('doors')}
+if(c.t==='tag'){const T2=tlist(),x=T2[R.ti];b=`<div class="show"><div class="sen">${c.w.map((w,i)=>{const a=T2.findIndex(z=>z.i===i&&!z.s)<R.ti,z=T2.findIndex(z=>z.i===i&&z.s),d=z>=0&&z<R.ti;return `<span class="${x&&x.i===i&&!r?'on':a?'k'+w.k:''}">${w.w}<small>${r||d?(w.k?TN[w.k]:'Ism, '+SN[w.s]):a?TN[w.k]:''}</small></span>`}).join('')}</div></div>`+(r?'':`<p class="tip" role="status">${R.bad.length?(x.s?SW:TW)[tans()]:''}</p><div class="opts">${(x.s?SO:TY).map((o,i)=>`<button class="opt ${R.bad.includes(i)?'bad':''}" data-tg="${i}" ${R.bad.includes(i)?'disabled':''}>${o}</button>`).join('')}</div>`)}
+if(c.t==='chart'){const F=forms(c.st,c.f,c.l);b=ctab(c.st,c.f,c.l,r?-2:R.ti,r?9:R.ti)+(r?'':`<p class="tip" role="status">${R.bad.length?'Not that one. '+c.hint:''}</p><div class="opts forms">${R.ord.map(o=>`<button class="opt ${R.bad.includes(o)?'bad':''}" lang="ar" data-cf="${o}" ${R.bad.includes(o)?'disabled':''}>${o}</button>`).join('')}</div>`)}
 if(c.t==='build')b=`<p class="m" style="margin-bottom:8px">${c.en}</p><div class="slot" aria-label="Your sentence">${R.pick.map((i,n)=>`<button class="opt ${r?(r.ok?'good':'bad'):''}" lang="ar" data-un="${n}" ${r?'disabled':''}>${c.tiles[i]}</button>`).join('')}</div><div class="tiles">${R.ord.filter(i=>!R.pick.includes(i)).map(i=>`<button class="opt" lang="ar" data-tile="${i}" ${r?'disabled':''}>${c.tiles[i]}</button>`).join('')}</div>`;
 if(c.t==='match'){const cell=(sd,i)=>{const d=R.got.includes(i),t=c.p[i][sd],w=R.wrong&&R.wrong[sd]===i;return `<button class="opt ${d?'good':w?'bad':''}"${la(t)} data-m="${sd}${i}" aria-pressed="${!!(R.half&&R.half[0]===sd&&R.half[1]===i)}" ${d?'disabled':''}>${t}</button>`};
  b=`<div class="pairs">${R.ord[0].map((x,n)=>cell(0,x)+cell(1,R.ord[1][n])).join('')}</div>`}
 if(c.t==='fix')b=`<div class="show"><p class="ar" lang="ar">${c.words.map((w,i)=>`<button class="wd ${R.word===i?'sel':''}" data-wd="${i}" ${r||R.word===c.bad?'disabled':''}>${r&&i===c.bad?c.o[c.a]:w}</button>`).join(' ')}.</p><p class="m">${c.en}</p>${R.word!=null&&R.word!==c.bad?'<p role="status">That word is fine. Try another.</p>':''}</div>`+(R.word===c.bad?opts():'');
-const ready=c.t==='build'?R.pick.length>1:R.sel!=null,auto=c.t==='doors'||c.t==='match'||(c.t==='fix'&&R.word!==c.bad);
+const ready=c.t==='build'?R.pick.length>1:R.sel!=null,auto=c.t==='tag'||c.t==='chart'||c.t==='doors'||c.t==='match'||(c.t==='fix'&&R.word!==c.bad);
 let f;
-if(r){const t=r.g&&T[r.g];f=`<div class="foot ${r.ok?'g':'b'}" role="status"><h2>${r.ok?r.h||'Correct':'Not quite'}</h2>${r.ans?`<p>${rich('Answer: '+r.ans)}</p>`:''}<p>${rich(r.why)}</p>${r.full?`<p class="m">${r.full}</p>`:''}${t?`<p class="s gram">Its grammar name: <strong>${t[0]}</strong> <span lang="ar">${t[1]}</span></p>`:''}<button class="btn w" data-next>Continue</button></div>`}
+if(r){const t=r.g&&T[r.g];f=`<div class="foot ${r.ok?'g':'b'}" role="status"><h2>${r.ok?r.h||'Correct':'Not quite'}</h2>${r.ans?`<p>${rich('Answer: '+r.ans)}</p>`:''}<p>${rich(r.why)}</p>${r.full?`<p class="m">${r.full}</p>`:''}${t?`<p class="s gram">Its grammar name: <strong>${t[0]}</strong>${t[1]?` <span lang="ar">${t[1]}</span>`:''}</p>`:''}<button class="btn w" data-next>Continue</button></div>`}
 else f=auto?'<div class="foot"></div>':`<div class="foot"><button class="btn w" data-check ${ready?'':'disabled'}>Check</button></div>`;
-app.innerHTML=`<div class="ex"><div class="top"><button class="txt" data-stop>Stop</button><div class="track" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="${R.q.length}" aria-valuenow="${R.i}"><i style="width:${Math.max(3,R.i/R.q.length*100)}%"></i></div>${R.easy||R.again||R.i>6?'':'<button class="txt" data-easy>Too easy?</button>'}</div>
+app.innerHTML=`<div class="ex"><div class="top"><button class="txt" data-stop>Stop</button><div class="track" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="${R.q.length}" aria-valuenow="${R.i}"><i style="width:${Math.max(3,R.i/R.q.length*100)}%"></i></div>${!R.mix||R.easy||R.again||R.i>6?'':'<button class="txt" data-easy>Too easy?</button>'}</div>
 ${R.q[R.i].re?'<p class="s"><span class="pill" style="margin:0 0 8px">One you missed. Try it again</span></p>':''}<div class="qh"><h1 tabindex="-1">${q}</h1>${r?'':`<button class="q" data-hint aria-expanded="${R.hint}" aria-label="Help with this question">?</button>`}</div>${R.hint&&!r?`<p class="hint" role="status">${rich(hint)}</p>`:''}${b}${f}</div>`;
 if(r)$('[data-next]').focus({preventScroll:true})}
 
+// each word's type, then the job of each naming word
+const tlist=()=>{const w=cur().w;return w.map((_,i)=>({i,s:0})).concat(w.map((z,i)=>({i,s:1})).filter(z=>w[z.i].k===0))};
+const tans=()=>{const z=tlist()[R.ti],w=cur().w[z.i];return z.s?w.s:w.k};
+const tq=()=>{const z=tlist()[R.ti];return !z?'Sentence solved':z.s?'What is the gold word’s job?':'What kind of word is the gold one?'};
+const th=()=>{const z=tlist()[R.ti];return z&&z.s?'Find the action. Who does it? The rest gives details. For “his” or “Ibrahim’s”, turn it round and say “of”.':'Can you name or describe something with it? Is it something you do? Or does it need another word after it?'};
 function answer(ok,o){if(!ok)R.slip=true;R.res={ok,...o};snd(ok?'ok':'no');draw()}
 function check(){const c=cur(),s=step();
 if(c.t==='build'){const v=R.pick.map(i=>c.tiles[i]).join(' '),ok=c.a.includes(v);return answer(ok,{ans:ok?'':c.a[0],why:c.why,g:c.g})}
 const ok=R.sel===s.a;
-if(c.t==='doors'){const it=c.items[R.k];return answer(ok,{ans:ok?'':c.o[s.a],why:it[3]})}
+if(c.t==='doors'){const it=c.items[R.k];if(!ok)R.miss.push(it);return answer(ok,{ans:ok?'':c.o[s.a],why:it[3]})}
 if(c.t==='case'){const last=R.k===c.steps.length-1;return answer(ok,{h:last&&!R.slip?'Case solved':'',ans:ok?'':s.o[s.a],why:s.why,g:s.t})}
 answer(ok,{ans:ok?'':c.o[c.a],why:c.why,g:c.g,full:c.full})}
 function next(){const c=cur(),n=c.t==='case'?c.steps.length:c.t==='doors'?c.items.length:1;
 if(R.k<n-1){R.k++;R.sel=null;R.res=null;R.hint=false;return draw(1)}
 if(!(c.id in R.first))R.first[c.id]=!R.slip;
-if(R.slip)R.q.push({x:c,re:1});
+if(R.slip&&c.t!=='tag'&&c.t!=='chart')R.q.push({x:c.t==='doors'&&R.miss.length?{...c,items:R.miss}:c,re:1});
 R.i++;
-if(R.i>=R.q.length){const g=Object.values(R.first).filter(Boolean).length;R.right=g;R.fresh=S.done[R.l]==null;const t=Object.keys(R.first).length,o=S.done[R.l];if(!o||g/t>=o[0]/o[1])S.done[R.l]=[g,t];save();S.v='res';snd('win');return draw(1)}
+if(R.i>=R.q.length){const g=Object.values(R.first).filter(Boolean).length,t=Object.keys(R.first).length,o=S.done[R.id];R.right=g;R.fresh=!fin(TP[R.t]);if(!o||g/t>=o[0]/o[1])S.done[R.id]=[g,t];save();nav('res');snd('win');return draw(1)}
 if(R.q[R.i].re)R.again=true;load()}
-function result(){const m=L[R.l].items.concat(HARD).filter(x=>R.first[x.id]===false),n=R.l+1<L.length?R.l+1:null,t=Object.keys(R.first).length,name=x=>x.t==='case'?x.full:x.full||x.en||(x.t==='doors'?'Sorting words through the doors':x.t==='match'?'Matching the pairs':x.q);
-app.innerHTML=`<div class="res"><div class="hero ${R.fresh?'new':''}">${scene(L.map((_,i)=>S.done[i]!=null))}</div><h1 tabindex="-1">Lantern lit</h1><p>You got ${R.right} of ${t} right first time.${m.length?' You then fixed the rest.':''}</p>${m.length?`<div class="rev"><h2>Worth another look</h2><ul>${m.map(x=>`<li>${rich(name(x))}</li>`).join('')}</ul></div>`:''}${n!=null?`<button class="btn g w" data-play="${n}">Next: ${L[n].n}</button>`:''}<button class="btn w" data-home>Back to lessons</button></div>`}
+function result(){const tp=TP[R.t],m=[...new Map(R.items.concat(R.mix?HARD:[]).map(x=>[x.id,x])).values()].filter(x=>R.first[x.id]===false),n=R.l+1<tp.L.length?R.l+1:null,t=Object.keys(R.first).length;
+const name=x=>x.t==='tag'?x.w.map(w=>w.w).join(' ')+'.':x.t==='chart'?`The ${x.f?'“she”':'“he”'} chart for ${x.st}`:x.v?'Quran '+x.v:x.word?`${x.ar}, ${x.en}`:x.t==='case'?x.full:x.full||x.en||(x.t==='doors'?x.items.map(z=>z[0]).filter(z=>!z.includes(' ')).join('، ')||'Sorting words by job':x.t==='match'?'Matching: '+x.p.map(z=>z[0]).filter(z=>!z.includes(' ')).join('، '):x.q);
+app.innerHTML=`<div class="res"><div class="hero ${R.fresh?'new':''}">${scene(lit())}</div><h1 tabindex="-1">${R.fresh?'Lantern lit':'Lesson finished'}</h1><p>You got ${R.right} of ${t} right first time.${m.length?' You then fixed the rest.':''}</p>${m.length?`<div class="rev"><h2>Worth another look</h2><ul>${m.map(x=>`<li>${rich(name(x))}</li>`).join('')}</ul></div>`:''}${n!=null?`<button class="btn g w" data-play="${R.t}.${n}">Next: ${rich(tp.L[n].n)}</button>`:''}<button class="btn w" data-stop>Back to ${tp.n}</button></div>`}
+const MSG='Word detective feedback\n\n1. Any Arabic mistakes?\n\n2. Too easy, right or too hard?\n\n3. What would you change?\n';
+let ask=null;const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const extra=()=>`<div class="more">${installed()?'':`<div class="box"><h2>Put it on your phone</h2>${ask?'<p class="m">It opens like an app and works without internet.</p><button class="btn w" data-install>Install app</button>':`<p class="m">${/iPhone|iPad/.test(navigator.userAgent)?'In Safari, tap Share, then Add to Home Screen.':'Open your browser menu, then choose Install app or Add to Home screen. In Samsung Internet it may say Add page to, then Home screen.'}</p>`}</div>`}<div class="box"><h2>What do you think?</h2><p class="m">Is any Arabic wrong? Too easy or too hard? Send your thoughts on WhatsApp.</p><a class="btn g" target="_blank" rel="noopener" href="https://wa.me/447789638250?text=${encodeURIComponent(MSG)}">Give feedback on WhatsApp</a></div></div>`;
+if(APP){addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(S.v==='home')draw()});addEventListener('appinstalled',()=>{ask=null;if(S.v==='home')draw()});
+addEventListener('popstate',e=>{const s=e.state||{v:'home'};S.v=s.v==='topic'?'topic':'home';if(s.t!=null)S.t=s.t;draw(1)});if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,has=k=>k in d;
 if(has('snd')){S.snd=!S.snd;save();snd('tap');return draw()}
-if(!has('check')&&!has('m')&&!(has('o')&&cur().t==='doors'))snd('tap');
-if(has('play'))start(+d.play);
+const key=e.detail===0&&(has('tg')||has('cf'));if(key)setTimeout(()=>{const n=app.querySelector('.opts .opt:not(:disabled)');n&&n.focus()});
+if(!has('check')&&!has('m')&&!has('tg')&&!has('cf')&&!(has('o')&&cur().t==='doors'))snd('tap');
+if(has('play'))start(d.play);
+else if(has('topic')){nav('topic',+d.topic);draw(1)}
 else if(has('install')){const a=ask;ask=null;a.prompt();a.userChoice.finally(()=>S.v==='home'&&draw())}
-else if(has('home')||has('stop')){if(history.state)history.back();else{S.v='home';draw(1)}}
+else if(has('tg')||has('cf')){const c=cur(),ok=has('tg')?+d.tg===tans():d.cf===forms(c.st,c.f,c.l)[R.ti];
+ if(!ok){R.slip=true;R.bad.push(has('tg')?+d.tg:d.cf);snd('no');draw();return}
+ R.ti++;R.bad=[];R.hint=false;if(R.ti>=(has('tg')?tlist().length:9))return answer(true,{h:R.slip?'All done':'All correct',why:c.why,g:c.g});snd('ok');draw()}
+else if(has('up')||has('stop'))back();
 else if(has('hint')){R.hint=!R.hint;draw();$('[data-hint]').focus()}
 else if(has('easy')){R.easy=true;const last=R.q.slice(R.i+1).filter(z=>z.x.t==='case').slice(-1),re=R.q.filter((z,n)=>n>R.i&&z.re);R.q=R.q.slice(0,R.i).concat(HARD.map(x=>({x})),last,re);load()}
 else if(has('o')){R.sel=+d.o;if(cur().t==='doors')check();else{draw();$(`[data-o="${d.o}"]`).focus()}}
@@ -264,10 +418,11 @@ else if(has('un')){R.pick.splice(+d.un,1);draw()}
 else if(has('wd')){R.word=+d.wd;const c=cur();if(R.word!==c.bad){R.slip=true;snd('no')}draw()}
 else if(has('m')){const sd=+d.m[0],i=+d.m[1],c=cur();R.wrong=null;
  if(!R.half||R.half[0]===sd){R.half=[sd,i];snd('tap')}
- else{const o=R.half[1];R.half=null;if(o===i){R.got.push(i);if(R.got.length===4)return answer(true,{h:R.slip?'All matched':'Correct',why:c.why,g:c.g});snd('ok')}else{R.slip=true;R.wrong=sd?[o,i]:[i,o];snd('no')}}draw()}
+ else{const o=R.half[1];R.half=null;if(o===i){R.got.push(i);if(R.got.length===c.p.length)return answer(true,{h:R.slip?'All matched':'Correct',why:c.why,g:c.g});snd('ok')}else{R.slip=true;R.wrong=sd?[o,i]:[i,o];snd('no')}}draw()}
 else if(has('check'))check();else if(has('next'))next()});
-if(history.state)history.replaceState(null,'');
-draw();
+window.claude?.hot?.snapshot(()=>({v:2,S,R}));
+const boot=d=>{if(d&&d.v===2){S=d.S;R=d.R}if(APP)history.replaceState(null,'');draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
 </script>
 </body></html>
