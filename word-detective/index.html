@@ -75,8 +75,8 @@ main{max-width:1080px;margin:auto;padding:0 16px}
 .sen{display:flex;flex-wrap:wrap;gap:8px 6px;justify-content:center}.sen span{font-size:1.25rem;padding:4px 8px;border-radius:10px;border:2px solid transparent;display:grid;justify-items:center;line-height:1.35}
 .sen .on{background:var(--saff-p);border-color:var(--saff)}.sen small{font-size:.8125rem;min-height:1.35em;color:var(--slate)}
 .sen .k0{background:var(--mist)}.sen .k1{background:var(--saff)}.sen .k1 small{color:var(--ink)}.sen .k2{background:var(--bg)}
-.tip{min-height:1.6em;margin-bottom:12px;color:var(--tom-d)}
-.show .qr{font:400 1.875rem/2.3 "Amiri Quran",serif;padding-bottom:14px}.show .qr mark{padding:0 4px}.show a{color:var(--pine-d)}
+.tm{display:inline-flex;align-items:baseline;gap:10px;flex-wrap:wrap}.tm b{font-size:1.5rem;font-weight:600;line-height:1.5}.file span span{all:unset;direction:rtl;unicode-bidi:isolate;font-weight:600}.doors:has(.opt:nth-child(4)){grid-template-columns:1fr 1fr}.doors .opt{padding-inline:6px;overflow-wrap:break-word}.doors .tm,.hd3 .tm{display:grid;justify-items:center;gap:0}.hd3 .tm b,.rw .tm b{font-size:1.125rem}.rw .tm b{color:var(--ink)}.hd3 .tm>span{font-size:.875rem;font-weight:500}h1 [lang=ar]{font-size:1.12em}.sen small span[lang=ar]{padding:0;border:0;font-size:1rem;display:inline;line-height:1.5}.tip{min-height:1.6em;margin-bottom:12px;color:var(--tom-d)}
+.show .qr{font:400 1.875rem/2.3 "Amiri Quran",serif;padding-bottom:14px}.show .qr mark{padding:0 2px;background:none;color:#C00000;border-bottom-width:3px;border-color:#C00000}.ins{margin-bottom:8px}.show a{color:var(--pine-d)}
 /* round */
 .ex{max-width:560px;margin:auto;display:flex;flex-direction:column;min-height:100dvh;padding-top:calc(8px + env(safe-area-inset-top))}
 .top{display:flex;align-items:center;gap:8px;margin-bottom:16px}
@@ -129,20 +129,16 @@ main{max-width:1080px;margin:auto;padding:0 16px}
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app');
-// name shown only after an answer
-const T={
-two:['Dual (exactly two)','الْمُثَنَّى'],mp:['Masculine plural','جَمْعُ الْمُذَكَّرِ السَّالِمُ'],fp:['Feminine plural','جَمْعُ الْمُؤَنَّثِ السَّالِمُ'],
-bp:['Broken plural','جَمْعُ التَّكْسِيرِ'],ij:['Ism jam‘ (a group word)','اِسْمُ الْجَمْعِ'],one:['Singular','الْمُفْرَدُ'],
-raf:['Raf‘ (the doer’s form)','الرَّفْعُ'],nasb:['Nasb (the receiver’s form)','النَّصْبُ'],jarr:['Jarr (the form after words like “in” and “with”)','الْجَرُّ'],
-fem:['Feminine','الْمُؤَنَّثُ'],mas:['Masculine','الْمُذَكَّرُ'],bass:['Feminine because the Arabs said so','الْمُؤَنَّثُ السَّمَاعِيُّ'],light:['Light ending (the final n drops)','حَذْفُ النُّونِ']};
-const N=['One','Two','Three or more'],G=['He','She'],J=['Doing it','Having it done to them','Coming after a word like “in”, “to” or “with”'];
-const how=(a,hint,why,t)=>({tag:'How many',q:'How many?',o:N,a,hint,why,t}),
- sex=(a,hint,why,t)=>({tag:'He or she',q:'Does Arabic call this word “he” or “she”?',o:G,a,hint,why,t}),
- job=(a,hint,why,t)=>({tag:'Its job',q:'What is the gold word doing in this sentence?',o:J,a,hint,why,t}),
- made=(a,hint,why,t)=>({tag:'Kind',q:'How was this “many” word made?',o:['An ending was added','The inside of the word changed'],a,hint,why,t});
+// name shown after an answer, in the worksheets' own terms
+const T={two:['Dual'],mp:['Masculine Plural'],fp:['Human Feminine Plural'],bp:['Broken Plural'],ij:['Ism Jam’a','اِسْم جَمْع'],one:['Singular'],raf:['Raf’a','رَفْع'],nasb:['Nasb','نَصْب'],jarr:['Jarr','جَرّ'],fem:['Feminine'],mas:['Masculine'],bass:['Feminine because the Arabs said so (BASS)'],light:['Light']};
+const N=['Singular','Dual','Plural'],G=['Masculine','Feminine'],J=['رَفْع|Raf’a','نَصْب|Nasb','جَرّ|Jarr'];
+const how=(a,hint,why,t)=>({tag:'Number',q:'What is the number of the gold word?',o:N,a,hint,why,t}),
+ sex=(a,hint,why,t)=>({tag:'Gender',q:'What is the gender of the gold word?',o:G,a,hint,why,t}),
+ job=(a,hint,why,t)=>({tag:'Status',q:'What is the status of the gold word?',o:J,a,hint,why,t}),
+ made=(a,hint,why,t)=>({tag:'Plural',q:'What kind of plural is it?',o:['Regular plural','Broken plural'],a,hint,why,t});
 const L=[
 {n:'One, two or many',d:'Read the ending, count the people',items:[
-{id:'a1',t:'pick',q:'How many engineers are in the office?',ar:'الْمُهَنْدِسَانِ فِي الْمَكْتَبِ.',o:N,a:1,keep:1,hint:'Listen to the end of the first word: “aani”.',why:'The ending ـَانِ (aani) means exactly two.',g:'two',full:'The two engineers are in the office.'},
+{id:'a1',t:'pick',q:'What is the number of الْمُهَنْدِسَانِ?',ar:'الْمُهَنْدِسَانِ فِي الْمَكْتَبِ.',o:N,a:1,keep:1,hint:'Listen to the end of the first word: “aani”.',why:'The ending ـَانِ (aani) means exactly two.',g:'two',full:'The two engineers are in the office.'},
 {id:'a2',t:'gap',q:'Fill the gap. There are five cooks.',en:'The cooks are in the kitchen.',ar:'… فِي الْمَطْبَخِ.',o:['الطَّبَّاخُونَ','الطَّبَّاخُ','الطَّبَّاخَانِ'],a:0,hint:'Look for the ending that sounds like “oona”.',why:'ـُونَ (oona) means three or more. ـَانِ would only be two cooks.',g:'mp'},
 {id:'a3',t:'doors',q:'Send each word through the right door.',o:N,hint:'aani and ayni mean two. oona and aatun mean many.',items:[
  ['نَجَّارٌ',0,'a carpenter','No extra ending, so it is just one.'],['لَاعِبَانِ',1,'two players','It ends in aani, so there are two.'],['مُمَرِّضَاتٌ',2,'nurses (women)','It ends in aatun, so there are many.'],['سَائِقُونَ',2,'drivers','It ends in oona, so there are many.'],['كِتَابَيْنِ',1,'two books','It ends in ayni. That also means two.']]},
@@ -152,11 +148,11 @@ const L=[
 {id:'a7',t:'gap',q:'Fill the gap.',en:'I sat with the two guests.',ar:'جَلَسْتُ مَعَ ….',o:['الضَّيْفَيْنِ','الضَّيْفَانِ','الضُّيُوفِ'],a:0,hint:'“Two” has a second ending, “ayni”. Use it after words like “with”.',why:'After مَعَ (with), “two” changes from aani to ayni. الضُّيُوفِ means three or more guests.',g:'jarr'},
 {id:'a8',t:'case',ar:'شَكَرَ الْمُدِيرُ [الْعَامِلِينَ].',en:'The manager thanked …',full:'The manager thanked the workers.',steps:[
  how(2,'Is it “eena” or “ayni”? Look at the vowel before the ي.','ـِينَ (eena) means many. ـَيْنِ (ayni) would be two.','mp'),
- sex(0,'Words are “he” unless something shows “she”.','Nothing here marks a “she”, so it stays “he”. This ending also covers a mixed group.','mas'),
- job(1,'Who gave the thanks, and who got them?','The manager gives the thanks. The workers receive them, so ـُونَ changes to ـِينَ.','nasb')]}]},
+ sex(0,'A word is masculine unless a clue makes it feminine.','Nothing here makes it feminine, so it is masculine. This ending also covers a mixed group.','mas'),
+ job(1,'رَفْع is the doer, نَصْب is who it happens to. Who got the thanks?','The manager is the doer. The workers receive the thanks, so they are نَصْب and ـُونَ changes to ـِينَ.','nasb')]}]},
 {n:'When many becomes “she”',d:'Books, cars, the sun and other surprises',items:[
 {id:'b1',t:'gap',q:'Fill the gap.',en:'The books are new.',ar:'الْكُتُبُ ….',o:['جَدِيدَةٌ','جَدِيدٌ','جَدِيدُونَ'],a:0,hint:'In Arabic, a group of things is treated like one “she”.',why:'Books are things, not people. A group of things is called “she”, so “new” takes ة.',g:'bp'},
-{id:'b2',t:'doors',q:'Which door does Arabic use?',o:['He','She'],hint:'More than one thing is “she”. So are paired body parts, and a few special words.',items:[
+{id:'b2',t:'doors',q:'What is the gender of this word?',o:G,hint:'More than one thing is “she”. So are paired body parts, and a few special words.',items:[
  ['قَلَمٌ',0,'a pen','One thing, with nothing to show “she”.'],['أَقْلَامٌ',1,'pens','More than one thing, so it becomes “she”.'],['شَمْسٌ',1,'a sun','A special word. The Arabs just call it “she”.'],['مَكْتَبٌ',0,'an office','One thing, with nothing to show “she”.'],['قَدَمٌ',1,'a foot','Feet come in pairs, and paired body parts are “she”.'],['طَائِرَاتٌ',1,'planes','More than one thing, so “she”.']]},
 {id:'b3',t:'fix',q:'One word is wrong. Tap it, then fix it.',en:'The ships are big.',words:['السُّفُنُ','كَبِيرُونَ'],bad:1,o:['كَبِيرَةٌ','كَبِيرٌ','كَبِيرَانِ'],a:0,hint:'Are ships people? The “oona” ending is for people.',why:'ـُونَ is for people. Ships are things, so they are “she”: كَبِيرَةٌ.',g:'bp'},
 {id:'b4',t:'pick',q:'Pick the best reply.',ar:'أَيْنَ الطُّلَّابُ؟',o:['هُمْ فِي الْمَكْتَبَةِ.','هُوَ فِي الْمَكْتَبَةِ.','هُمَا فِي الْمَكْتَبَةِ.'],a:0,hint:'It asks about students: people, and more than two.',why:'Students are people, so use هُمْ (they). هُوَ is “he” and هُمَا is “the two of them”.',g:'bp',full:'Where are the students? They are in the library.'},
@@ -167,146 +163,149 @@ const L=[
  how(2,'Compare it with the word for one window.','One window is نَافِذَةٌ. النَّوَافِذَ is windows.','bp'),
  made(1,'Is there an “oona” or “aat” at the end?','No plural ending was added. A و appeared inside the word instead.','bp'),
  sex(1,'Windows are things, and there are many.','A group of things is treated as one “she”.','fem'),
- job(1,'Who opened, and what got opened?','The teacher opened them. The windows had it done to them, so the word ends in “a”.','nasb')]}]},
+ job(1,'رَفْع is the doer, نَصْب is what it happens to. What got opened?','The teacher opened them. The windows are what she opened, so they are نَصْب and end in “a”.','nasb')]}]},
 {n:'Solve the whole word',d:'Every clue, in real sentences',items:[
 {id:'c1',t:'case',ar:'وَصَلَ [الْمُسَافِرَانِ] إِلَى الْمَطَارِ.',en:'… arrived at the airport.',full:'The two travellers arrived at the airport.',steps:[
  how(1,'The ending is “aani”.','ـَانِ (aani) means exactly two.','two'),
  sex(0,'For women there would be a ت before the ending.','There is no ت before the ending. Two women would be الْمُسَافِرَتَانِ.','mas'),
- job(0,'Who did the arriving?','They are the ones who arrived. That is why it is aani, not ayni.','raf')]},
+ job(0,'رَفْع is the doer. Who did the arriving?','They are the ones who arrived, so it is رَفْع. That is why it is aani, not ayni.','raf')]},
 {id:'c2',t:'fix',q:'One word is wrong. Tap it, then fix it.',en:'The nurse helped the patient.',words:['سَاعَدَتِ','الْمُمَرِّضَةُ','الْمَرِيضُ'],bad:2,o:['الْمَرِيضَ','الْمَرِيضِ','الْمَرِيضَانِ'],a:0,hint:'Only the one helping should end in “u”.',why:'The nurse helps, so she ends in u. The patient is helped, so he ends in a: الْمَرِيضَ.',g:'nasb'},
-{id:'c3',t:'doors',q:'What is the gold word’s job?',o:['Doing it','Done to it','After a small word'],hint:'Ask who acts, who or what it happens to, or whether “in” or “to” comes just before.',items:[
- ['فَازَ [اللَّاعِبُونَ].',0,'The players won.','The players did the winning.'],['رَأَيْتُ [الْجَبَلَ].',1,'I saw the mountain.','I did the seeing. The mountain was seen.'],['الْهَاتِفُ فِي [الْحَقِيبَةِ].',2,'The phone is in the bag.','It comes right after فِي (in).'],['زُرْتُ [مَدِينَتَيْنِ].',1,'I visited two cities.','I did the visiting. The cities were visited.'],['سَلَّمْتُ عَلَى [الْجَارَيْنِ].',2,'I greeted the two neighbours.','It comes right after عَلَى.']]},
+{id:'c3',t:'doors',q:'What is the status of the gold word?',o:J,hint:'رَفْع is the doer. نَصْب is who or what it happens to. جَرّ comes after a word like “in” or “to”.',items:[
+ ['فَازَ [اللَّاعِبُونَ].',0,'The players won.','The players did the winning, so they are رَفْع.'],['رَأَيْتُ [الْجَبَلَ].',1,'I saw the mountain.','I did the seeing. The mountain was seen, so it is نَصْب.'],['الْهَاتِفُ فِي [الْحَقِيبَةِ].',2,'The phone is in the bag.','It comes right after the حَرْف فِي (in), so it is جَرّ.'],['زُرْتُ [مَدِينَتَيْنِ].',1,'I visited two cities.','I did the visiting. The cities were visited, so they are نَصْب.'],['سَلَّمْتُ عَلَى [الْجَارَيْنِ].',2,'I greeted the two neighbours.','It comes right after the حَرْف عَلَى, so it is جَرّ.']]},
 {id:'c4',t:'build',q:'Build the sentence.',en:'The boy wrote two letters.',tiles:['كَتَبَ','الْوَلَدُ','رِسَالَتَيْنِ','الْوَلَدَ','رِسَالَتَانِ'],a:['كَتَبَ الْوَلَدُ رِسَالَتَيْنِ','الْوَلَدُ كَتَبَ رِسَالَتَيْنِ','كَتَبَ رِسَالَتَيْنِ الْوَلَدُ','رِسَالَتَيْنِ كَتَبَ الْوَلَدُ'],hint:'The writer ends in “u”. The two letters end in “ayni”.',why:'The boy writes, so he ends in u. The letters get written, so “two” is ayni, not aani.',g:'nasb'},
 {id:'c5',t:'case',ar:'نَظَرَ الطِّفْلُ إِلَى [السَّيَّارَاتِ].',en:'The child looked at …',note:'One car is سَيَّارَةٌ.',full:'The child looked at the cars.',steps:[
  how(2,'The ending is “aati”.','ـَاتِ (aati) means many.','fp'),
  sex(1,'Cars are things, and there are many.','A group of things is treated as one “she”.','fem'),
- job(2,'Look at the word just before it.','It comes right after إِلَى (to, at), so it ends in “i”.','jarr')]},
+ job(2,'جَرّ comes after a حَرْف. Look at the word just before it.','It comes right after the حَرْف إِلَى (to, at), so it is جَرّ and ends in “i”.','jarr')]},
 {id:'c6',t:'match',long:1,q:'Same words, new endings. Match the meaning.',hint:'The one asking ends in “u”. Then count the teachers.',p:[['سَأَلَ الْأَبُ الْمُعَلِّمَ.','Dad asked the teacher.'],['سَأَلَ الْأَبَ الْمُعَلِّمُ.','The teacher asked Dad.'],['سَأَلَ الْأَبُ الْمُعَلِّمَيْنِ.','Dad asked the two teachers.'],['سَأَلَ الْأَبُ الْمُعَلِّمِينَ.','Dad asked the teachers.']],why:'The words stay in the same order. Only the endings tell you who asked, and how many were asked.',g:'raf'},
 {id:'c7',t:'gap',q:'Fill the gap. There are six engineers.',en:'The report is from the engineers.',ar:'التَّقْرِيرُ مِنَ ….',o:['الْمُهَنْدِسِينَ','الْمُهَنْدِسُونَ','الْمُهَنْدِسَيْنِ'],a:0,hint:'After “from”, the “oona” ending changes its sound.',why:'After مِنْ (from), oona becomes eena. الْمُهَنْدِسَيْنِ, with ayni, would be only two.',g:'jarr'},
 {id:'c8',t:'case',ar:'شَرَحَتِ [الْمُهَنْدِسَاتُ] الْخُطَّةَ.',en:'… explained the plan.',full:'The engineers (all women) explained the plan.',steps:[
  how(2,'The ending is “aatu”.','ـَاتُ (aatu) means many.','fp'),
  sex(1,'This ending is used for a group of women.','They really are women, so this “she” is a real one, not a group of things.','fem'),
- job(0,'Who did the explaining?','They did the explaining, so the word ends in “u”.','raf')]}]}];
+ job(0,'رَفْع is the doer. Who did the explaining?','They are the doers, so it is رَفْع and ends in “u”.','raf')]}]}];
 const HARD=[
-{id:'h1',t:'pick',q:'How many engineers are in the meeting?',ar:'مُهَنْدِسُو الْمَصْنَعِ فِي اجْتِمَاعٍ.',o:N,a:2,keep:1,hint:'Part of the “oona” ending has gone missing.',why:'This is oona without its n. The n drops when the next word owns it: the factory’s engineers.',g:'light',full:'The factory’s engineers are in a meeting.'},
+{id:'h1',t:'pick',q:'What is the number of مُهَنْدِسُو?',ar:'مُهَنْدِسُو الْمَصْنَعِ فِي اجْتِمَاعٍ.',o:N,a:2,keep:1,hint:'Part of the “oona” ending has gone missing.',why:'This is oona without its n. The n drops when the next word owns it: the factory’s engineers.',g:'light',full:'The factory’s engineers are in a meeting.'},
 {id:'h2',t:'gap',q:'Fill the gap.',en:'The city’s two gates are open.',ar:'… الْمَدِينَةِ مَفْتُوحَتَانِ.',o:['بَوَّابَتَا','بَوَّابَتَانِ','بَوَّابَاتُ'],a:0,hint:'Two, but the next word is its owner. What drops off?',why:'“Two gates” is بَوَّابَتَانِ. Because the city owns them, the last نِ drops.',g:'light'},
 {id:'h3',t:'fix',q:'One word is wrong. Tap it, then fix it.',en:'The new pens are on the table.',words:['الْأَقْلَامُ','الْجَدِيدُ','عَلَى','الطَّاوِلَةِ'],bad:1,o:['الْجَدِيدَةُ','الْجَدِيدَةَ','الْجَدِيدُونَ'],a:0,hint:'Pens are many things. The describing word must copy both “she” and the last vowel.',why:'Pens are treated as “she”, so “new” takes ة. It also copies the u ending: الْجَدِيدَةُ.',g:'raf'},
-{id:'h4',t:'pick',q:'What happened?',ar:'شَكَرَ الرَّئِيسَ اللَّاعِبُونَ.',o:['The players thanked the president.','The president thanked the players.','The president thanked two players.'],a:0,hint:'Ignore the order. Find the word with a doer’s ending.',why:'اللَّاعِبُونَ has the doer’s ending, oona. الرَّئِيسَ ends in a, so he was thanked, even though he comes first.',g:'raf',full:'The players thanked the president.'}];
+{id:'h4',t:'pick',q:'What happened?',ar:'شَكَرَ الرَّئِيسَ اللَّاعِبُونَ.',o:['The players thanked the president.','The president thanked the players.','The president thanked two players.'],a:0,hint:'Ignore the order. Find the word with the رَفْع ending.',why:'اللَّاعِبُونَ has the رَفْع ending, oona, so they are the doers. الرَّئِيسَ is نَصْب, so he was thanked, even though he comes first.',g:'raf',full:'The players thanked the president.'}];
 
 // ---- Topics built from the class sheets ----
-Object.assign(T,{nj:['Nasb or jarr','النَّصْبُ أَوِ الْجَرُّ'],hfp:['Human feminine plural','جَمْعُ الْمُؤَنَّثِ السَّالِمُ'],nfp:['Non-human feminine plural','جَمْعُ الْمُؤَنَّثِ السَّالِمُ'],hbp:['Human broken plural','جَمْعُ التَّكْسِيرِ'],nbp:['Non-human broken plural','جَمْعُ التَّكْسِيرِ'],ff:['Fully flexible'],pf:['Partly flexible','الْمَمْنُوعُ مِنَ الصَّرْفِ'],nf:['Non-flexible']});
+Object.assign(T,{nj:['Nasb or Jarr','نَصْب أَوْ جَرّ']});
 /* Tanzil Quran Text (Uthmani, Version 1.1). Copyright (C) 2007-2026 Tanzil Project. License: Creative Commons Attribution 3.0.
 Permission is granted to copy and distribute verbatim copies of this text, but CHANGING IT IS NOT ALLOWED. Source: https://tanzil.net */
 const V={"2:256": "لَآ إِكْرَاهَ فِى ٱلدِّينِ ۖ قَد تَّبَيَّنَ ٱلرُّشْدُ مِنَ ٱلْغَىِّ ۚ فَمَن يَكْفُرْ بِٱلطَّـٰغُوتِ وَيُؤْمِنۢ بِٱللَّهِ فَقَدِ ٱسْتَمْسَكَ بِٱلْعُرْوَةِ ٱلْوُثْقَىٰ لَا ٱنفِصَامَ لَهَا ۗ وَٱللَّهُ سَمِيعٌ عَلِيمٌ", "83:19": "وَمَآ أَدْرَىٰكَ مَا عِلِّيُّونَ", "83:20": "كِتَـٰبٌ مَّرْقُومٌ", "83:21": "يَشْهَدُهُ ٱلْمُقَرَّبُونَ", "83:22": "إِنَّ ٱلْأَبْرَارَ لَفِى نَعِيمٍ", "83:23": "عَلَى ٱلْأَرَآئِكِ يَنظُرُونَ", "83:24": "تَعْرِفُ فِى وُجُوهِهِمْ نَضْرَةَ ٱلنَّعِيمِ", "83:25": "يُسْقَوْنَ مِن رَّحِيقٍ مَّخْتُومٍ", "83:26": "خِتَـٰمُهُۥ مِسْكٌ ۚ وَفِى ذَٰلِكَ فَلْيَتَنَافَسِ ٱلْمُتَنَـٰفِسُونَ", "83:27": "وَمِزَاجُهُۥ مِن تَسْنِيمٍ", "83:28": "عَيْنًا يَشْرَبُ بِهَا ٱلْمُقَرَّبُونَ", "83:29": "إِنَّ ٱلَّذِينَ أَجْرَمُوا۟ كَانُوا۟ مِنَ ٱلَّذِينَ ءَامَنُوا۟ يَضْحَكُونَ"};
-const TY=['Names or describes','Action','Small helper word'],TN=['Ism','Fi‘l','Harf'],SN=['Raf‘','Nasb','Jarr'],SO=['Doing it','Detail','After “of”'];
-const TW=['It names or describes a person, place, thing or idea.','It is the action in the sentence.','It makes no sense until another word follows it.'],
- SW=['Ask who or what does the action.','It answers what, where, when or how about the action.','Turn it round and it follows “of”, like “the lunch of his”.'];
+const TY=['اِسْم|Ism','فِعْل|Fi’l','حَرْف|Harf'],TN=['اِسْم','فِعْل','حَرْف'],SN=['رَفْع','نَصْب','جَرّ'],SO=J;
+const TW=['Look again. It names or describes a person, place, thing or idea, so it is اِسْم.','Look again. It is the action in the sentence, so it is فِعْل.','Look again. It makes no sense until another word follows it, so it is حَرْف.'],
+ SW=['It is the doer of the فِعْل. The doer is رَفْع.','It is a detail: it answers what, where, when or how about the فِعْل. A detail is نَصْب.','Turn it round and it comes after “of”, like “the lunch of his”. After “of” is جَرّ.'];
 const tag=(id,s,why)=>({id,t:'tag',w:s.split(' ').map(x=>{const[a,b]=x.split(':');return{w:a.replace('_',' '),k:b==='h'?2:b==='f'?1:0,s:+b}}),why});
-const SOFT=' In Arabic itself, a word right after a helper like “in” takes a different ending. You meet that later.';
+const SOFT=' In Arabic itself, a word right after a حَرْف like فِي is جَرّ. You meet that later.';
 const tagL=[
- tag('s1','The:h kids:0 played:f in:h the:h room:1 with:h a:h bat:1','The kids do the playing. Where? In the room. With what? A bat.'+SOFT),
- tag('s2','They:0 broke:f the:h lamp:1','They do the breaking. What did they break? The lamp.'),
- tag('s3','Their:2 mother:0 yelled:f at:h them:1','The mother does the yelling, and “their mother” means “the mother of theirs”. Who did she yell at? Them.'),
- tag('s4','The:h kids:0 opened:f a:h lemonade:1 stand:1 in:h the:h summer:1','The kids do the opening. What? A lemonade stand. When? In the summer.'),
- tag('s5','The:h grown-ups:0 bought:f all:1 the:h lemonade:1','The grown-ups do the buying. What did they buy? All the lemonade.'),
- tag('s6','The:h teenagers:0 stole:f their:2 money:1','The teenagers do the stealing. What? Money. “Their money” means “the money of theirs”.'),
- tag('s7','His:2 alarm:0 clock:0 rang:f loudly:1','The alarm clock does the ringing. How? Loudly. “His alarm clock” means “the alarm clock of his”.'),
- tag('s8','He:0 hit:f the:h “snooze”:1 button:1 repeatedly:1','He does the hitting. What? The snooze button. How? Repeatedly.'),
- tag('s9','He:0 got_stuck:f in:h traffic:1','He is the one who got stuck. Where? In traffic.'),
- tag('s10','Yahya:0 broke:f Ibrahim’s:2 mother’s:2 vase:1','Yahya does the breaking. What? The vase. It is the vase of the mother of Ibrahim, so two words follow “of”.')];
+ tag('s1','The:h kids:0 played:f in:h the:h room:1 with:h a:h bat:1','“kids” is the doer, so it is رَفْع. “room” and “bat” are details, so they are نَصْب. Where? In the room. With what? A bat.'+SOFT),
+ tag('s2','They:0 broke:f the:h lamp:1','“They” is the doer, so it is رَفْع. “lamp” is a detail, so it is نَصْب. What did they break? The lamp.'),
+ tag('s3','Their:2 mother:0 yelled:f at:h them:1','“mother” is the doer, so it is رَفْع. “Their” comes after “of” (the mother of theirs), so it is جَرّ. “them” is a detail, so it is نَصْب.'),
+ tag('s4','The:h kids:0 opened:f a:h lemonade:1 stand:1 in:h the:h summer:1','“kids” is the doer, so it is رَفْع. “lemonade stand” and “summer” are details, so they are نَصْب. What? A lemonade stand. When? In the summer.'),
+ tag('s5','The:h grown-ups:0 bought:f all:1 the:h lemonade:1','“grown-ups” is the doer, so it is رَفْع. “all” and “lemonade” are details, so they are نَصْب. What did they buy? All the lemonade.'),
+ tag('s6','The:h teenagers:0 stole:f their:2 money:1','“teenagers” is the doer, so it is رَفْع. “their” comes after “of” (the money of theirs), so it is جَرّ. “money” is a detail, so it is نَصْب.'),
+ tag('s7','His:2 alarm:0 clock:0 rang:f loudly:1','“alarm clock” is the doer, so it is رَفْع. “His” comes after “of”, so it is جَرّ. “loudly” is a detail, so it is نَصْب. How? Loudly.'),
+ tag('s8','He:0 hit:f the:h “snooze”:1 button:1 repeatedly:1','“He” is the doer, so it is رَفْع. “snooze button” and “repeatedly” are details, so they are نَصْب. What? The button. How? Repeatedly.'),
+ tag('s9','He:0 got_stuck:f in:h traffic:1','“He” is the doer, so it is رَفْع. “traffic” is a detail, so it is نَصْب. Stuck in what? Traffic.'),
+ tag('s10','Yahya:0 broke:f Ibrahim’s:2 mother’s:2 vase:1','“Yahya” is the doer, so it is رَفْع. “Ibrahim” and “mother” come after “of” (the vase of the mother of Ibrahim), so they are جَرّ. “vase” is a detail, so it is نَصْب.')];
 // charts
 const forms=(st,f,l)=>(f?(l?['َةُ','َةَ','َةِ','َتَا','َتَيْ','َتَيْ','َاتُ','َاتِ','َاتِ']:['َةٌ','َةً','َةٍ','َتَانِ','َتَيْنِ','َتَيْنِ','َاتٌ','َاتٍ','َاتٍ']):(l?['ُ','َ','ِ','َا','َيْ','َيْ','ُو','ِي','ِي']:['ٌ','ًا','ٍ','َانِ','َيْنِ','َيْنِ','ُونَ','ِينَ','ِينَ'])).map(e=>st+e);
 const CW=['مُسْلِم','مُتَعَلِّم','مُقْتَرِب','مُتَسَائِل','مُجَاهِد','مُعَلِّم','مُخْبِر','مَنْصُور','نَاصِر','ضَارِب','فَاتِح','مُسْتَغْفِر','مُنْكَسِر','مَحْسُوب','مُخْبَر','حَاسِب','مَضْرُوب','مَفْتُوح','مُعَلَّم','مُتَسَائَل','مَسْمُوع','مُسْتَغْفَر','مُجَاهَد','كَرِيم','سَامِع','مُتَعَلَّم','مُقْتَرَب'];
-const chart=(st,f,l)=>({id:`${st}${f}${l||0}`,t:'chart',st,f,l,q:`Fill the ${f?'“she”':'“he”'} chart${l?', light endings':''}.`,hint:l?'Take the full chart and drop the last “n” sound.':f?'One: tun, tan, tin. Two: taani, tayni. Many: aatun, aatin.':'One: un, an, in. Two: aani, ayni. Many: oona, eena.',why:'For two and for many, the detail row and the “of” row look the same. Only the sentence tells them apart.',g:'nj'});
+const chart=(st,f,l)=>({id:`${st}${f}${l||0}`,t:'chart',st,f,l,q:l?`${f?'Muslimah':'Muslim'} chart, light`:'Practice the following words using both the Muslim and Muslimah chart',sub:f?'Muslimah Chart (Feminine)':'Muslim Chart (Masculine)',hint:l?'Take the heavy chart and drop the last “n” sound.':f?'Singular: tun, tan, tin. Dual: taani, tayni. Plural: aatun, aatin.':'Singular: un, an, in. Dual: aani, ayni. Plural: oona, eena.',why:'In the dual and the plural, نَصْب and جَرّ look the same. Only the sentence tells them apart.',g:'nj'});
 // one word, several clues
-const S4=['Doing it','A detail','After “of”','A detail, or after “of”'];
-const wst=(a,why)=>({tag:'Its job',q:'What job does this ending show?',o:S4,a,hint:'“u” sounds do it, “a” sounds are a detail, “i” sounds come after “of”. Some endings cover two jobs.',why,t:{0:'raf',2:'jarr',3:'nj'}[a]});
-const wn=(a,why)=>({tag:'How many',q:'How many?',o:N,a,hint:'Check the ending, then the meaning.',why,t:['one','two'][a]});
-const KO=['“oona” or “eena” was added','“aat” was added, for women','“aat” was added, for things','The inside changed, for people or angels','The inside changed, for things','It is a group word'],KT=['mp','hfp','nfp','hbp','nbp','ij'];
-const wk=(a,why)=>({tag:'Which many',q:'What kind of “many” is it?',o:KO,a,hint:'Is there a “many” ending? If not, did the inside change, or does one word mean a whole group?',why,t:KT[a]});
-const wg=(a,why)=>({tag:'He or she',q:'Does Arabic call it “he” or “she”?',o:['He','She','Either way'],a,hint:'Many things are “she”. Many people whose word changed inside can go either way.',why,t:a===0?'mas':a===1?'fem':null});
+const NJO='نَصْب أَوْ جَرّ|Nasb or Jarr',S4=[J[0],J[1],J[2],NJO];
+const wst=(a,why)=>({tag:'Status',q:'Status',o:S4,a,hint:'رَفْع is the doer: un, aani, oona, aatun. نَصْب is a detail and جَرّ comes after “of”. Endings like ayni, eena and aatin are used for both.',why,t:{0:'raf',2:'jarr',3:'nj'}[a]});
+const wn=(a,why)=>({tag:'Number',q:'Number',o:N,a,hint:'Singular is one, dual is two, plural is three or more. Check the ending, then the meaning.',why,t:['one','two'][a]});
+const KO=['Masculine Plural','Human Feminine Plural','Non-Human Feminine Plural','Human Broken Plural','Non-Human Broken Plural','اِسْم جَمْع|Ism Jam’a'],KT=['mp','hfp','nfp','hbp','nbp','ij'];
+const wk=(a,why)=>({tag:'Category of plural',q:'Category of plural',o:KO,a,hint:'Masculine plural ends in oona or eena. Feminine plural ends in aat. A broken plural changes on the inside, like “mice”. اِسْم جَمْع is one word for a whole group.',why,t:KT[a]});
+const wg=(a,why)=>({tag:'Gender',q:'Gender',o:[G[0],G[1],'Either way'],a,hint:'masculine is “he”, feminine is “she”. Non-human plurals are always “she”. Human broken plurals can go either way.',why,t:a===0?'mas':a===1?'fem':null});
 const W=(id,ar,en,...steps)=>({id,t:'case',word:1,ar,en,full:en,steps});
-const NJ='This ending is used for both jobs. Only a sentence could tell you which.',HE='Nothing marks it as “she”, so it stays “he”.',TH='A group of things is treated as one “she”.',EI='You can treat this group as “she”, or as “they”.';
+const NJ='Only a sentence could tell you which.',HE='Nothing makes it feminine, so it is masculine.',TH='Non-human plurals are treated as “she”: feminine, singular.',EI='A human broken plural can be treated as “she” (feminine, singular), or as “they”.';
 const n1=[
- W('n1','كَافِرِينَ','male disbelievers',wst(3,'eena covers a detail and “after of”. '+NJ),wn(2,'eena means three or more.'),wk(0,'eena is a plural ending for people.'),wg(0,'This plural is for men, or a mixed group.')),
- W('n2','صَالِحُونَ','righteous men',wst(0,'oona is the doer’s ending.'),wn(2,'oona means three or more.'),wk(0,'oona is a plural ending for people.'),wg(0,'This plural is for men, or a mixed group.')),
- W('n3','مُسْلِمَاتٍ','female Muslims',wst(3,'aatin covers both jobs. '+NJ),wn(2,'aat means three or more.'),wk(1,'aat was added, and they are women.'),wg(1,'They are women, so this is a real “she”.')),
- W('n4','بُيُوتٍ','houses',wst(2,'It ends in “in”, the ending after “of”.'),wn(2,'One house is بَيْتٌ. بُيُوتٌ is houses.'),wk(4,'No ending was added. The inside changed, and houses are things.'),wg(1,TH)),
- W('n5','رَسُولٌ','messenger',wst(0,'It ends in “un”, the doer’s ending.'),wn(0,'One messenger. Nothing was added.'),wg(0,HE)),
- W('n6','الْمَلِكَيْنِ','the two kings',wst(3,'ayni covers both jobs. '+NJ),wn(1,'ayni means exactly two.'),wg(0,HE)),
- W('n7','رُسُلٌ','messengers',wst(0,'It ends in “un”, the doer’s ending.'),wn(2,'It looks like one, but رَسُولٌ is one and رُسُلٌ is many.'),wk(3,'No ending was added. The inside changed, and messengers are people.'),wg(2,EI)),
- W('n8','قُلُوبٍ','hearts',wst(2,'It ends in “in”, the ending after “of”.'),wn(2,'One heart is قَلْبٌ. قُلُوبٌ is hearts.'),wk(4,'The inside changed, and hearts are things.'),wg(1,TH)),
- W('n9','آيَاتٌ','signs',wst(0,'aatun is the doer’s ending.'),wn(2,'aat means three or more.'),wk(2,'aat was added, and signs are things.'),wg(1,TH)),
- W('n10','قَانِتَاتٍ','obedient women',wst(3,'aatin covers both jobs. '+NJ),wn(2,'aat means three or more.'),wk(1,'aat was added, and they are women.'),wg(1,'They are women, so this is a real “she”.'))];
+ W('n1','كَافِرِينَ','male disbelievers',wst(3,'نَصْب or جَرّ because of the ending eena. '+NJ),wn(2,'eena is a plural ending.'),wk(0,'eena is the masculine plural ending.'),wg(0,'The masculine plural is for men, or a mixed group.')),
+ W('n2','صَالِحُونَ','righteous men',wst(0,'oona is the رَفْع ending.'),wn(2,'oona is a plural ending.'),wk(0,'oona is the masculine plural ending.'),wg(0,'The masculine plural is for men, or a mixed group.')),
+ W('n3','مُسْلِمَاتٍ','female Muslims',wst(3,'نَصْب or جَرّ because of the ending aatin. '+NJ),wn(2,'aat is a plural ending.'),wk(1,'aat was added, and they are women.'),wg(1,'They are women, so this is real feminine.')),
+ W('n4','بُيُوتٍ','Houses',wst(2,'جَرّ – can tell by the ending sound “in”.'),wn(2,'One house is بَيْتٌ. بُيُوتٌ is houses.'),wk(4,'It is a broken plural: no ending was added, the inside changed, and houses are things.'),wg(1,TH)),
+ W('n5','رَسُولٌ','messenger',wst(0,'رَفْع – can tell by the ending sound “un”.'),wn(0,'One messenger. Nothing was added.'),wg(0,HE)),
+ W('n6','الْمَلِكَيْنِ','the two kings',wst(3,'نَصْب or جَرّ because of the ending ayni. '+NJ),wn(1,'ayni is the dual ending: exactly two.'),wg(0,HE)),
+ W('n7','رُسُلٌ','messengers',wst(0,'رَفْع – can tell by the ending sound “un”.'),wn(2,'It looks like one, but رَسُولٌ is one and رُسُلٌ is many.'),wk(3,'It is a broken plural: no ending was added, the inside changed, and messengers are people.'),wg(2,EI)),
+ W('n8','قُلُوبٍ','hearts',wst(2,'جَرّ – can tell by the ending sound “in”.'),wn(2,'One heart is قَلْبٌ. قُلُوبٌ is hearts.'),wk(4,'It is a broken plural: the inside changed, and hearts are things.'),wg(1,TH)),
+ W('n9','آيَاتٌ','signs',wst(0,'aatun is the رَفْع ending.'),wn(2,'aat is a plural ending.'),wk(2,'aat was added, and signs are things.'),wg(1,TH)),
+ W('n10','قَانِتَاتٍ','obedient women',wst(3,'نَصْب or جَرّ because of the ending aatin. '+NJ),wn(2,'aat is a plural ending.'),wk(1,'aat was added, and they are women.'),wg(1,'They are women, so this is real feminine.'))];
+const I1='For the following words, please provide the status, number and Gender. If it’s plural, provide which category of plural:',I2='For the following words, please provide the status and number. If it’s plural, provide which category of plural:',I3='Provide the status (Raf’a, Nasb or Jarr) and flexibility of the following words:';
 const n2=[
- W('m1','عُمْيٌ','blind people',wst(0,'It ends in “un”, the doer’s ending.'),wn(2,'One blind man is أَعْمَى. عُمْيٌ is many.'),wk(3,'The inside changed, and they are people.'),wg(2,EI)),
- W('m2','الْقَوْمِ','the nation',wst(2,'It ends in “i”, the ending after “of”.'),wn(2,'It looks like one word, but Arabic treats a nation as “they”.'),wk(5,'One word that means a whole group.'),wg(0,'Here it is “they”, a group of people, so not “she”.')),
- W('m3','أَسْمَاءٌ','names',wst(0,'It ends in “un”, the doer’s ending.'),wn(2,'One name is اِسْمٌ. أَسْمَاءٌ is names.'),wk(4,'The inside changed, and names are things.'),wg(1,TH)),
- W('m4','عَذَابٌ','punishment',wst(0,'It ends in “un”, the doer’s ending.'),wn(0,'It is one thing.'),wg(0,HE)),
- W('m5','مَصَابِيحُ','lamps',wst(0,'It ends in “u”, the doer’s ending.'),wn(2,'One lamp is مِصْبَاحٌ. مَصَابِيحُ is lamps.'),wk(4,'The inside changed, and lamps are things.'),wg(1,TH)),
- W('m6','صَادِقَيْنِ','two truthful ones',wst(3,'ayni covers both jobs. '+NJ),wn(1,'ayni means exactly two.'),wg(0,HE)),
- W('m7','مَلَائِكَةِ','angels',wst(2,'It ends in “i”, the ending after “of”.'),wn(2,'One angel is مَلَكٌ. مَلَائِكَةٌ is angels.'),wk(3,'The inside changed. Angels are counted with people here.'),wg(2,EI)),
- W('m8','كَلِمَاتٍ','words',wst(3,'aatin covers both jobs. '+NJ),wn(2,'aat means three or more.'),wk(2,'aat was added, and words are things.'),wg(1,TH)),
- W('m9','قَرْنٍ','a generation',wst(2,'It ends in “in”, the ending after “of”.'),wn(2,'It looks like one, but Arabic treats a generation as “they”.'),wk(5,'One word that means a whole group.'),wg(0,'Here it is “they”, a group of people, so not “she”.')),
- W('m10','مُسْلِمِينَ','Muslims',wst(3,'eena covers both jobs. '+NJ),wn(2,'eena means three or more.'),wk(0,'eena is a plural ending for people.'),wg(0,'This plural is for men, or a mixed group.'))];
+ W('m1','عُمْيٌ','blind people',wst(0,'رَفْع – can tell by the ending sound “un”.'),wn(2,'One blind man is أَعْمَى. عُمْيٌ is many.'),wk(3,'It is a broken plural: the inside changed, and they are people.'),wg(2,EI)),
+ W('m2','الْقَوْمِ','the nation',wst(2,'جَرّ – can tell by the ending “i”.'),wn(2,'It looks like one word, but Arabic treats a nation as “they”.'),wk(5,'It is اِسْم جَمْع: one word that means a whole group.'),wg(0,'It is treated as “they”, a group of people, so masculine.')),
+ W('m3','أَسْمَاءٌ','names',wst(0,'رَفْع – can tell by the ending sound “un”.'),wn(2,'One name is اِسْمٌ. أَسْمَاءٌ is names.'),wk(4,'It is a broken plural: the inside changed, and names are things.'),wg(1,TH)),
+ W('m4','عَذَابٌ','punishment',wst(0,'رَفْع – can tell by the ending sound “un”.'),wn(0,'It is one thing.'),wg(0,HE)),
+ W('m5','مَصَابِيحُ','lamps',wst(0,'رَفْع – can tell by the ending “u”.'),wn(2,'One lamp is مِصْبَاحٌ. مَصَابِيحُ is lamps.'),wk(4,'It is a broken plural: the inside changed, and lamps are things.'),wg(1,TH)),
+ W('m6','صَادِقَيْنِ','two truthful ones',wst(3,'نَصْب or جَرّ because of the ending ayni. '+NJ),wn(1,'ayni is the dual ending: exactly two.'),wg(0,HE)),
+ W('m7','مَلَائِكَةِ','angels',wst(2,'جَرّ – can tell by the ending “i”.'),wn(2,'One angel is مَلَكٌ. مَلَائِكَةٌ is angels.'),wk(3,'It is a broken plural: the inside changed. Angels are counted with people here.'),wg(2,EI)),
+ W('m8','كَلِمَاتٍ','words',wst(3,'نَصْب or جَرّ because of the ending aatin. '+NJ),wn(2,'aat is a plural ending.'),wk(2,'aat was added, and words are things.'),wg(1,TH)),
+ W('m9','قَرْنٍ','Generations',wst(2,'جَرّ – can tell by the ending sound “in”.'),wn(2,'It looks like one, but Arabic treats a generation as “they”.'),wk(5,'It is اِسْم جَمْع: one word that means a whole group.'),wg(0,'It is treated as “they”, a group of people, so masculine.')),
+ W('m10','مُسْلِمِينَ','Muslims',wst(3,'نَصْب or جَرّ because of the ending eena. '+NJ),wn(2,'eena is a plural ending.'),wk(0,'eena is the masculine plural ending.'),wg(0,'The masculine plural is for men, or a mixed group.'))];
+for(const x of n1.concat(n2)){x.ins=n1.includes(x)?I1:I2;const k=x.steps.findIndex(z=>z.tag==='Category of plural');if(k>=0)x.steps.push(...x.steps.splice(k,1))}
 // flexibility
-const FO=['Changes fully','Changes a little','Never changes'],FT=['ff','pf','nf'];
-const fs=(a,why)=>({tag:'Its job',q:'What job could this ending show?',o:['Doing it','A detail, or after “of”','Any of the three','None. This form cannot exist'],a,hint:'If a word never changes, you cannot tell its job. If it only changes a little, it never takes an “i”.',why,t:['raf','nj',null,null][a]});
-const fx=(a,why)=>({tag:'Flexibility',q:'How much can this word change its ending?',o:FO,a,hint:'Most words change fully. Place names and names from other languages change a little. Words ending in a long “aa” never change.',why,t:FT[a]});
+const FO=['Fully flexible','Partly flexible','Non flexible'],FT=['ff','pf','nf'];
+const fs=(a,why)=>({tag:'Status',q:'Status (Raf’a, Nasb or Jarr)',o:[J[0],NJO,'رَفْع أَوْ نَصْب أَوْ جَرّ|Raf’a, Nasb or Jarr','Trick question! This doesn’t exist'],a,hint:'A non-flexible word looks the same in رَفْع, نَصْب and جَرّ. A partly flexible word never takes a kasrah (i).',why,t:['raf','nj',null,null][a]});
+const fx=(a,why)=>({tag:'Flexibility',q:'Flexibility',o:FO,a,hint:'Fully flexible: takes every ending. Partly flexible: place names and non-Arab names, only “u” or “a”. Non-flexible: ends in ى or ا and never changes.',why,t:FT[a]});
 const flexL=[
- W('f1','كِتَابٌ','a book',fs(0,'“un” is the doer’s ending.'),fx(0,'It has a full “un” ending, so it can change fully.')),
- W('f2','عِيسَى','Isa, a name',fs(2,'It looks the same in every job.'),fx(2,'It ends in a long “aa”, so nothing can change.')),
- W('f3','إِسْمَاعِيلَ','Ismail, a name',fs(1,'Its “a” ending covers a detail and “after of”.'),fx(1,'It is a name from outside Arabic, so it never takes “n” or “i”.')),
- W('f4','مُؤْمِنِينَ','believers',fs(1,'eena covers a detail and “after of”.'),fx(0,'It has a full “eena” ending, like the Muslim chart.')),
- W('f5','آدَمُ','Adam, a name',fs(0,'It ends in “u”, the doer’s ending.'),fx(1,'It is a name from outside Arabic. It has “u” but never “un”.')),
- W('f6','صَادِقَانِ','two truthful ones',fs(0,'aani is the doer’s ending for two.'),fx(0,'It has a full “aani” ending, like the Muslim chart.')),
- W('f7','رَبٌّ','a lord',fs(0,'“un” is the doer’s ending.'),fx(0,'It has a full “un” ending, so it can change fully.')),
- W('f8','زَكَرِيَّا','Zakariyya, a name',fs(2,'It looks the same in every job.'),fx(2,'It ends in a long “aa”, so nothing can change.')),
- W('f9','إِبْرَاهِيمِ','Ibrahim, a name. Careful!',fs(3,'Trick question. This name only changes a little, so on its own it never takes “i”.'),fx(1,'It is a name from outside Arabic, so it takes “u” or “a” only.')),
- W('f10','هَارُونَ','Harun, a name',fs(1,'Its “a” ending covers a detail and “after of”.'),fx(1,'It is a name from outside Arabic. The ن is part of the name, not an ending.'))];
-const PL='A place name, so it never takes “n” or “i”.',FN='A name from outside Arabic, so it never takes “n” or “i”.',AN='An Arab name, so it changes fully.',LA='It ends in a long “aa”, so nothing can change.',T3='Only three letters, with a still middle letter. That makes it change fully.';
-const fd=(id,items)=>({id,t:'doors',q:'How much can this word change?',o:FO,show:1,hint:'Place and foreign names change a little. Short three-letter names change fully. A long “aa” at the end never changes.',items});
+ W('f1','كِتَابٌ','a book',fs(0,'رَفْع – can tell by ending tanween.'),fx(0,'Fully flexible – heavy (can tell by ending tanween).')),
+ W('f2','عِيسَى','Isa, a name',fs(2,'Raf’a, Nasb or Jarr: a word ending in ى looks the same in all three.'),fx(2,'Non flexible: it ends in ى.')),
+ W('f3','إِسْمَاعِيلَ','Ismail, a name',fs(1,'Nasb or Jarr: a partly flexible word has a fathah for both.'),fx(1,'Partly flexible (non-Arab name).')),
+ W('f4','مُؤْمِنِينَ','believers',fs(1,'Nasb or Jarr because of ending combination ِينَ.'),fx(0,'Because of ending combination it is heavy, therefore, fully flexible.')),
+ W('f5','آدَمُ','Adam, a name',fs(0,'رَفْع: it ends in a dammah.'),fx(1,'Partly flexible (non-Arab name).')),
+ W('f6','صَادِقَانِ','two truthful ones',fs(0,'رَفْع because of ending combination َانِ.'),fx(0,'Because of ending combination it is heavy, therefore, fully flexible. Partly flexible cannot take a kasrah at the end.')),
+ W('f7','رَبٌّ','a lord',fs(0,'رَفْع – can tell by ending tanween.'),fx(0,'Fully flexible – heavy (can tell by ending tanween).')),
+ W('f8','زَكَرِيَّا','Zakariyya, a name',fs(2,'Raf’a, Nasb or Jarr: a word ending in ا looks the same in all three.'),fx(2,'Non flexible: it ends in ا.')),
+ W('f9','إِبْرَاهِيمِ','Ibrahim, a name. Careful!',fs(3,'This doesn’t exist because Ibrahim is a partly flexible (non-Arab) name, and thus can never take a kasrah.'),fx(1,'Partly flexible (non-Arab name).')),
+ W('f10','هَارُونَ','Harun, a name',fs(1,'Nasb or Jarr: a partly flexible word has a fathah for both.'),fx(1,'Partly flexible (non-Arab name).'))];
+for(const x of flexL)x.ins=I3;
+const PL='A place name, so it is partly flexible: no tanween and no kasrah.',FN='A non-Arab name, so it is partly flexible: no tanween and no kasrah.',AN='An Arab name, so it is fully flexible.',LA='It ends in a long “aa”, so it is non-flexible.',T3='Only three letters, with a still middle letter. That makes it fully flexible.';
+const fd=(id,items)=>({id,t:'doors',q:'What is the flexibility of this word?',o:FO,show:1,hint:'Partly flexible: place names and non-Arab names. Fully flexible: most words, Arab names, and three-letter names like نُوح. Non-flexible: ends in ى or ا.',items});
 const flexN=[
  fd('fd1',[['بَاكِسْتَان',1,'Pakistan, a place',PL],['صَالِح',0,'Salih, an Arab name',AN],['مُوسَى',2,'Musa, a name',LA],['إِبْرَاهِيم',1,'Ibrahim, a name',FN],['مَكَّة',1,'Makkah, a place',PL]]),
- fd('fd2',[['نُوح',0,'Nuh, a name',T3],['جَهَنَّم',1,'Hellfire, a place',PL],['مَدِينَة',0,'a city, any city','An ordinary word, not a place name, so it changes fully.'],['يَثْرِب',1,'Yathrib, a place',PL],['لُوط',0,'Lut, a name',T3]]),
+ fd('fd2',[['نُوح',0,'Nuh, a name',T3],['جَهَنَّم',1,'Hellfire, a place',PL],['مَدِينَة',0,'a city, any city','An ordinary word, not a place name, so it is fully flexible.'],['يَثْرِب',1,'Yathrib, a place',PL],['لُوط',0,'Lut, a name',T3]]),
  fd('fd3',[['دُنْيَا',2,'world',LA],['مُحَمَّد',0,'Muhammad, an Arab name',AN],['يَحْيَى',2,'Yahya, a name',LA],['هُود',0,'Hud, an Arab name',AN],['هَذَا',2,'this',LA],['شُعَيْب',0,'Shu‘ayb, an Arab name',AN]])];
 // light and heavy, on Quran text cut from the Tanzil file by position
 const AL='It starts with “al” (the), so it is neither.',HV='It ends in an “n” sound, so it is heavy.',HC='It keeps its “oona” ending, with the “n”, so it is heavy.',LT='It has no “n” sound at the end, so it is light.',LP='Another word is attached to it, so its “n” sound is gone. It is light.';
-const qd=(k,items)=>({id:'q'+k+items[0][0],t:'doors',v:k,q:'Is the gold word light or heavy?',o:['Light','Heavy','Neither'],hint:'Heavy ends in an “n” sound. Light has lost it. A word starting with “al” is neither.',items:items.map(([i,a,w])=>[i,a,'',w])});
+const qd=(k,items)=>({id:'q'+k+items[0][0],t:'doors',v:k,q:'Are the red words light (L) or heavy (H)?',o:['Light (L)','Heavy (H)','Neither'],hint:'Heavy ends in an “n” sound. Light has lost it. A word starting with “al” is neither.',items:items.map(([i,a,w])=>[i,a,'',w])});
 const lh1=[qd('83:19',[[3,1,HC]]),qd('83:20',[[0,1,HV],[1,1,HV]]),qd('83:21',[[1,2,AL]]),qd('83:22',[[1,2,AL],[3,1,HV]]),qd('83:23',[[1,2,AL]])];
 const lh2=[qd('83:24',[[2,0,LP],[3,0,LT],[4,2,AL]]),qd('83:25',[[2,1,HV],[3,1,HV]]),qd('83:26',[[0,0,LP],[1,1,HV],[6,2,AL]]),qd('83:27',[[0,0,LP],[2,1,HV]]),qd('83:28',[[0,1,HV],[4,2,AL]]),qd('83:29',[[1,2,'It starts with “al”, so by the class rule it is neither. Its last “n” is part of the word.']])];
 const lh3=[qd('2:256',[[1,0,LT],[3,2,AL],[7,2,AL],[9,2,AL],[13,2,'After the attached “bi”, the word starts with “al”, so it is neither.']]),qd('2:256',[[18,2,'After the attached “bi”, the word starts with “al”, so it is neither.'],[19,2,AL],[21,0,'Its first letter is not “al”. It has no “n” sound at the end, so it is light.'],[25,1,HV],[26,1,HV]])];
 // gender
-const mt=(id,q,p)=>({id,t:'match',q,hint:'Start with the one you are sure of.',p,why:'All of these are “she” in the class notes, even without ة at the end.',g:'bass'});
+const mt=(id,q,p)=>({id,t:'match',q,hint:'Start with the one you are sure of.',p,why:'All of these are feminine in the class notes, even without ة at the end.',g:'bass'});
 const story=[
- mt('g1','Story words. Match the meaning.',[['حَرْب','war'],['سَمَاء','sky'],['شَمْس','sun'],['نَفْس','person']]),
- mt('g2','More story words.',[['نَار','fire'],['دَلْو','bucket'],['سَبِيل','path'],['أَرْض','land']]),
- mt('g3','Keep going.',[['رِيح','wind'],['بِئْر','well'],['دَار','house'],['كَأْس','cup']]),
- mt('g4','Last three.',[['خَمْر','wine'],['جَهَنَّم','hellfire'],['عَصَا','staff']])];
+ mt('g1','Random feminine words as depicted in the story',[['حَرْب','war'],['سَمَاء','sky'],['شَمْس','sun'],['نَفْس','person']]),
+ mt('g2','Random feminine words as depicted in the story',[['نَار','fire'],['دَلْو','bucket'],['سَبِيل','path'],['أَرْض','land']]),
+ mt('g3','Random feminine words as depicted in the story',[['رِيح','wind'],['بِئْر','well'],['دَار','house'],['كَأْس','cup']]),
+ mt('g4','Random feminine words as depicted in the story',[['خَمْر','wine'],['جَهَنَّم','hellfire'],['عَصَا','staff']])];
 const body=[
- mt('g5','Body parts in pairs. Match the meaning.',[['شَفَة','lip'],['قَدَم','foot'],['سَاق','shin'],['كَعْب','ankle']]),
- mt('g6','More body parts.',[['أُذُن','ear'],['رِجْل','leg'],['خَدّ','cheek'],['عَقِب','heel']]),
- mt('g7','Last four.',[['يَد','hand'],['عَيْن','eye'],['مِرْفَق','elbow'],['مَنْكِب','shoulder']])];
-const RF='She is female in real life.',EN='Look at the end of the word: ة, اء or a long “aa”.',PR='A body part that comes in a pair.',BA='No clue at all. The Arabs simply call it “she”.';
-const gd=(id,items)=>({id,t:'doors',q:'Why is this word “she”?',o:['Really female','Its ending','Comes in a pair','Just because'],show:1,hint:'Check in order: is it female in real life? Does it end in ة, اء or ى? Is it one of two on the body? If not, it is “just because”.',items});
+ mt('g5','Body parts in pairs',[['شَفَة','lip'],['قَدَم','foot'],['سَاق','shin'],['كَعْب','ankle']]),
+ mt('g6','Body parts in pairs',[['أُذُن','ear'],['رِجْل','leg'],['خَدّ','cheek'],['عَقِب','heel']]),
+ mt('g7','Body parts in pairs',[['يَد','hand'],['عَيْن','eye'],['مِرْفَق','elbow'],['مَنْكِب','shoulder']])];
+const RF='Real feminine: she is female in real life.',EN='Fake feminine: look at its ending, ة, اء or ى (sometimes written ا).',PR='Fake feminine: a body part that comes in a pair.',BA='Fake feminine: there is no clue, it is feminine because the Arabs said so.';
+const gd=(id,items)=>({id,t:'doors',q:'Which kind of feminine is this word?',o:['Real Feminine','Ends in ة, اء or ى','Body parts in pairs','Random others (BASS)'],show:1,hint:'Check in order: is it female in real life? Does it end in ة, اء or ى? Is it one of two on the body? If not, it is because the Arabs said so (BASS).',items});
 const why=[
  gd('g8',[['أُخْت',0,'sister',RF],['رَحْمَة',1,'mercy',EN],['عَيْن',2,'eye',PR],['نَار',3,'fire',BA],['حَمْرَاء',1,'red',EN]]),
  gd('g9',[['أُمّ',0,'mother',RF],['أَرْض',3,'land',BA],['يَد',2,'hand',PR],['صَلَاة',1,'prayer',EN],['الْكُبْرَى',1,'the greatest',EN]]),
  gd('g10',[['بَقَرَة',0,'cow',RF+' It also ends in ة.'],['سَوْدَاء',1,'black',EN],['بِئْر',3,'well',BA],['أُذُن',2,'ear',PR],['الْعُلْيَا',1,'the highest',EN]])];
 const les=(id,n,d,c,items,o)=>({id,n,d,c,items,...o});
 const TP=[
-{n:'Types of words',d:'Name, action or helper, and each word’s job',src:'3 Categories of Words, exercise 1',r:['Every word is one of three types: it names or describes something, it is an action, or it is a small helper word.','A naming word also has a job. It does the action, gives a detail about it, or comes after “of”.','Tip: find the action first, then ask who is doing it.'],
+{n:'3 Categories of Words',d:'اِسْم, فِعْل and حَرْف, and the status of each اِسْم',src:'3 Categories of Words, exercise 1',r:['Every word is one of three types. اِسْم (Ism) names or describes something. فِعْل (Fi’l) is an action. حَرْف (Harf) needs another word after it.','Every اِسْم has a status. رَفْع (Raf’a) is the doer. نَصْب (Nasb) is a detail. جَرّ (Jarr) comes after “of”.','Tip: find the فِعْل first, then ask who is doing it.'],
  L:[les('ty1','Sentences 1 to 3','Kids, a lamp and a mother','3 sentences',tagL.slice(0,3)),les('ty2','Sentences 4 to 6','Lemonade and money','3 sentences',tagL.slice(3,6)),les('ty3','Sentences 7 to 10','Clocks, traffic and a vase','4 sentences',tagL.slice(6))]},
-{n:'Muslim and Muslimah charts',d:'Every ending, with 27 words to practise',src:'Notes for lesson 2, word practice chart',grid:1,ch:[['مُسْلِم',0],['مُسْلِم',1]],r:['One pattern gives nine endings for “he” words and nine for “she” words.','For one, listen to the last sound: un, an, in. For two and many, look at the last two letters.','This is pattern practice. Some of these words use a different “many” in real life.'],
+{n:'Muslim and Muslimah charts',d:'Every ending, with 27 words to practise',src:'Notes for lesson 2, word practice chart',grid:1,ch:[['مُسْلِم',0],['مُسْلِم',1]],r:['The masculine chart has nine endings, and so does the feminine chart: رَفْع, نَصْب and جَرّ, each in singular, dual and plural.','Singular words have an ending sound: un, an, in. Dual and plural words have an ending combination: look at the last two letters.','This is pattern practice. Some of these words use a different plural in real life.'],
  L:CW.map((w,i)=>les('ch'+i,w,'','2 charts',[chart(w,0),chart(w,1)]))},
-{n:'Light and heavy',d:'Listen for the “n” at the end',src:'Heavy vs Light notes, exercise 2',ch:[['مُسْلِم',0,1],['مُسْلِم',1,1]],r:['Words are normally heavy: they end in an “n” sound.','Take that “n” sound away and the word is light. There is always a reason.','Only an ending “n” can go. In نُعْمَان the ن belongs to the name.','A word starting with ال (the) is neither.'],
+{n:'Light and Heavy',d:'Listen for the “n” at the end',src:'Heavy vs Light notes, exercise 2',ch:[['مُسْلِم',0,1],['مُسْلِم',1,1]],r:['Words are normally heavy: they end in an “n” sound.','Take that “n” sound away and the word is light. There is always a reason.','Only an ending “n” can go. In نُعْمَان the ن belongs to the name.','A word starting with ال (the) is neither.'],
  L:[les('li1','The light charts','Fill both charts without the “n”','2 charts',[chart('مُسْلِم',0,1),chart('مُسْلِم',1,1)]),les('li2','Surah 83, ayah 19 to 23','Light, heavy or neither','7 words',lh1),les('li3','Surah 83, ayah 24 to 29','Light, heavy or neither','13 words',lh2),les('li4','Surah 2, ayah 256','Light, heavy or neither','10 words',lh3)]},
-{n:'Flexibility',d:'Which words change their ending?',src:'Notes on Flexibility, exercise 1',r:['Most words change fully. They can take every ending in the chart.','Place names and names from other languages change a little: only “u” or “a”, never “n” or “i”.','Short three-letter names with a still middle letter, like نُوح, change fully.','Words ending in a long “aa” never change.'],
- L:[les('fl1','Sort the examples','Fully, a little or never','16 words',flexN),les('fl2','Exercise 1, words 1 to 5','Its job and its flexibility','5 words',flexL.slice(0,5)),les('fl3','Exercise 1, words 6 to 10','Watch for the trick question','5 words',flexL.slice(5))]},
-{n:'Number',d:'One, two, and six kinds of many',src:'Notes on numbers, exercises 1 and 2',r:['A word is one, two, or many.','Some words add an ending for many. Others change on the inside, like “mouse” and “mice”.','Many things are treated as one “she”.','A few words, like قَوْم (nation), look like one but count as many.'],
- L:[les('nu1','Exercise 1, words 1 to 5','Job, number, kind and gender','5 words',n1.slice(0,5)),les('nu2','Exercise 1, words 6 to 10','Kings, messengers and hearts','5 words',n1.slice(5)),les('nu3','Exercise 2, words 1 to 5','Names, lamps and a nation','5 words',n2.slice(0,5)),les('nu4','Exercise 2, words 6 to 10','Angels, words and generations','5 words',n2.slice(5))]},
-{n:'Gender',d:'Why some words are “she”',src:'Notes on Gender',r:['Arabic has no “it”. Everything is “he” or “she”.','Start with “he”, then look for a clue that says “she”.','Clues: she is really female, the word ends in ة, اء or ى, it is one of a pair on the body, or it is a place name.','A few words are “she” just because the Arabs said so.'],
- L:[les('ge1','Words from the story','15 words to know by heart','15 words',story),les('ge2','Body parts in pairs','12 words to know by heart','12 words',body),les('ge3','Why is it “she”?','Find the clue','15 words',why)]},
+{n:'Flexibility',d:'Fully, partly or non-flexible',src:'Notes on Flexibility, exercise 1',r:['Fully flexible words take every ending in the chart: رَفْع, نَصْب and جَرّ. Most words are like this.','Partly flexible words are place names and non-Arab names. No tanween and no kasrah, so نَصْب and جَرّ look the same.','Exception: three-letter names with a sukoon in the middle, like نُوح, are fully flexible.','Non-flexible words usually end in ى or ا. They look the same in every status.'],
+ L:[les('fl1','Sort the examples','Fully, partly or non-flexible','16 words',flexN),les('fl2','Exercise 1, words 1 to 5','Status and flexibility','5 words',flexL.slice(0,5)),les('fl3','Exercise 1, words 6 to 10','Watch for the trick question','5 words',flexL.slice(5))]},
+{n:'Number',d:'Singular, dual, and six kinds of plural',src:'Notes on numbers, exercises 1 and 2',r:['An اِسْم can be singular, dual or plural.','Regular plurals add an ending. Broken plurals change on the inside, like “mouse” and “mice”.','Non-human plurals are treated as “she”: feminine, singular.','اِسْم جَمْع looks singular but counts as plural, like قَوْم (nation).'],
+ L:[les('nu1','Exercise 1, words 1 to 5','Status, number, gender and plural','5 words',n1.slice(0,5)),les('nu2','Exercise 1, words 6 to 10','Kings, messengers and hearts','5 words',n1.slice(5)),les('nu3','Exercise 2, words 1 to 5','Names, lamps and a nation','5 words',n2.slice(0,5)),les('nu4','Exercise 2, words 6 to 10','Angels, words and generations','5 words',n2.slice(5))]},
+{n:'Gender',d:'Real feminine and fake feminine',src:'Notes on Gender',r:['Arabic has no “it”. Everything is “he” or “she”.','Treat every word as masculine until you find a clue that it is feminine.','Real feminine: she is actually female.','Fake feminine: it ends in ة, اء or ى, it is a broken plural, or the Arabs said so. That last group includes place names and body parts in pairs.'],
+ L:[les('ge1','Words from the story','15 words to know by heart','15 words',story),les('ge2','Body parts in pairs','12 words to know by heart','12 words',body),les('ge3','Real or Fake Feminine','Which kind of feminine?','15 words',why)]},
 {n:'Mixed practice',d:'The three lessons you played first',src:'New sentences',r:['Every clue together, in full sentences.','Use “Too easy?” at the top to jump to harder questions.'],
  L:L.map((l,i)=>les('mix'+i,l.n,l.d,'8 questions',l.items,{mix:1}))}];
 
@@ -320,7 +319,8 @@ const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)
 const AR=/[\u0600-\u06FF]/,isAr=s=>AR.test(s);
 const rich=s=>s.replace(/[\u0600-\u06FF]+(?: [\u0600-\u06FF]+)*/g,m=>`<span lang="ar">${m}</span>`);
 const sent=s=>s.replace(/\[(.+?)\]/,'<mark>$1</mark>').replace('…','<span class="gap"><span hidden>gap</span></span>');
-const la=s=>isAr(s)?' lang="ar"':'';
+const lab=s=>{const[a,b]=s.split('|');return b?`<span class="tm"><b lang="ar">${a}</b> <span>${b}</span></span>`:isAr(s)&&!/^[\u0600-\u06FF]/.test(s)?rich(s):s},txt=s=>(s||'').replace('|',' ');
+const la=s=>/^[\u0600-\u06FF]/.test(s)&&!s.includes('|')?' lang="ar"':'';
 
 const lamp=(x,y,on,k=1,l=26)=>`<g transform="translate(${x} ${y}) scale(${k})">${on?'<circle class="lit" r="36" cy="16" fill="#FFC247" opacity=".22"/>':''}<path d="M0 ${-l}V0" stroke="#7FA9A6" stroke-width="2"/><path d="M-9 4L0-5 9 4z" fill="#C98612"/><path d="M-10 4H10L13 24Q0 34-13 24z" fill="#1D5A60"/>${on?'<path class="lit" d="M-10 4H10L13 24Q0 34-13 24z" fill="#FFC247"/>':''}<path d="M-4 5v23M4 5v23M-12 16h24" stroke="#06292E" stroke-width="1.6" opacity=".55"/><path d="M-6 29h12v4H-6z" fill="#C98612"/></g>`;
 const arch=(x,w,h,f)=>`<path d="M${x} 230V${230-h+w/2}Q${x} ${230-h+w*.12} ${x+w/2} ${230-h}Q${x+w} ${230-h+w*.12} ${x+w} ${230-h+w/2}V230z" fill="${f}"/>`;
@@ -328,16 +328,16 @@ const scene=(on,cls='')=>`<svg class="${cls}" viewBox="0 0 400 230" role="img" a
 const thumb=on=>`<svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" fill="#06292E"/>${lamp(36,24,on,1.1,30)}</svg>`;
 
 const fin=t=>t.L.filter(l=>S.done[l.id]).length,lit=()=>TP.map(t=>fin(t)>0);
-const card=(at,on,n,d,p,now)=>`<li><button ${at} class="${now?'now':''}">${thumb(on)}<span><strong>${n}</strong><span class="s m">${d}</span><br><span class="pill ${on?'d':''}">${p}</span></span></button></li>`;
+const card=(at,on,n,d,p,now)=>`<li><button ${at} class="${now?'now':''}">${thumb(on)}<span><strong>${rich(n)}</strong><span class="s m">${rich(d)}</span><br><span class="pill ${on?'d':''}">${p}</span></span></button></li>`;
 function home(){let k=TP.findIndex(t=>fin(t)<Math.min(t.L.length,t.grid?1:99));const all=k<0;if(all)k=0;const l=Math.max(0,TP[k].L.findIndex(x=>!S.done[x.id]));
 app.innerHTML=`<div class="hero"><div class="hin">${scene(lit())}<div class="htx"><h1 tabindex="-1">Word detective</h1><p>Every Arabic word carries clues. Finish a lesson in each topic to light its lantern.</p><button class="btn g" data-play="${k}.${l}">${all?'Play again':'Start'}: ${TP[k].n}</button></div></div></div>
 <ul class="les">${TP.map((t,i)=>card(`data-topic="${i}"`,fin(t)>0,t.n,t.d,`${fin(t)} of ${t.L.length} ${t.grid?'words':'lessons'}`,i===k)).join('')}</ul>${more()}
 <p class="s m draft">Draft lessons, not yet checked by a teacher. Topics 1 to 6 follow class sheets by Abdus Salam Subhan (Arabic Grammar Studies) and related handouts.</p>`}
 const more=()=>APP?extra():'';
-const ctab=(st,f,l,on=-2,n=9)=>{const F=forms(st,f,l);return `<div class="ct">${N.map(x=>`<div class="hd3">${x}</div>`).join('')}${SO.map((x,r)=>`<div class="rw">${x}</div>${[0,1,2].map(c=>{const i=c*3+r;return `<div class="cl ${i<n?'y':i===on?'on':''}" lang="ar">${i<n?F[i]:''}</div>`}).join('')}`).join('')}</div>`};
+const ctab=(st,f,l,on=-2,n=9)=>{const F=forms(st,f,l);return `<div class="ct">${N.map(x=>`<div class="hd3">${lab(x)}</div>`).join('')}${SO.map((x,r)=>`<div class="rw">${lab(x)}</div>${[0,1,2].map(c=>{const i=c*3+r;return `<div class="cl ${i<n?'y':i===on?'on':''}" lang="ar">${i<n?F[i]:''}</div>`}).join('')}`).join('')}</div>`};
 function topic(){const t=TP[S.t],nx=t.L.findIndex(l=>!S.done[l.id]);
-app.innerHTML=`<button class="txt back" data-up>All topics</button><div class="th"><h1 tabindex="-1">${t.n}</h1><p class="s m">From: ${t.src}</p></div><div class="rule"><h2>The idea</h2><ul>${t.r.map(x=>`<li>${rich(x)}</li>`).join('')}</ul>${t.ch?`<details><summary>See the ${t.ch[0][2]?'light ':''}charts</summary><h2>“He” words</h2>${ctab(...t.ch[0].concat(t.ch[0][2]?[]:[0]))}<h2>“She” words</h2>${ctab(...t.ch[1].concat(t.ch[1][2]?[]:[0]))}</details>`:''}</div>
-${t.grid?`<h2>Pick a word</h2><p class="m">Each word has a “he” chart and a “she” chart.</p><ul class="words">${t.L.map((l,i)=>`<li><button class="opt ${S.done[l.id]?'dn':''}" lang="ar" data-play="${S.t}.${i}">${l.n}<small lang="en">${S.done[l.id]?'Done':i?'Start':'Start here'}</small></button></li>`).join('')}</ul>`
+app.innerHTML=`<button class="txt back" data-up>All topics</button><div class="th"><h1 tabindex="-1">${t.n}</h1><p class="s m">From: ${t.src}</p></div><div class="rule"><h2>The idea</h2><ul>${t.r.map(x=>`<li>${rich(x)}</li>`).join('')}</ul>${t.ch?`<details><summary>See the ${t.ch[0][2]?'light ':''}charts</summary><h2>Muslim Chart (Masculine)</h2>${ctab(...t.ch[0].concat(t.ch[0][2]?[]:[0]))}<h2>Muslimah Chart (Feminine)</h2>${ctab(...t.ch[1].concat(t.ch[1][2]?[]:[0]))}</details>`:''}</div>
+${t.grid?`<h2>Pick a word</h2><p class="m">Each word has a masculine and a feminine chart.</p><ul class="words">${t.L.map((l,i)=>`<li><button class="opt ${S.done[l.id]?'dn':''}" lang="ar" data-play="${S.t}.${i}">${l.n}<small lang="en">${S.done[l.id]?'Done':i?'Start':'Start here'}</small></button></li>`).join('')}</ul>`
 :`<ul class="les">${t.L.map((l,i)=>card(`data-play="${S.t}.${i}"`,!!S.done[l.id],l.n,l.d,S.done[l.id]?`Done, ${S.done[l.id][0]} of ${S.done[l.id][1]} first time`:l.c,i===nx)).join('')}</ul>`}`}
 const nav=(v,t)=>{const was=S.v;S.v=v;if(t!=null)S.t=t;if(APP){const st={v,t:S.t};if(was==='play'||was==='res')history.replaceState(st,'');else history.pushState(st,'')}};
 const back=()=>{if(APP&&history.state&&history.state.v)return history.back();S.v=S.v==='topic'?'home':'topic';draw(1)};
@@ -352,13 +352,13 @@ $('#snd').textContent=S.snd?'Sound on':'Sound off';$('#snd').setAttribute('aria-
 if(focus){scrollTo(0,0);const h=app.querySelector('h1');h&&h.focus({preventScroll:true})}}
 
 function play(){const c=cur(),s=step(),r=R.res;let b='',q=c.t==='case'?s.q:c.t==='tag'?tq():c.q,hint=c.t==='case'?s.hint:c.t==='tag'?th():c.hint;
-const opts=(cls='')=>`<div class="opts ${cls}">${(R.ord&&c.t!=='case'?R.ord:s.o.map((_,i)=>i)).map(i=>`<button class="opt ${r?(i===s.a?'good':i===R.sel?'bad':'gone'):''}"${la(s.o[i])} data-o="${i}" aria-pressed="${R.sel===i}" ${r?'disabled':''}>${s.o[i]}</button>`).join('')}</div>`;
+const opts=(cls='')=>`<div class="opts ${cls}">${(R.ord&&c.t!=='case'?R.ord:s.o.map((_,i)=>i)).map(i=>`<button class="opt ${r?(i===s.a?'good':i===R.sel?'bad':'gone'):''}"${la(s.o[i])} data-o="${i}" aria-pressed="${R.sel===i}" ${r?'disabled':''}>${lab(s.o[i])}</button>`).join('')}</div>`;
 if(c.t==='pick'||c.t==='gap')b=`<div class="show">${c.ar?`<p class="ar" lang="ar">${r&&c.t==='gap'?c.ar.replace('…',`<mark>${c.o[c.a]}</mark>`):sent(c.ar)}</p>`:''}${c.en?`<p class="m">${c.en}</p>`:''}</div>`+opts();
-if(c.t==='case')b=`<div class="show"><p class="ar ${c.word?'word':''}" lang="ar">${sent(c.ar)}</p><p class="m">${R.k===c.steps.length-1&&r?c.full:c.en}</p>${c.note?`<p class="s m">${rich(c.note)}</p>`:''}<div class="file" aria-label="Clues found">${c.steps.map((t,i)=>{const y=i<R.k||(i===R.k&&r);return `<span class="${y?'y':''}">${y?t.o[t.a].replace(/^Coming after.*/,'After a small word').replace(/^The inside.*/,'Changed inside').replace(/^Having.*/,'Done to them').replace(/^The inside changed.*/,'Changed inside').replace(/^None\. .*/,'Cannot exist'):t.tag+'?'}</span>`}).join('')}</div></div>`+opts();
+if(c.t==='case')b=`<div class="show"><p class="ar ${c.word?'word':''}" lang="ar">${sent(c.ar)}</p><p class="m">${R.k===c.steps.length-1&&r?c.full:c.en}</p>${c.note?`<p class="s m">${rich(c.note)}</p>`:''}<div class="file" aria-label="Clues found">${c.steps.map((t,i)=>{const y=i<R.k||(i===R.k&&r);return `<span class="${y?'y':''}">${y?rich(txt(t.o[t.a])).replace(/^Coming after.*/,'After a small word').replace(/^The inside.*/,'Changed inside').replace(/^Having.*/,'Done to them').replace(/^The inside changed.*/,'Changed inside').replace(/^None\. .*/,'Cannot exist'):t.tag+'?'}</span>`}).join('')}</div></div>`+opts();
 if(c.t==='doors'&&c.v){const i=c.items[R.k][0],tk=V[c.v].split(' ');b=`<div class="show"><p class="qr" lang="ar">${tk.map((w,n)=>n===i?`<mark>${w}</mark>`:w).join(' ')}</p><p class="s m">Quran ${c.v}. Quran text: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a></p>${c.items.length>1?`<p class="s m">${R.k+1} of ${c.items.length}</p>`:''}</div>`+opts('doors')}
 else if(c.t==='doors'){const [w,,en]=c.items[R.k];b=`<div class="show"><p class="ar ${w.includes(' ')?'':'word'}" lang="ar">${sent(w)}</p><p class="m">${r||c.show||c.o.length===2?en:'What does the ending tell you?'}</p><p class="s m">${R.k+1} of ${c.items.length}</p></div>`+opts('doors')}
-if(c.t==='tag'){const T2=tlist(),x=T2[R.ti];b=`<div class="show"><div class="sen">${c.w.map((w,i)=>{const a=T2.findIndex(z=>z.i===i&&!z.s)<R.ti,z=T2.findIndex(z=>z.i===i&&z.s),d=z>=0&&z<R.ti;return `<span class="${x&&x.i===i&&!r?'on':a?'k'+w.k:''}">${w.w}<small>${r||d?(w.k?TN[w.k]:'Ism, '+SN[w.s]):a?TN[w.k]:''}</small></span>`}).join('')}</div></div>`+(r?'':`<p class="tip" role="status">${R.bad.length?(x.s?SW:TW)[tans()]:''}</p><div class="opts">${(x.s?SO:TY).map((o,i)=>`<button class="opt ${R.bad.includes(i)?'bad':''}" data-tg="${i}" ${R.bad.includes(i)?'disabled':''}>${o}</button>`).join('')}</div>`)}
-if(c.t==='chart'){const F=forms(c.st,c.f,c.l);b=ctab(c.st,c.f,c.l,r?-2:R.ti,r?9:R.ti)+(r?'':`<p class="tip" role="status">${R.bad.length?'Not that one. '+c.hint:''}</p><div class="opts forms">${R.ord.map(o=>`<button class="opt ${R.bad.includes(o)?'bad':''}" lang="ar" data-cf="${o}" ${R.bad.includes(o)?'disabled':''}>${o}</button>`).join('')}</div>`)}
+if(c.t==='tag'){const T2=tlist(),x=T2[R.ti];b=`<div class="show"><div class="sen">${c.w.map((w,i)=>{const a=T2.findIndex(z=>z.i===i&&!z.s)<R.ti,z=T2.findIndex(z=>z.i===i&&z.s),d=z>=0&&z<R.ti;return `<span class="${x&&x.i===i&&!r?'on':a?'k'+w.k:''}">${w.w}<small>${(z=>z&&`<span lang="ar">${z}</span>`)(r||d?(w.k?TN[w.k]:'اِسْم '+SN[w.s]):a?TN[w.k]:'')}</small></span>`}).join('')}</div></div>`+(r?'':`<p class="tip" role="status">${R.bad.length?rich((x.s?SW:TW)[tans()]):''}</p><div class="opts">${(x.s?SO:TY).map((o,i)=>`<button class="opt ${R.bad.includes(i)?'bad':''}" data-tg="${i}" ${R.bad.includes(i)?'disabled':''}>${lab(o)}</button>`).join('')}</div>`)}
+if(c.t==='chart'){const F=forms(c.st,c.f,c.l);b=`<h2 style="margin-bottom:8px">${c.sub}</h2>`+ctab(c.st,c.f,c.l,r?-2:R.ti,r?9:R.ti)+(r?'':`<p class="tip" role="status">${R.bad.length?'Not that one. '+c.hint:''}</p><div class="opts forms">${R.ord.map(o=>`<button class="opt ${R.bad.includes(o)?'bad':''}" lang="ar" data-cf="${o}" ${R.bad.includes(o)?'disabled':''}>${o}</button>`).join('')}</div>`)}
 if(c.t==='build')b=`<p class="m" style="margin-bottom:8px">${c.en}</p><div class="slot" aria-label="Your sentence">${R.pick.map((i,n)=>`<button class="opt ${r?(r.ok?'good':'bad'):''}" lang="ar" data-un="${n}" ${r?'disabled':''}>${c.tiles[i]}</button>`).join('')}</div><div class="tiles">${R.ord.filter(i=>!R.pick.includes(i)).map(i=>`<button class="opt" lang="ar" data-tile="${i}" ${r?'disabled':''}>${c.tiles[i]}</button>`).join('')}</div>`;
 if(c.t==='match'){const cell=(sd,i)=>{const d=R.got.includes(i),t=c.p[i][sd],w=R.wrong&&R.wrong[sd]===i;return `<button class="opt ${d?'good':w?'bad':''}"${la(t)} data-m="${sd}${i}" aria-pressed="${!!(R.half&&R.half[0]===sd&&R.half[1]===i)}" ${d?'disabled':''}>${t}</button>`};
  b=`<div class="pairs">${R.ord[0].map((x,n)=>cell(0,x)+cell(1,R.ord[1][n])).join('')}</div>`}
@@ -368,21 +368,21 @@ let f;
 if(r){const t=r.g&&T[r.g];f=`<div class="foot ${r.ok?'g':'b'}" role="status"><h2>${r.ok?r.h||'Correct':'Not quite'}</h2>${r.ans?`<p>${rich('Answer: '+r.ans)}</p>`:''}<p>${rich(r.why)}</p>${r.full?`<p class="m">${r.full}</p>`:''}${t?`<p class="s gram">Its grammar name: <strong>${t[0]}</strong>${t[1]?` <span lang="ar">${t[1]}</span>`:''}</p>`:''}<button class="btn w" data-next>Continue</button></div>`}
 else f=auto?'<div class="foot"></div>':`<div class="foot"><button class="btn w" data-check ${ready?'':'disabled'}>Check</button></div>`;
 app.innerHTML=`<div class="ex"><div class="top"><button class="txt" data-stop>Stop</button><div class="track" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="${R.q.length}" aria-valuenow="${R.i}"><i style="width:${Math.max(3,R.i/R.q.length*100)}%"></i></div>${!R.mix||R.easy||R.again||R.i>6?'':'<button class="txt" data-easy>Too easy?</button>'}</div>
-${R.q[R.i].re?'<p class="s"><span class="pill" style="margin:0 0 8px">One you missed. Try it again</span></p>':''}<div class="qh"><h1 tabindex="-1">${q}</h1>${r?'':`<button class="q" data-hint aria-expanded="${R.hint}" aria-label="Help with this question">?</button>`}</div>${R.hint&&!r?`<p class="hint" role="status">${rich(hint)}</p>`:''}${b}${f}</div>`;
+${R.q[R.i].re?'<p class="s"><span class="pill" style="margin:0 0 8px">One you missed. Try it again</span></p>':''}${c.ins?`<p class="s m ins">${c.ins}</p>`:''}<div class="qh"><h1 tabindex="-1">${rich(q)}</h1>${r?'':`<button class="q" data-hint aria-expanded="${R.hint}" aria-label="Help with this question">?</button>`}</div>${R.hint&&!r?`<p class="hint" role="status">${rich(hint)}</p>`:''}${b}${f}</div>`;
 if(r)$('[data-next]').focus({preventScroll:true})}
 
 // each word's type, then the job of each naming word
 const tlist=()=>{const w=cur().w;return w.map((_,i)=>({i,s:0})).concat(w.map((z,i)=>({i,s:1})).filter(z=>w[z.i].k===0))};
 const tans=()=>{const z=tlist()[R.ti],w=cur().w[z.i];return z.s?w.s:w.k};
-const tq=()=>{const z=tlist()[R.ti];return !z?'Sentence solved':z.s?'What is the gold word’s job?':'What kind of word is the gold one?'};
-const th=()=>{const z=tlist()[R.ti];return z&&z.s?'Find the action. Who does it? The rest gives details. For “his” or “Ibrahim’s”, turn it round and say “of”.':'Can you name or describe something with it? Is it something you do? Or does it need another word after it?'};
+const tq=()=>{const z=tlist()[R.ti];return !z?'Sentence solved':z.s?'If it is an Ism, what status is it in (raf’a, nasb or jarr)?':'Find out whether the word is an Ism (اِسْم), Fi’l (فِعْل) or Harf (حَرْف).'};
+const th=()=>{const z=tlist()[R.ti];return z&&z.s?'رَفْع is the doer. نَصْب is a detail: what, where, when or how. جَرّ comes after “of”, so turn “his lunch” into “the lunch of his”.':'اِسْم names or describes a person, place, thing or idea. فِعْل is an action. حَرْف makes no sense until another word follows it.'};
 function answer(ok,o){if(!ok)R.slip=true;R.res={ok,...o};snd(ok?'ok':'no');draw()}
 function check(){const c=cur(),s=step();
 if(c.t==='build'){const v=R.pick.map(i=>c.tiles[i]).join(' '),ok=c.a.includes(v);return answer(ok,{ans:ok?'':c.a[0],why:c.why,g:c.g})}
 const ok=R.sel===s.a;
-if(c.t==='doors'){const it=c.items[R.k];if(!ok)R.miss.push(it);return answer(ok,{ans:ok?'':c.o[s.a],why:it[3]})}
-if(c.t==='case'){const last=R.k===c.steps.length-1;return answer(ok,{h:last&&!R.slip?'Case solved':'',ans:ok?'':s.o[s.a],why:s.why,g:s.t})}
-answer(ok,{ans:ok?'':c.o[c.a],why:c.why,g:c.g,full:c.full})}
+if(c.t==='doors'){const it=c.items[R.k];if(!ok)R.miss.push(it);return answer(ok,{ans:ok?'':txt(c.o[s.a]),why:it[3]})}
+if(c.t==='case'){const last=R.k===c.steps.length-1;return answer(ok,{h:last&&!R.slip?'Case solved':'',ans:ok?'':txt(s.o[s.a]),why:s.why})}
+answer(ok,{ans:ok?'':txt(c.o[c.a]),why:c.why,g:c.g,full:c.full})}
 function next(){const c=cur(),n=c.t==='case'?c.steps.length:c.t==='doors'?c.items.length:1;
 if(R.k<n-1){R.k++;R.sel=null;R.res=null;R.hint=false;return draw(1)}
 if(!(c.id in R.first))R.first[c.id]=!R.slip;
@@ -391,7 +391,7 @@ R.i++;
 if(R.i>=R.q.length){const g=Object.values(R.first).filter(Boolean).length,t=Object.keys(R.first).length,o=S.done[R.id];R.right=g;R.fresh=!fin(TP[R.t]);if(!o||g/t>=o[0]/o[1])S.done[R.id]=[g,t];save();nav('res');snd('win');return draw(1)}
 if(R.q[R.i].re)R.again=true;load()}
 function result(){const tp=TP[R.t],m=[...new Map(R.items.concat(R.mix?HARD:[]).map(x=>[x.id,x])).values()].filter(x=>R.first[x.id]===false),n=R.l+1<tp.L.length?R.l+1:null,t=Object.keys(R.first).length;
-const name=x=>x.t==='tag'?x.w.map(w=>w.w).join(' ')+'.':x.t==='chart'?`The ${x.f?'“she”':'“he”'} chart for ${x.st}`:x.v?'Quran '+x.v:x.word?`${x.ar}, ${x.en}`:x.t==='case'?x.full:x.full||x.en||(x.t==='doors'?x.items.map(z=>z[0]).filter(z=>!z.includes(' ')).join('، ')||'Sorting words by job':x.t==='match'?'Matching: '+x.p.map(z=>z[0]).filter(z=>!z.includes(' ')).join('، '):x.q);
+const name=x=>x.t==='tag'?x.w.map(w=>w.w).join(' ')+'.':x.t==='chart'?`The ${x.f?'feminine':'masculine'} chart for ${x.st}`:x.v?'Quran '+x.v:x.word?`${x.ar}, ${x.en}`:x.t==='case'?x.full:x.full||x.en||(x.t==='doors'?x.items.map(z=>z[0]).filter(z=>!z.includes(' ')).join('، ')||'Sorting words by job':x.t==='match'?'Matching: '+x.p.map(z=>z[0]).filter(z=>!z.includes(' ')).join('، '):x.q);
 app.innerHTML=`<div class="res"><div class="hero ${R.fresh?'new':''}">${scene(lit())}</div><h1 tabindex="-1">${R.fresh?'Lantern lit':'Lesson finished'}</h1><p>You got ${R.right} of ${t} right first time.${m.length?' You then fixed the rest.':''}</p>${m.length?`<div class="rev"><h2>Worth another look</h2><ul>${m.map(x=>`<li>${rich(name(x))}</li>`).join('')}</ul></div>`:''}${n!=null?`<button class="btn g w" data-play="${R.t}.${n}">Next: ${rich(tp.L[n].n)}</button>`:''}<button class="btn w" data-stop>Back to ${tp.n}</button></div>`}
 const MSG='Word detective feedback\n\n1. Any Arabic mistakes?\n\n2. Too easy, right or too hard?\n\n3. What would you change?\n';
 let ask=null;const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
