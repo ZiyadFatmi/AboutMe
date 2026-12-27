@@ -68,7 +68,15 @@ main{max-width:1080px;margin:auto;padding:0 16px}
 .sen .wc.off{background:none;border-color:transparent;opacity:.5}.sen .wc.on{outline:3px solid var(--saff-d);outline-offset:1px}.show.two .wc.on{outline-color:var(--night)}
 .sen .st0,.stat .st0{background:#FBE4E4;border-color:#C00000;color:#8E0000}.sen .st1,.stat .st1{background:#E2E9FC;border-color:#2347B5;color:#17307F}.sen .st2,.stat .st2{background:#E1F0E1;border-color:#2F7D32;color:#1E5621}
 .stat{display:grid;gap:10px}.ex .stat .opt{background-clip:padding-box}.stat .opt .df>span{color:var(--ink)}.stat .opt:hover:not(:disabled){filter:brightness(.97);border-color:currentColor}.ex .opts .opt:disabled{opacity:.55}
-.show.two{border-color:var(--night);background:#FBFCFC}.sen .wc.no{border-style:dashed;border-width:3px}.mk{position:absolute;top:-10px;inset-inline-end:-8px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 .875rem/1 system-ui,sans-serif;color:#fff;background:var(--pine)}.no .mk{background:var(--tom)}.sen{row-gap:14px}.ready:empty{display:none}.ready{margin-bottom:10px}.ex .rev{margin-bottom:14px}.pct{display:inline-flex;align-items:baseline;gap:10px;margin-bottom:14px;padding:6px 16px;border-radius:14px;background:var(--saff-p);border:2px solid var(--saff-d)}.pct strong{font-size:2rem;line-height:1.2;font-weight:600}.pct.top{background:var(--mist);border-color:var(--pine)}.res .pct{margin:0}.tog{display:inline-flex;padding:4px;border-radius:16px;background:var(--mist);border:2px solid var(--line)}.tog button{min-height:44px;padding:4px 18px;border:0;border-radius:12px;background:none;color:var(--pine-d);font-weight:600;font-size:.9375rem}.tog button[aria-pressed=true]{background:var(--pine);color:#fff}.lvb{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}.lvb h2{font-size:1.375rem}.lvb+.les{margin-top:14px}.lv .tog{margin-bottom:8px}.les li{display:flex;flex-direction:column}.les li>button:first-child{height:auto;flex:1}.skr{display:flex;justify-content:center;margin:-8px 0 12px}.back{margin:8px 0 0 -8px}.th{padding:4px 0 0}.th h1{font-size:1.75rem}
+.show.two{border-color:var(--night);background:#FBFCFC}.sen .wc.no{border-style:dashed;border-width:3px}.mk{position:absolute;top:-10px;inset-inline-end:-8px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 .875rem/1 system-ui,sans-serif;color:#fff;background:var(--pine)}.no .mk{background:var(--tom)}.sen{row-gap:14px}.ready:empty{display:none}.ready{margin-bottom:10px}.ex .rev{margin-bottom:14px}.opt{position:relative}.tick{position:absolute;inset-inline-end:14px;top:50%;translate:0 -50%;font:700 1.5rem/1 system-ui,sans-serif;color:#fff}.doors .tick{top:10px;inset-inline-end:50%;translate:50% 0;font-size:1.125rem}
+.ex .opts .opt.hit,.ex .opts .opt.hit:disabled{background:#1E8E3E;border-color:#13632A;color:#fff;opacity:1;padding-inline-end:46px;animation:hit .35s ease-out}.ex .opts .opt.miss,.ex .opts .opt.miss:disabled,.ex .pairs .opt.miss{background:var(--tom);border-color:var(--tom-d);color:#fff;opacity:1;padding-inline-end:46px}
+.ex .opts.doors .opt.hit,.ex .opts.doors .opt.miss,.ex .opts.forms .opt.hit,.ex .opts.forms .opt.miss,.ex .pairs .opt.miss{padding-inline:6px}.opt.hit .df>span,.opt.miss .df>span,.stat .opt.hit .df>span,.stat .opt.miss .df>span{color:#fff}
+.ex .opts.forms .opt.bad{background:var(--tom);border-color:var(--tom-d);color:#fff;opacity:1}
+.shk{animation:shk .38s ease-in-out!important}.pop{animation:pop .4s ease-out}.wc.pop::after,.cl.pop::after{content:"";position:absolute;inset:50% auto auto 50%;width:5px;height:5px;border-radius:50%;animation:burst .55s ease-out forwards;pointer-events:none}.ct .cl{position:relative}.wc.pop{z-index:1}
+@keyframes shk{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}@keyframes pop{40%{transform:scale(1.18)}}@keyframes hit{40%{transform:scale(1.03)}}
+@keyframes burst{0%{opacity:1;box-shadow:0 0 #FFC247,0 0 #1E8E3E,0 0 #FFC247,0 0 #46C7B6,0 0 #FFC247,0 0 #1E8E3E}100%{opacity:0;box-shadow:0 -46px #FFC247,44px -24px #1E8E3E,44px 24px #FFC247,0 46px #46C7B6,-44px 24px #FFC247,-44px -24px #1E8E3E}}
+.fb{min-height:76px;display:grid;align-content:center}.fb h2{display:flex;align-items:center;gap:12px;font-size:1.375rem}.fb p{margin:0;text-align:center}.mk2{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 1.25rem/1 system-ui,sans-serif;color:#fff;background:#1E8E3E}.b .mk2{background:var(--tom)}.fb+.foot{margin-top:0}
+.track.gold{box-shadow:0 0 0 3px var(--saff-p),0 0 12px var(--saff)}.track.gold i{background:var(--saff-d)}.run strong{font-weight:600}.pct{display:inline-flex;align-items:baseline;gap:10px;margin-bottom:14px;padding:6px 16px;border-radius:14px;background:var(--saff-p);border:2px solid var(--saff-d)}.pct strong{font-size:2rem;line-height:1.2;font-weight:600}.pct.top{background:var(--mist);border-color:var(--pine)}.res .pct{margin:0}.tog{display:inline-flex;padding:4px;border-radius:16px;background:var(--mist);border:2px solid var(--line)}.tog button{min-height:44px;padding:4px 18px;border:0;border-radius:12px;background:none;color:var(--pine-d);font-weight:600;font-size:.9375rem}.tog button[aria-pressed=true]{background:var(--pine);color:#fff}.lvb{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}.lvb h2{font-size:1.375rem}.lvb+.les{margin-top:14px}.lv .tog{margin-bottom:8px}.les li{display:flex;flex-direction:column}.les li>button:first-child{height:auto;flex:1}.skr{display:flex;justify-content:center;margin:-8px 0 12px}.back{margin:8px 0 0 -8px}.th{padding:4px 0 0}.th h1{font-size:1.75rem}
 .rule{background:#fff;border:2px solid var(--line);border-radius:22px;padding:14px 18px;margin:16px 0}.rule ul{margin:6px 0 0;padding-inline-start:20px}.rule li{margin:4px 0}.rule summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--pine-d);font-weight:500;text-decoration:underline;text-underline-offset:3px}
 .words{list-style:none;padding:0;margin:16px 0 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
 .words .opt{width:100%;font-size:1.375rem;text-align:center;padding-inline:4px}.words small{display:block;font-size:.8125rem;line-height:1.3;color:var(--slate);direction:ltr}
@@ -435,7 +443,7 @@ const APP=!!document.querySelector('link[rel=manifest]');
 try{const n=localStorage.wordDetective2,x=JSON.parse(n||localStorage.wordDetective1||'{}');S.snd=x.snd!==false;S.lv=x.lv===2?2:1;S.done=n?x.done||{}:Object.fromEntries(Object.entries(x.done||{}).map(([k,v])=>['mix'+k,v]))}catch{}
 const save=()=>{try{localStorage.wordDetective2=JSON.stringify({done:S.done,snd:S.snd,lv:S.lv})}catch{}};
 const tone=(f,at=0,d=.12,v=.05)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+at;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)};
-const snd=k=>{if(!S.snd||(S.v==='play'&&R&&cur()&&cur().v))return;try{AC=AC||new AudioContext;if(AC.state==='suspended')AC.resume();({tap:()=>tone(520,0,.06),ok:()=>{tone(660);tone(880,.1,.2)},no:()=>tone(220,0,.22),win:()=>[523,659,784].forEach((f,i)=>tone(f,i*.1,.3))})[k]()}catch{}};
+const snd=k=>{if(!S.snd||(S.v==='play'&&R&&cur()&&cur().v))return;try{AC=AC||new AudioContext;if(AC.state==='suspended')AC.resume();({tap:()=>tone(520,0,.06),ok:()=>{const m=2**(Math.min(R.co||1,9)/12);tone(587*m,0,.1,.06);tone(784*m,.08,.22,.06)},no:()=>tone(220,0,.22),win:()=>[523,659,784].forEach((f,i)=>tone(f,i*.1,.3))})[k]()}catch{}};
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const AR=/[\u0600-\u06FF]/,isAr=s=>AR.test(s);
 const rich=s=>s.replace(/[\u0600-\u06FF]+(?: [\u0600-\u06FF]+)*/g,m=>`<span lang="ar">${m}</span>`);
@@ -459,7 +467,7 @@ app.innerHTML=`<div class="hero"><div class="hin">${scene(lit())}<div class="htx
 <div class="lvb"><h2>Topics</h2>${tog()}</div><ul class="les">${TP.map((t,i)=>card(`data-topic="${i}"`,fin(t)>0,t.n,t.d,`Level ${v}: ${finL(t,v)} of ${inL(t,v).length} ${t.grid&&v===1?'words':'lessons'}`,i===k)).join('')}</ul>${more()}
 <p class="s m draft">Draft lessons, not yet checked by a teacher. Topics 1 to 6 follow class sheets by Abdus Salam Subhan (Arabic Grammar Studies) and related handouts.</p>`}
 const more=()=>APP?extra():'';
-const ctab=(st,f,l,on=-2,n=9)=>{const F=forms(st,f,l);return `<div class="ct">${N.map(x=>`<div class="hd3">${lab(x)}</div>`).join('')}${SO.map((x,r)=>`<div class="rw">${lab(x)}</div>${[0,1,2].map(c=>{const i=c*3+r;return `<div class="cl ${i<n?'y':i===on?'on':''}" lang="ar">${i<n?F[i]:''}</div>`}).join('')}`).join('')}</div>`};
+const ctab=(st,f,l,on=-2,n=9)=>{const F=forms(st,f,l);return `<div class="ct">${N.map(x=>`<div class="hd3">${lab(x)}</div>`).join('')}${SO.map((x,r)=>`<div class="rw">${lab(x)}</div>${[0,1,2].map(c=>{const i=c*3+r;return `<div class="cl ${i<n?'y'+(R&&S.v==='play'&&R.pc===i?' pop':''):i===on?'on'+(R&&S.v==='play'&&R.msg&&R.msg.an?' shk':''):''}" lang="ar">${i<n?F[i]:''}</div>`}).join('')}`).join('')}</div>`};
 const inL=(t,v)=>t.L.map((l,i)=>i).filter(i=>(t.L[i].lv||1)===v),finL=(t,v)=>inL(t,v).filter(i=>S.done[t.L[i].id]).length;
 const tog=()=>`<div class="tog" role="group" aria-label="Level">${[1,2].map(v=>`<button data-lv="${v}" aria-pressed="${S.lv===v}">Level ${v}</button>`).join('')}</div>`;
 let ST={};
@@ -473,8 +481,8 @@ app.innerHTML=`<button class="txt back" data-up>All topics</button><div class="t
 ${lvl(S.lv)}`}
 const nav=(v,t)=>{const was=S.v;S.v=v;if(t!=null)S.t=t;if(APP){const st={v,t:S.t};if(was==='play'||was==='res')history.replaceState(st,'');else history.pushState(st,'')}};
 const back=()=>{if(APP&&history.state&&history.state.v)return history.back();S.v=S.v==='topic'?'home':'topic';draw(1)};
-function start(k){const[t,i]=k.split('.').map(Number),l=TP[t].L[i];if(S.v==='home')nav('topic',t);if(S.v!=='play')ST={};S.lv=l.lv||1;save();nav('play',t);R={t,l:i,lv:l.lv||1,id:l.id,mix:l.mix,items:l.items,q:l.items.map(x=>({x})),i:0,first:{},pg:0,pn:0,right:0,easy:false,again:false};load()}
-function load(){const c=R.q[R.i].x;R.k=0;R.sel=null;R.res=null;R.slip=false;R.hint=false;R.pick=[];R.got=[];R.half=null;R.word=null;R.wrong=null;R.ti=0;R.ans=[];R.stg=1;R.mk=false;R.att=1;R.show=false;R.no={};R.lock=[];R.bad=[];R.miss=[];
+function start(k){const[t,i]=k.split('.').map(Number),l=TP[t].L[i];if(S.v==='home')nav('topic',t);if(S.v!=='play')ST={};S.lv=l.lv||1;save();nav('play',t);R={t,l:i,lv:l.lv||1,id:l.id,mix:l.mix,items:l.items,q:l.items.map(x=>({x})),i:0,co:0,best:0,first:{},pg:0,pn:0,right:0,easy:false,again:false};load()}
+function load(){const c=R.q[R.i].x;R.k=0;R.sel=null;R.res=null;R.slip=false;R.hint=false;R.pick=[];R.got=[];R.half=null;R.word=null;R.wrong=null;R.ti=0;R.ans=[];R.stg=1;R.mk=false;R.att=1;R.show=false;R.no={};R.lock=[];R.bad=[];R.msg=null;R.fl=null;R.bn=0;R.miss=[];
 R.ord=c.t==='build'?mix(c.tiles.map((_,i)=>i)):c.t==='match'?[mix(c.p.map((_,i)=>i)),mix(c.p.map((_,i)=>i))]:c.t==='chart'?mix([...new Set(forms(c.st,c.f,c.l))]):c.o&&!c.keep&&c.t!=='doors'?mix(c.o.map((_,i)=>i)):null;draw(1)}
 const cur=()=>R.q[R.i].x;
 const step=()=>{const c=cur();return c.t==='case'?c.steps[R.k]:c.t==='doors'?{o:c.o,a:c.items[R.k][1]}:c};
@@ -483,8 +491,9 @@ function draw(focus){if(S.v==='home'){$('#head').hidden=false;home()}else if(S.v
 $('#snd').textContent=S.snd?'Sound on':'Sound off';$('#snd').setAttribute('aria-pressed',S.snd);
 if(focus){scrollTo(0,0);const h=app.querySelector('h1');h&&h.focus({preventScroll:true})}}
 
+const part=()=>{const c=cur();return R.res?1:c.t==='tag'?R.ans.filter(x=>x!=null).length/tlist().length:c.t==='case'?R.k/c.steps.length:c.t==='doors'?R.k/c.items.length:c.t==='chart'?R.ti/9:c.t==='match'?R.got.length/c.p.length:0};
 function play(){const c=cur(),s=step(),r=R.res;let b='',q=c.t==='case'?s.q:c.t==='tag'?tq():c.q,hint=(c.t==='case'?s.hint:c.t==='tag'?th():c.hint)+(c.l2||(c.t==='tag'&&c.ar)?' Meaning: '+(c.full||c.en):'');
-const opts=(cls='')=>`<div class="opts ${cls}">${(R.ord&&c.t!=='case'?R.ord:s.o.map((_,i)=>i)).map(i=>`<button class="opt ${r?(i===s.a?'good':i===R.sel?'bad':'gone'):''}"${la(s.o[i])} data-o="${i}" aria-pressed="${R.sel===i}" ${r?'disabled':''}>${def(s.o[i],cls==='doors')}</button>`).join('')}</div>`;
+const opts=(cls='')=>`<div class="opts ${cls}">${(R.ord&&c.t!=='case'?R.ord:s.o.map((_,i)=>i)).map(i=>`<button class="opt ${R.bad.includes(i)?'miss'+(R.msg&&R.msg.an&&R.bad.at(-1)===i?' shk':''):r?(i===s.a?'good hit':'gone'):''}"${la(s.o[i])} data-o="${i}" ${r||R.bad.includes(i)?'disabled':''}>${def(s.o[i],cls==='doors')}${R.bad.includes(i)||(r&&i===s.a)?`<i class="tick">${r&&i===s.a?'✓':'✗'}</i>`:''}</button>`).join('')}</div>`;
 if(c.t==='pick'||c.t==='gap')b=`<div class="show">${c.ar?`<p class="ar" lang="ar">${r&&c.t==='gap'?c.ar.replace('…',`<mark>${c.o[c.a]}</mark>`):sent(c.ar)}</p>`:''}${c.en?`<p class="m">${c.en}</p>`:''}</div>`+opts();
 if(c.t==='case')b=`<div class="show"><p class="ar ${c.word?'word':''}" lang="ar">${sent(c.ar)}</p><p class="m">${R.k===c.steps.length-1&&r?c.full:c.en}</p>${c.note?`<p class="s m">${rich(c.note)}</p>`:''}<div class="file" aria-label="Clues found">${c.steps.map((t,i)=>{const y=i<R.k||(i===R.k&&r);return `<span class="${y?'y':''}">${y?rich(txt(t.o[t.a])).replace(/^Coming after.*/,'After a small word').replace(/^The inside.*/,'Changed inside').replace(/^Having.*/,'Done to them').replace(/^The inside changed.*/,'Changed inside').replace(/^None\. .*/,'Cannot exist'):t.tag+'?'}</span>`}).join('')}</div></div>`+opts();
 if(c.t==='doors'&&c.v){const i=c.items[R.k][0],tk=V[c.v].split(' ');b=`<div class="show"><p class="qr" lang="ar">${tk.map((w,n)=>n===i?`<mark>${w}</mark>`:w).join(' ')}</p><p class="s m">Quran ${c.v}. Quran text: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a></p>${c.items.length>1?`<p class="s m">${R.k+1} of ${c.items.length}</p>`:''}</div>`+opts('doors')}
@@ -492,17 +501,17 @@ else if(c.t==='doors'){const [w,,en]=c.items[R.k];b=`<div class="show"><p class=
 if(c.t==='tag')b=tagView(c);
 if(c.t==='chart'){const F=forms(c.st,c.f,c.l);b=`<h2 style="margin-bottom:8px">${c.sub}</h2>`+ctab(c.st,c.f,c.l,r?-2:R.ti,r?9:R.ti)+(r?'':`<p class="tip" role="status">${R.bad.length?'Not that one. '+c.hint:''}</p><div class="opts forms">${R.ord.map(o=>`<button class="opt ${R.bad.includes(o)?'bad':''}" lang="ar" data-cf="${o}" ${R.bad.includes(o)?'disabled':''}>${o}</button>`).join('')}</div>`)}
 if(c.t==='build')b=`<p class="m" style="margin-bottom:8px">${c.en}</p><div class="slot" aria-label="Your sentence">${R.pick.map((i,n)=>`<button class="opt ${r?(r.ok?'good':'bad'):''}" lang="ar" data-un="${n}" ${r?'disabled':''}>${c.tiles[i]}</button>`).join('')}</div><div class="tiles">${R.ord.filter(i=>!R.pick.includes(i)).map(i=>`<button class="opt" lang="ar" data-tile="${i}" ${r?'disabled':''}>${c.tiles[i]}</button>`).join('')}</div>`;
-if(c.t==='match'){const cell=(sd,i)=>{const d=R.got.includes(i),t=c.p[i][sd],w=R.wrong&&R.wrong[sd]===i;return `<button class="opt ${d?'good':w?'bad':''}"${la(t)} data-m="${sd}${i}" aria-pressed="${!!(R.half&&R.half[0]===sd&&R.half[1]===i)}" ${d?'disabled':''}>${t}</button>`};
+if(c.t==='match'){const cell=(sd,i)=>{const d=R.got.includes(i),t=c.p[i][sd],w=R.wrong&&R.wrong[sd]===i;return `<button class="opt ${d?'good':w?'miss shk':''}"${la(t)} data-m="${sd}${i}" aria-pressed="${!!(R.half&&R.half[0]===sd&&R.half[1]===i)}" ${d?'disabled':''}>${t}</button>`};
  b=`<div class="pairs">${R.ord[0].map((x,n)=>cell(0,x)+cell(1,R.ord[1][n])).join('')}</div>`}
-if(c.t==='fix')b=`<div class="show"><p class="ar" lang="ar">${c.words.map((w,i)=>`<button class="wd ${R.word===i?'sel':''}" data-wd="${i}" ${r||R.word===c.bad?'disabled':''}>${r&&i===c.bad?c.o[c.a]:w}</button>`).join(' ')}.</p><p class="m">${c.en}</p>${R.word!=null&&R.word!==c.bad?'<p role="status">That word is fine. Try another.</p>':''}</div>`+(R.word===c.bad?opts():'');
+if(c.t==='fix')b=`<div class="show"><p class="ar" lang="ar">${c.words.map((w,i)=>`<button class="wd ${R.word===i?'sel':''}" data-wd="${i}" ${r||R.word===c.bad?'disabled':''}>${r&&i===c.bad?c.o[c.a]:w}</button>`).join(' ')}.</p><p class="m">${c.en}</p>${R.word!=null&&R.word!==c.bad?'<p>That word is fine. Try another.</p>':''}</div>`+(R.word===c.bad?opts():'');
 const ready=c.t==='build'?R.pick.length>1:R.sel!=null,auto=c.t==='tag'||c.t==='chart'||c.t==='doors'||c.t==='match'||(c.t==='fix'&&R.word!==c.bad);
 let f;
 if(r){const t=r.g&&T[r.g];f=`<div class="foot ${r.ok?'g':'b'}" role="status"><h2>${r.ok?r.h||'Correct':'Not quite'}</h2>${r.ans?`<p>${rich('Answer: '+r.ans)}</p>`:''}<p>${rich(r.why)}</p>${r.full?`<p class="m">${r.full}</p>`:''}${t?`<p class="s gram">Its grammar name: <strong>${t[0]}</strong>${t[1]?` <span lang="ar">${t[1]}</span>`:''}</p>`:''}<button class="btn w" data-next>Continue</button></div>`}
-else f=auto?'<div class="foot"></div>':`<div class="foot"><button class="btn w" data-check ${ready?'':'disabled'}>Check</button></div>`;
+else f=c.t==='build'?fb('')+`<div class="foot"><button class="btn w" data-check ${ready?'':'disabled'}>Check</button></div>`:fb(c.t==='match'?'Tap two that belong together':c.t==='fix'&&R.word!==c.bad?'Tap the wrong word':'Tap an answer');
 if(c.t==='tag')f=tagFoot();
-app.innerHTML=`<div class="ex"><div class="top"><button class="txt" data-stop>Stop</button><div class="track" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="${R.q.length}" aria-valuenow="${R.i}"><i style="width:${Math.max(3,R.i/R.q.length*100)}%"></i></div>${!R.mix||R.easy||R.again||R.i>6?'':'<button class="txt" data-easy>Too easy?</button>'}</div>
+app.innerHTML=`<div class="ex"><div class="top"><button class="txt" data-stop>Stop</button><div class="track ${R.co>=5?'gold':''}" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="${R.q.length}" aria-valuenow="${R.i}"><i style="width:${Math.max(3,(R.i+part())/R.q.length*100)}%"></i></div>${!R.mix||R.easy||R.again||R.i>6?'':'<button class="txt" data-easy>Too easy?</button>'}</div>
 <div class="skr">${tog()}</div>${R.q[R.i].re?'<p class="s"><span class="pill" style="margin:0 0 8px">One you missed. Try it again</span></p>':''}${c.ins?`<p class="s m ins">${c.ins}</p>`:''}<div class="qh"><h1 tabindex="-1">${rich(q)}</h1>${r||R.mk?'':`<button class="q" data-hint aria-expanded="${R.hint}" aria-label="Help with this question">?</button>`}</div>${R.hint&&!r&&!R.mk?`<p class="hint" role="status">${rich(hint)}</p>`:''}${b}${f}</div>`;
-{const n=$('[data-next],[data-stage]');if(n)n.focus({preventScroll:true})}}
+{const n=$('[data-next],[data-stage]');if(n)n.focus({preventScroll:true})}if(R.msg)R.msg.an=0;}
 
 // each word's type, then the job of each naming word
 const tlist=()=>{const w=cur().w;return w.map((_,i)=>({i,s:0})).concat(w.map((z,i)=>({i,s:1})).filter(z=>w[z.i].k===0))};
@@ -512,40 +521,52 @@ const th=()=>{return R.stg===2?'رَفْع is the doer. نَصْب is a detail: 
 // stage 1 marks every word's type, stage 2 marks the status of each Ism
 const span=()=>{const n=cur().w.length;return R.stg===1?[0,n]:[n,tlist().length]};
 const right=j=>{const z=tlist()[j],w=cur().w[z.i];return z.s?w.s:w.k};
-const wrongs=()=>{const[a,b]=span(),o=[];for(let j=a;j<b;j++)if(R.ans[j]!==right(j))o.push(j);return o};
+const wrongs=()=>{const[a,b]=span(),o=[];for(let j=a;j<b;j++)if(R.no[j])o.push(j);return o};
 const free=()=>{const[a,b]=span();for(let j=a;j<b;j++)if(R.ans[j]==null)return j;return -1};
 const reason=j=>(R.stg===1?TW:right(j)===2&&cur().ar?['','','Look again. It comes after a حَرْف, or after “of”, so it is جَرّ.']:SW)[right(j)].replace('Look again. ','');
 function tagView(c){const L=tlist(),n=c.w.length,two=R.stg===2,NM=two?SN:TN,bad=R.mk?wrongs():[];
 const chip=(w,i)=>{const j=two?L.findIndex(z=>z.i===i&&z.s):i;let cl='',lab='',mark='';
  if(j<0){cl='off';lab=`<span lang="ar">${TN[w.k]}</span>`}
- else{const v=R.ans[j],ok=right(j);cl=j===R.ti&&!R.mk?'on':'';
-  if(R.mk){const w1=v!==ok;cl=(w1&&!R.show?'':two?'st'+ok:'k'+ok)+(w1?' no':' yes');mark=`<i class="mk" aria-label="${w1?'Wrong':'Correct'}">${w1?'✗':'✓'}</i>`;lab=(w1?`<s lang="ar">${NM[v]}</s> `:'')+(w1&&!R.show?'':`<span class="rt" lang="ar">${NM[ok]}</span>`)}
-  else if(v!=null){cl+=' '+(two?'st'+v:'k'+v);lab=`<span lang="ar">${NM[v]}</span>`}}
- const tap=j>=0&&!R.mk&&!R.lock.includes(j);if(!R.mk&&R.lock.includes(j)){cl+=' yes';mark='<i class="mk" aria-label="Correct">✓</i>'}return `<span class="wc ${cl}"${c.ar?' lang="ar"':''}>${mark}${w.w}<small>${lab}</small></span>`};
+ else{const v=R.ans[j],ok=right(j),bad1=R.no[j];cl=j===R.ti&&!R.mk&&!R.fl?'on'+(R.msg&&R.msg.an?' shk':''):'';
+  if(v!=null){const w1=R.mk&&bad1;cl=(two?'st'+ok:'k'+ok)+(w1?' no':' yes')+(R.fl&&R.fl.j===j?' pop':'');mark=`<i class="mk" aria-label="${w1?'Missed first time':'Correct'}">${w1?'✗':'✓'}</i>`;lab=(w1?`<s lang="ar">${NM[bad1[0]]}</s> `:'')+`<span class="rt" lang="ar">${NM[ok]}</span>`}}
+ return `<span class="wc ${cl}"${c.ar?' lang="ar"':''}>${mark}${w.w}<small>${lab}</small></span>`};
 return `<p class="stp ${two?'two':''}">Step ${R.stg} of 2: ${two?'<span lang="ar">رَفْع</span>, <span lang="ar">نَصْب</span> or <span lang="ar">جَرّ</span>':'<span lang="ar">اِسْم</span>, <span lang="ar">فِعْل</span> or <span lang="ar">حَرْف</span>'}</p><div class="show ${two?'two':''}">${c.ar?`<p class="full" lang="ar">${c.ar}</p>`:''}<div class="sen ${c.ar?'a':''}">${c.w.map(chip).join('')}</div>${R.res&&c.en?`<p class="m" style="margin-top:8px">${c.en}</p>`:''}</div>`
-+(R.mk?`<div class="pct ${bad.length?'':'top'}"><strong>${pc(L_(),bad.length)}%</strong><span>${L_()-bad.length} of ${L_()} correct${R.att===2?', second try':''}</span></div>`+(bad.length?`<div class="rev"><h2>Your mistakes</h2><ul>${bad.map(j=>`<li><strong${c.ar?' lang="ar"':''}>${c.w[L[j].i].w}</strong>: you chose <span lang="ar">${NM[R.ans[j]]}</span>.${R.show?' '+rich(reason(j)):''}</li>`).join('')}</ul></div>`:'')+(R.res?`<div class="rev"><h2>Why</h2><p>${rich(c.why)}</p></div>`:'')
-:`<p class="s m ready" role="status">${R.ti<0?'All answered. Now check your answers.':''}</p><div class="opts ${two?'stat':''}">${(two?SO:TY).map((o,i)=>`<button class="opt ${two?'st'+i:''}" data-tg="${i}" aria-pressed="${R.ti>=0&&R.ans[R.ti]===i}" ${R.ti<0||(R.no[R.ti]||[]).includes(i)?'disabled':''}>${def(o)}</button>`).join('')}</div>`)}
++(R.mk?`<div class="pct ${bad.length?'':'top'}"><strong>${pc(L_(),bad.length)}%</strong><span>${L_()-bad.length} of ${L_()} right first time</span></div>`+(bad.length?`<div class="rev"><h2>The ones to remember</h2><ul>${bad.map(j=>`<li><strong${c.ar?' lang="ar"':''}>${c.w[L[j].i].w}</strong>: not ${R.no[j].map(v=>`<span lang="ar">${NM[v]}</span>`).join(' or ')}. ${rich(reason(j))}</li>`).join('')}</ul></div>`:'')+(R.res?`<div class="rev"><h2>Why</h2><p>${rich(c.why)}</p></div>`:'')
+:`<div class="opts ${two?'stat':''}">${(two?SO:TY).map((o,i)=>{const w=(R.no[R.ti]||[]).includes(i),g=R.fl&&R.fl.v===i;return `<button class="opt ${two?'st'+i:''} ${g?'hit':w&&!R.fl?'miss'+(R.msg&&R.msg.an&&R.no[R.ti].at(-1)===i?' shk':''):''}" data-tg="${i}" ${R.fl||w?'disabled':''}>${def(o)}${g||(w&&!R.fl)?`<i class="tick">${g?'✓':'✗'}</i>`:''}</button>`}).join('')}</div>`)}
 const L_=()=>{const[a,b]=span();return b-a},pc=(t,w)=>Math.round((t-w)/t*100);
-const tagFoot=()=>{const n=R.mk?wrongs().length:0,[a,b]=span();return R.mk&&!R.show?`<div class="foot b" role="status"><h2>${n===1?'1 mistake':n+' mistakes'}. Have another go.</h2><button class="btn w" data-retry>Try again</button><button class="txt w" data-reveal>Show the answers</button></div>`:R.mk?`<div class="foot ${n?'b':'g'}" role="status"><h2>${n?'Here are the answers':R.att===2?'Fixed on your second try':'All correct'}</h2><button class="btn w" ${R.stg===1?'data-stage':'data-next'}>${R.stg===1?'Next: raf’a, nasb or jarr':'Continue'}</button></div>`:`<div class="foot"><button class="btn w" data-tcheck ${R.ti<0?'':'disabled'}>Check my answers</button></div>`};
+const tagFoot=()=>{if(!R.mk)return fb('Tap an answer');const n=wrongs().length;return `<div class="foot g" role="status"><h2>${n?'Step '+R.stg+' done':'Perfect! All right first time'}</h2><button class="btn w" ${R.stg===1?'data-stage':'data-next'}>${R.stg===1?'Next: raf’a, nasb or jarr':'Continue'}</button></div>`};
+const YES=['Correct!','Nice!','Yes!','Spot on!','Got it!'],NO=['Try again','Not quite. Try again','Nearly. Try again'];
+const buzz=p=>{if(S.snd)try{navigator.vibrate&&navigator.vibrate(p)}catch{}};
+const praise=()=>R.co>1?`${YES[R.co%YES.length]} ${R.co} in a row`:YES[0];
+const good=first=>{if(first){R.co++;R.best=Math.max(R.best,R.co)}R.msg={ok:true,t:first?praise():'Correct! You got there'};snd('ok');buzz(18)};
+const miss=()=>{R.co=0;R.nt=((R.nt??-1)+1)%NO.length;R.msg={ok:false,t:NO[R.nt],an:1};snd('no');buzz([35,40,35])};
+const fb=idle=>`<div class="foot ${R.msg?R.msg.ok?'g':'b':''} fb" role="status">${R.msg?`<h2><i class="mk2">${R.msg.ok?'✓':'✗'}</i>${R.msg.t}</h2>`:idle?`<p class="s m">${idle}</p>`:''}</div>`;
+// tap a choice: wrong ones go red and switch off, the right one goes green
+function choose(i){const c=cur(),s=step();if(R.res||R.bad.includes(i))return;
+if(i!==s.a){if(!R.bad.length&&c.t==='doors')R.miss.push(c.items[R.k]);R.bad.push(i);R.slip=true;miss();return draw()}
+const first=!R.bad.length;R.sel=i;if(c.t==='doors'||c.t==='case')pt(first?1:0,1);good(first);
+const last=c.t==='case'&&R.k===c.steps.length-1&&!R.slip;
+R.res={ok:true,h:last?'Case solved! '+(R.co>1?R.co+' in a row':''):R.msg.t,...(c.t==='doors'?{why:c.items[R.k][3]}:c.t==='case'?{why:s.why}:{why:c.why,g:c.g,full:c.full})};draw()}
+// sentence words: a short green flash, then the next word opens by itself
+function tagTap(v){if(R.fl||R.mk)return;const j=R.ti;
+if(v!==right(j)){(R.no[j]=R.no[j]||[]).push(v);R.slip=true;miss();return draw()}
+const first=!R.no[j],me=R;R.ans[j]=v;pt(first?1:0,1);good(first);const f=R.fl={j,v};draw();
+setTimeout(()=>{if(me.fl!==f)return;me.fl=null;me.msg=null;const was=R;R=me;const n=free();me.ti=n;if(n<0){me.mk=true;if(me.stg===2)me.res={ok:true,why:cur().why}}R=was;if(R===me&&S.v==='play'){draw(n<0);if(n>=0&&me.kb){const b=app.querySelector('[data-tg]:not(:disabled)');b&&b.focus()}}},620)}
 function answer(ok,o){if(!ok)R.slip=true;R.res={ok,...o};snd(ok?'ok':'no');draw()}
 function check(){const c=cur(),s=step();
-if(c.t==='build'){const v=R.pick.map(i=>c.tiles[i]).join(' '),ok=c.a.includes(v);return answer(ok,{ans:ok?'':c.a[0],why:c.why,g:c.g})}
-const ok=R.sel===s.a;
-if(c.t==='doors'){const it=c.items[R.k];pt(ok?1:0,1);if(!ok)R.miss.push(it);return answer(ok,{ans:ok?'':txt(c.o[s.a]),why:it[3]})}
-if(c.t==='case'){pt(ok?1:0,1);const last=R.k===c.steps.length-1;return answer(ok,{h:last&&!R.slip?'Case solved':'',ans:ok?'':txt(s.o[s.a]),why:s.why})}
-answer(ok,{ans:ok?'':txt(c.o[c.a]),why:c.why,g:c.g,full:c.full})}
+if(c.t==='build'){const v=R.pick.map(i=>c.tiles[i]).join(' '),ok=c.a.includes(v);if(!ok&&++R.bn<2){R.slip=true;miss();return draw()}if(ok){good(!R.slip);R.res={ok,h:R.msg.t,why:c.why,g:c.g};return draw()}R.co=0;return answer(ok,{ans:c.a[0],why:c.why,g:c.g})}}
 const pt=(g,n)=>{if(!R.q[R.i].re){R.pg+=g;R.pn+=n}};
 function next(){const c=cur(),n=c.t==='case'?c.steps.length:c.t==='doors'?c.items.length:1;
-if(R.k<n-1){R.k++;R.sel=null;R.res=null;R.hint=false;return draw(1)}
+if(R.k<n-1){R.k++;R.sel=null;R.res=null;R.bad=[];R.msg=null;R.hint=false;return draw(1)}
 if(!['tag','chart','doors','case'].includes(c.t))pt(R.slip?0:1,1);
 if(!(c.id in R.first))R.first[c.id]=!R.slip;
-if(R.slip&&c.t!=='tag'&&c.t!=='chart')R.q.push({x:c.t==='doors'&&R.miss.length?{...c,items:R.miss}:c,re:1});
+if(R.slip&&!R.q[R.i].re&&c.t!=='tag'&&c.t!=='chart')R.q.push({x:c.t==='doors'&&R.miss.length?{...c,items:R.miss}:c,re:1});
 R.i++;
 if(R.i>=R.q.length){const g=R.pg,t=R.pn,o=S.done[R.id];R.right=g;R.fresh=!fin(TP[R.t]);if(!o||g/t>=o[0]/o[1])S.done[R.id]=[g,t];save();nav('res');snd('win');return draw(1)}
 if(R.q[R.i].re)R.again=true;load()}
 function result(){const tp=TP[R.t],m=[...new Map(R.items.concat(R.mix?HARD:[]).map(x=>[x.id,x])).values()].filter(x=>R.first[x.id]===false),n=R.l+1<tp.L.length?R.l+1:null,t=R.pn;
 const name=x=>x.nm?x.nm:x.t==='tag'&&x.ar?x.ar+' '+x.en:x.t==='tag'?x.w.map(w=>w.w).join(' ')+'.':x.t==='chart'?`The ${x.f?'feminine':'masculine'} chart for ${x.st}`:x.v?'Quran '+x.v:x.word?`${x.ar}, ${x.en}`:x.t==='case'?x.full:x.full||x.en||(x.t==='doors'?x.items.map(z=>z[0]).filter(z=>!z.includes(' ')).join('، ')||'Sorting words by job':x.t==='match'?'Matching: '+x.p.map(z=>z[0]).filter(z=>!z.includes(' ')).join('، '):x.q);
-app.innerHTML=`<div class="res"><div class="hero ${R.fresh?'new':''}">${scene(lit())}</div><h1 tabindex="-1">${R.fresh?'Lantern lit':'Lesson finished'}</h1><div class="pct ${R.right===t?'top':''}" style="justify-self:center"><strong>${Math.round(R.right/t*100)}%</strong><span>${R.right} of ${t} right first time</span></div>${m.length?`<div class="rev"><h2>Worth another look</h2><ul>${m.map(x=>`<li>${rich(name(x))}</li>`).join('')}</ul></div>`:''}${n!=null?`<button class="btn g w" data-play="${R.t}.${n}">Next: ${rich(tp.L[n].n)}</button>`:''}<button class="btn w" data-play="${R.t}.${R.l}">Try this lesson again</button><button class="txt" data-stop>Back to ${tp.n}</button></div>`}
+app.innerHTML=`<div class="res"><div class="hero ${R.fresh?'new':''}">${scene(lit())}</div><h1 tabindex="-1">${R.fresh?'Lantern lit':'Lesson finished'}</h1><div class="pct ${R.right===t?'top':''}" style="justify-self:center"><strong>${Math.round(R.right/t*100)}%</strong><span>${R.right} of ${t} right first time</span></div>${R.best>1?`<p class="run">Longest run: <strong>${R.best} in a row</strong></p>`:''}${m.length?`<div class="rev"><h2>Worth another look</h2><ul>${m.map(x=>`<li>${rich(name(x))}</li>`).join('')}</ul></div>`:''}${n!=null?`<button class="btn g w" data-play="${R.t}.${n}">Next: ${rich(tp.L[n].n)}</button>`:''}<button class="btn w" data-play="${R.t}.${R.l}">Try this lesson again</button><button class="txt" data-stop>Back to ${tp.n}</button></div>`}
 const MSG='Word detective feedback\n\n1. Any Arabic mistakes?\n\n2. Too easy, right or too hard?\n\n3. What would you change?\n';
 let ask=null;const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const extra=()=>`<div class="more">${installed()?'':`<div class="box"><h2>Put it on your phone</h2>${ask?'<p class="m">It opens like an app and works without internet.</p><button class="btn w" data-install>Install app</button>':`<p class="m">${/iPhone|iPad/.test(navigator.userAgent)?'In Safari, tap Share, then Add to Home Screen.':'Open your browser menu, then choose Install app or Add to Home screen. In Samsung Internet it may say Add page to, then Home screen.'}</p>`}</div>`}<div class="box"><h2>What do you think?</h2><p class="m">Is any Arabic wrong? Too easy or too hard? Send your thoughts on WhatsApp.</p><a class="btn g" target="_blank" rel="noopener" href="https://wa.me/447789638250?text=${encodeURIComponent(MSG)}">Give feedback on WhatsApp</a></div></div>`;
@@ -555,29 +576,27 @@ addEventListener('popstate',e=>{const s=e.state||{v:'home'},in_=S.v==='play'||S.
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,has=k=>k in d;
 if(has('snd')){S.snd=!S.snd;save();snd('tap');return draw()}
 const key=e.detail===0&&(has('tg')||has('cf'));if(key)setTimeout(()=>{const n=app.querySelector('.opts .opt:not(:disabled)');n&&n.focus()});
-if(!has('check')&&!has('m')&&!has('tcheck')&&!has('cf')&&!(has('o')&&cur().t==='doors'))snd('tap');
+if(!has('check')&&!has('m')&&!has('cf')&&!has('tg')&&!has('o')&&!has('wd'))snd('tap');
 if(has('play'))start(d.play);
 else if(has('lv'))setLv(+d.lv);
 else if(has('topic')){nav('topic',+d.topic);draw(1)}
 else if(has('install')){const a=ask;ask=null;a.prompt();a.userChoice.finally(()=>S.v==='home'&&draw())}
-else if(has('tg')){R.ans[R.ti]=+d.tg;R.ti=free();draw()}
-else if(has('tcheck')){const n=wrongs().length;R.mk=true;R.ti=-1;if(R.att===1){pt(L_()-n,L_())}if(n)R.slip=true;R.show=!n||R.att===2;if(R.show&&R.stg===2)R.res={ok:!n,why:cur().why};snd(n?'no':'ok');draw();scrollTo(0,0)}
-else if(has('reveal')){R.show=true;if(R.stg===2)R.res={ok:false,why:cur().why};draw();scrollTo(0,0)}
-else if(has('retry')){const w=wrongs(),[a,b]=span();R.lock=[];for(let j=a;j<b;j++)if(!w.includes(j))R.lock.push(j);w.forEach(j=>{R.no[j]=[R.ans[j]];R.ans[j]=null});R.att=2;R.mk=false;R.ti=free();draw(1)}
-else if(has('stage')){R.stg=2;R.att=1;R.show=false;R.lock=[];R.no={};R.mk=false;R.hint=false;R.ti=cur().w.length;draw(1)}
+else if(has('tg')){R.kb=e.detail===0;tagTap(+d.tg)}
+else if(has('stage')){R.stg=2;R.msg=null;R.mk=false;R.hint=false;R.ti=cur().w.length;draw(1)}
 else if(has('cf')){const c=cur(),ok=d.cf===forms(c.st,c.f,c.l)[R.ti];
- if(!ok){R.slip=true;R.bad.push(d.cf);snd('no');draw();return}
- pt(R.bad.length?0:1,1);R.ti++;R.bad=[];R.hint=false;if(R.ti>=9)return answer(true,{h:R.slip?'All done':'All correct',why:c.why,g:c.g});snd('ok');draw()}
+ if(!ok){R.slip=true;R.bad.push(d.cf);miss();draw();return}
+ good(!R.bad.length);
+ pt(R.bad.length?0:1,1);R.ti++;R.bad=[];R.hint=false;R.pc=R.ti-1;if(R.ti>=9)return answer(true,{h:R.slip?'Chart done!':'Perfect chart!',why:c.why,g:c.g});draw();R.pc=null}
 else if(has('up')||has('stop'))back();
 else if(has('hint')){R.hint=!R.hint;draw();$('[data-hint]').focus()}
 else if(has('easy')){R.easy=true;const last=R.q.slice(R.i+1).filter(z=>z.x.t==='case').slice(-1),re=R.q.filter((z,n)=>n>R.i&&z.re);R.q=R.q.slice(0,R.i).concat(HARD.map(x=>({x})),last,re);load()}
-else if(has('o')){R.sel=+d.o;if(cur().t==='doors')check();else{draw();$(`[data-o="${d.o}"]`).focus()}}
-else if(has('tile')){R.pick.push(+d.tile);draw()}
-else if(has('un')){R.pick.splice(+d.un,1);draw()}
-else if(has('wd')){R.word=+d.wd;const c=cur();if(R.word!==c.bad){R.slip=true;snd('no')}draw()}
-else if(has('m')){const sd=+d.m[0],i=+d.m[1],c=cur();R.wrong=null;
+else if(has('o')){choose(+d.o);if(e.detail===0){const n=app.querySelector('[data-next],[data-o]:not(:disabled)');n&&n.focus()}}
+else if(has('tile')){R.msg=null;R.pick.push(+d.tile);draw()}
+else if(has('un')){R.msg=null;R.pick.splice(+d.un,1);draw()}
+else if(has('wd')){R.word=+d.wd;const c=cur();R.msg=null;if(R.word!==c.bad){R.slip=true;miss()}else{snd('tap')}draw()}
+else if(has('m')){R.msg=null;const sd=+d.m[0],i=+d.m[1],c=cur();R.wrong=null;
  if(!R.half||R.half[0]===sd){R.half=[sd,i];snd('tap')}
- else{const o=R.half[1];R.half=null;if(o===i){R.got.push(i);if(R.got.length===c.p.length)return answer(true,{h:R.slip?'All matched':'Correct',why:c.why,g:c.g});snd('ok')}else{R.slip=true;R.wrong=sd?[o,i]:[i,o];snd('no')}}draw()}
+ else{const o=R.half[1];R.half=null;if(o===i){R.got.push(i);good(true);if(R.got.length===c.p.length)return answer(true,{h:'All matched!',why:c.why,g:c.g})}else{R.slip=true;R.wrong=sd?[o,i]:[i,o];miss()}}draw()}
 else if(has('check'))check();else if(has('next'))next()});
 window.claude?.hot?.snapshot(()=>({v:2,S,R}));
 const boot=d=>{if(d&&d.v===2){S=d.S;R=d.R}if(APP)history.replaceState(null,'');draw()};
